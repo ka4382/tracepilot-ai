@@ -1,27 +1,116 @@
-"""TicketFlow incident API."""
+"""HTTP interface and durable event stream for the trusted local workspace."""
 
-from contextlib import asynccontextmanager
+import asyncio
+import json
+import logging
+import os
+import time
+from contextlib import asynccontextmanager, suppress
+from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import HTMLResponse
-from sqlalchemy import select
+from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy import func, select
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from backend import db
-from backend.catalog import get_fixture, observations, scenarios
-from backend.domain import IncidentInput
+from backend import db, runtime
+from backend.catalog import ROOT, get_fixture, observations, scenarios
+from backend.domain import IncidentInput, Strict
+from backend.providers import settings
+
+load_dotenv()
+
+
+class Review(Strict):
+    decision: Literal["approved", "rejected"]
 
 
 def make_app(url=None):
     engine = db.connect(url)
+    active: dict[str, asyncio.Task] = {}
+
+    def schedule(key):
+        if os.getenv("TRACEPILOT_QUEUE") == "celery":
+            from backend.worker import investigate
+
+            investigate.delay(key)
+        elif key not in active or active[key].done():
+            active[key] = asyncio.create_task(runtime.run(engine, key))
+
+    async def recover():
+        while True:
+            active_keys = [k for k, v in active.items() if v.done()]
+            for key in active_keys:
+                active.pop(key)
+            with engine.connect() as conn:
+                pending = (
+                    conn.execute(select(db.runs).where(db.runs.c.status.in_(["running", "queued"])))
+                    .mappings()
+                    .all()
+                )
+            for row in pending:
+                if row["status"] == "queued" or row["state"].get("lease_until", 0) < time.time():
+                    try:
+                        schedule(row["id"])
+                    except Exception:
+                        logging.getLogger(__name__).exception("Worker dispatch failed")
+            await asyncio.sleep(5)
 
     @asynccontextmanager
     async def lifespan(app):
         db.meta.create_all(engine)
+        sweep = asyncio.create_task(recover())
         yield
+        sweep.cancel()
+        with suppress(asyncio.CancelledError):
+            await sweep
+        for task in active.values():
+            task.cancel()
+        await asyncio.gather(*active.values(), return_exceptions=True)
         engine.dispose()
 
-    app = FastAPI(title="TracePilot AI", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="TracePilot AI", version="1.0", lifespan=lifespan)
     app.state.engine = engine
+    app.add_middleware(
+        TrustedHostMiddleware,
+        allowed_hosts=["localhost", "127.0.0.1", "[::1]", "testserver", "api"],
+    )
+
+    @app.middleware("http")
+    async def observed(request: Request, call_next):
+        token = db.uid()
+        if request.method == "POST":
+            origin = request.headers.get("origin")
+            from urllib.parse import urlsplit
+
+            if origin and urlsplit(origin).netloc != request.headers.get("host"):
+                return JSONResponse({"detail": "Cross-origin write denied"}, status_code=403)
+            if int(request.headers.get("content-length") or 0) > 100000:
+                return JSONResponse({"detail": "Request exceeds 100 KB"}, status_code=413)
+        start = time.perf_counter()
+        response = await call_next(request)
+        response.headers["X-Correlation-ID"] = token
+        logging.getLogger("uvicorn.error").info(
+            json.dumps(
+                {
+                    "request_id": token,
+                    "method": request.method,
+                    "status": response.status_code,
+                    "duration_ms": round((time.perf_counter() - start) * 1000, 2),
+                }
+            )
+        )
+        return response
+
+    @app.exception_handler(KeyError)
+    async def missing(request, exc):
+        return JSONResponse({"detail": "Record not found"}, 404)
+
+    @app.exception_handler(runtime.Conflict)
+    async def conflict(request, exc):
+        return JSONResponse({"detail": str(exc)}, 409)
 
     @app.get("/health")
     def health():
@@ -33,9 +122,18 @@ def make_app(url=None):
             conn.execute(select(db.incidents.c.id).limit(1))
         return {"status": "ready"}
 
+    @app.get("/api/settings")
+    def config():
+        return {
+            **settings(),
+            "tools": os.getenv("TRACEPILOT_TOOLS", "local"),
+            "queue": os.getenv("TRACEPILOT_QUEUE", "local"),
+            "database": engine.dialect.name,
+        }
+
     @app.get("/api/scenarios")
     def cases():
-        return [{k: row[k] for k in ("id", "service", "title")} for row in scenarios()]
+        return [{k: r[k] for k in ("id", "service", "title")} for r in scenarios()]
 
     @app.post("/api/incidents", status_code=201)
     def create(body: IncidentInput):
@@ -62,11 +160,11 @@ def make_app(url=None):
         return row
 
     @app.get("/api/incidents")
-    def listing(limit: int = Query(40, ge=1, le=100), offset: int = Query(0, ge=0)):
+    def incidents(limit: int = Query(40, ge=1, le=100), offset: int = Query(0, ge=0)):
         with engine.connect() as conn:
             return [
-                dict(row)
-                for row in conn.execute(
+                dict(r)
+                for r in conn.execute(
                     select(db.incidents)
                     .order_by(db.incidents.c.created.desc())
                     .limit(limit)
@@ -74,32 +172,128 @@ def make_app(url=None):
                 ).mappings()
             ]
 
-    @app.post("/api/incidents/{incident_id}/investigate")
-    def investigate(incident_id: str):
-        with engine.connect() as conn:
-            row = (
-                conn.execute(select(db.incidents).where(db.incidents.c.id == incident_id))
-                .mappings()
-                .first()
-            )
-        if row is None:
-            raise HTTPException(404, "Unknown incident")
-        found = [
-            e["id"]
-            for e in row["payload"]["evidence"]
-            if any(s in e["text"].lower() for s in ("connection checkout", "pool_max"))
-        ]
-        return {
-            "incident_id": incident_id,
-            "mode": "DEMO MODE",
-            "diagnosis": "pool_capacity" if len(set(found)) >= 2 else "abstain",
-            "citations": found,
-        }
+    @app.get("/api/incidents/{key}")
+    def incident(key: str):
+        return runtime.fetch(engine, db.incidents, key)
 
-    @app.get("/", response_class=HTMLResponse)
-    def home():
-        return """<!doctype html><title>TracePilot AI</title><h1>TracePilot AI</h1><p>TicketFlow • DEMO MODE</p><button>Investigate sample</button><pre></pre><script>
-document.querySelector('button').onclick=async()=>{const r=await fetch('/api/incidents',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scenario:'TF-001'})});const i=await r.json();const run=await fetch('/api/incidents/'+i.id+'/investigate',{method:'POST'});document.querySelector('pre').textContent=JSON.stringify(await run.json(),null,2)}</script>"""
+    @app.post("/api/incidents/{key}/investigate", status_code=202)
+    async def start(key: str):
+        row = runtime.create(engine, key)
+        if row["status"] == "queued":
+            schedule(row["id"])
+        return row
+
+    @app.get("/api/investigations")
+    def runs(limit: int = Query(40, ge=1, le=100), offset: int = Query(0, ge=0)):
+        with engine.connect() as conn:
+            return [
+                dict(r)
+                for r in conn.execute(
+                    select(db.runs).order_by(db.runs.c.created.desc()).limit(limit).offset(offset)
+                ).mappings()
+            ]
+
+    @app.get("/api/investigations/{key}")
+    def status(key: str):
+        return runtime.fetch(engine, db.runs, key)
+
+    @app.get("/api/investigations/{key}/events")
+    async def events(key: str, request: Request, after: int = Query(0, ge=0)):
+        runtime.fetch(engine, db.runs, key)
+        try:
+            cursor = max(after, int(request.headers.get("last-event-id", "0")))
+        except ValueError:
+            raise HTTPException(422, "Invalid event cursor")
+
+        async def stream():
+            nonlocal cursor
+            while not await request.is_disconnected():
+                row = runtime.fetch(engine, db.runs, key)
+                for event in runtime.trail(engine, key, cursor):
+                    cursor = event["seq"]
+                    yield f"id: {cursor}\ndata: {json.dumps(event)}\n\n"
+                if row["status"] not in ("running", "queued") and cursor >= row["version"]:
+                    break
+                await asyncio.sleep(0.12)
+
+        return StreamingResponse(
+            stream(),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
+        )
+
+    @app.get("/api/investigations/{key}/timeline")
+    def timeline(key: str):
+        status(key)
+        return runtime.trail(engine, key)
+
+    @app.get("/api/investigations/{key}/evidence")
+    def evidence(key: str):
+        return status(key)["state"]["evidence"]
+
+    @app.get("/api/investigations/{key}/hypotheses")
+    def hypotheses(key: str):
+        return status(key)["state"]["hypotheses"]
+
+    @app.get("/api/investigations/{key}/action")
+    def action(key: str):
+        return status(key)["state"]["report"]
+
+    @app.post("/api/investigations/{key}/review")
+    def review(key: str, body: Review):
+        return runtime.review(engine, key, body.decision)
+
+    @app.post("/api/investigations/{key}/cancel")
+    def cancel(key: str):
+        return runtime.transition(engine, key, "cancel")
+
+    @app.post("/api/investigations/{key}/resume")
+    async def resume(key: str):
+        row = runtime.transition(engine, key, "resume")
+        schedule(key)
+        return row
+
+    @app.get("/api/investigations/{key}/export")
+    def export(key: str):
+        row = status(key)
+        if not row["state"]["report"]:
+            raise runtime.Conflict("Report is pending")
+        return JSONResponse(
+            {"investigation": row, "events": runtime.trail(engine, key)},
+            headers={"Content-Disposition": f'attachment; filename="tracepilot-{row["id"]}.json"'},
+        )
+
+    @app.get("/api/benchmarks")
+    def benchmarks():
+        path = ROOT / "benchmarks/results/summary.json"
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"systems": []}
+
+    @app.get("/api/overview")
+    def overview():
+        with engine.connect() as conn:
+            counts = dict(
+                conn.execute(select(db.runs.c.status, func.count()).group_by(db.runs.c.status))
+                .tuples()
+                .all()
+            )
+            total = conn.scalar(select(func.count()).select_from(db.incidents))
+        return {"incidents": total, "statuses": counts}
+
+    @app.get("/metrics", response_class=PlainTextResponse)
+    def metrics():
+        data = overview()
+        return f"tracepilot_incidents {data['incidents']}\n" + "".join(
+            f'tracepilot_investigations{{status="{k}"}} {v}\n' for k, v in data["statuses"].items()
+        )
+
+    site = ROOT / "frontend/out"
+    if (site / "index.html").exists():
+        app.mount("/", StaticFiles(directory=site, html=True), name="console")
+    else:
+
+        @app.get("/", response_class=HTMLResponse)
+        def home():
+            return "<h1>TracePilot AI</h1><a href='/docs'>Open interactive investigation API</a><p>Build the Next.js console with npm run build in frontend.</p>"
 
     return app
 

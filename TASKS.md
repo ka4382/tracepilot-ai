@@ -13,7 +13,7 @@
 ## Backend (10%)
 
 - [x] Create and retrieve incidents
-- [ ] Validate uploads, pagination and exports
+- [x] Validate uploads, pagination and exports
 
 ## Simulator (7%)
 
@@ -37,8 +37,8 @@
 
 ## Persistence (5%)
 
-- [ ] Persist checkpoints and events
-- [ ] Test recovery, cancellation and concurrency
+- [x] Persist checkpoints and events
+- [x] Test recovery, cancellation and concurrency
 
 ## Frontend (12%)
 
@@ -47,8 +47,8 @@
 
 ## Remediation (5%)
 
-- [ ] Gate isolated checks on approval
-- [ ] Verify approval and rejection
+- [x] Gate isolated checks on approval
+- [x] Verify approval and rejection
 
 ## Evaluation (8%)
 
@@ -62,7 +62,7 @@
 
 ## Testing (6%)
 
-- [ ] Run backend suite with coverage
+- [x] Run backend suite with coverage
 - [ ] Run regression and end-to-end suite
 
 ## Docker and CI (3%)
