@@ -4,6 +4,7 @@ export type Evidence = {
   kind: string;
   text: string;
   source: string;
+  request_id?: string | null;
   at: string;
 };
 export type Case = { id: string; title: string; service: string };

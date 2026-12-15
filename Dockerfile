@@ -16,7 +16,7 @@ COPY backend backend
 COPY data data
 COPY mcp_server mcp_server
 COPY simulator/__init__.py simulator/checks.py simulator/
-COPY benchmarks/results benchmarks/results
+COPY benchmarks/results/summary.json benchmarks/results/summary.json
 COPY alembic.ini .
 COPY migrations migrations
 COPY --from=console /ui/out frontend/out

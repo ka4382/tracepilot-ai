@@ -1,0 +1,79 @@
+{
+  "dependencies": {
+    "gateway": [
+      "booking",
+      "payment"
+    ],
+    "booking": [
+      "PostgreSQL reservation ledger",
+      "inventory",
+      "receipt queue"
+    ],
+    "inventory": [
+      "PostgreSQL seat ledger",
+      "Redis availability cache"
+    ],
+    "payment": [
+      "synthetic acquirer",
+      "PostgreSQL settlement ledger"
+    ],
+    "worker": [
+      "receipt queue",
+      "notifications"
+    ],
+    "notifications": [
+      "reminder queue",
+      "fictional mail adapter"
+    ]
+  },
+  "releases": {
+    "602722105": "@@ TicketFlow fixture revision @@\n- maxmemory_mb = 512\n+ maxmemory_mb = 128",
+    "d24129b64": "@@ TicketFlow fixture revision @@\n- pool_max = 24\n+ pool_max = 2",
+    "70ccb8d45": "@@ TicketFlow fixture revision @@\n- session_slots = 18\n+ session_slots = 3",
+    "bb70588b8": "@@ TicketFlow fixture revision @@\n- commit_hold(); render_receipt()\n+ render_receipt(); commit_hold()",
+    "4377c8298": "@@ TicketFlow fixture revision @@\n- commit_hold(); confirm()\n+ confirm(); commit_hold()",
+    "faca20dc6": "@@ TicketFlow fixture revision @@\n- publish('seats.v2', seat)\n+ publish('seats.v3', seat)",
+    "7978e2488": "@@ TicketFlow fixture revision @@\n- subscribe('inventory.v3')\n+ subscribe('inventory.v2')",
+    "7f5cea788": "@@ TicketFlow fixture revision @@\n- UNIQUE (cart_nonce)\n+ INDEX (cart_nonce)",
+    "cd2ff0141": "@@ TicketFlow fixture revision @@\n- CREATE UNIQUE INDEX reservation_cart\n+ CREATE INDEX reservation_cart",
+    "96f577e24": "@@ TicketFlow fixture revision @@\n- ack_deadline_s = 30\n+ ack_deadline_s = 1",
+    "45481024d": "@@ TicketFlow fixture revision @@\n- visibility_timeout_s = 20\n+ visibility_timeout_s = 2",
+    "f00fcf89f": "@@ TicketFlow fixture revision @@\n- route_timeout_ms = 1500\n+ route_timeout_ms = 150",
+    "bc346b542": "@@ TicketFlow fixture revision @@\n- proxy_budget_ms = 1200\n+ proxy_budget_ms = 100",
+    "db1900a33": "@@ TicketFlow fixture revision @@\n- gateway_status = 'available'\n+ gateway_status = 'disrupted'",
+    "614f38946": "@@ TicketFlow fixture revision @@\n- probe.status = 200\n+ probe.status = 503",
+    "bca56aede": "@@ TicketFlow fixture revision @@\n- parse_aware(venue_time)\n+ parse_naive(venue_time)",
+    "4a76a879e": "@@ TicketFlow fixture revision @@\n- save(event.astimezone(UTC))\n+ save(event.replace(tzinfo=None))",
+    "8d4e64d78": "@@ TicketFlow fixture revision @@\n- receipt_batch = 40\n+ receipt_batch = 800",
+    "a7556b54d": "@@ TicketFlow fixture revision @@\n- render_buffer = bounded(48)\n+ render_buffer = unbounded()",
+    "e745f8d59": "@@ TicketFlow fixture revision @@\n- forward('/v2/reserve')\n+ forward('/v1/reserve')",
+    "2068bd29c": "@@ TicketFlow fixture revision @@\n- route_prefix = '/v2'\n+ route_prefix = '/v1'",
+    "8b1fc5e51": "@@ TicketFlow fixture revision @@\n- settlement_region = from_env('REGION')\n+ # settlement_region omitted",
+    "0585f398d": "@@ TicketFlow fixture revision @@\n- required = {'region': ref}\n+ required = {}",
+    "992f2ee18": "@@ TicketFlow fixture revision @@\n- worker_replicas = 8\n+ worker_replicas = 1",
+    "fdaf7e9eb": "@@ TicketFlow fixture revision @@\n- consumer_count = 6\n+ consumer_count = 1",
+    "e96c38a39": "@@ TicketFlow fixture revision @@\n- amount = Decimal(total)\n+ amount = str(total)",
+    "68ca35e43": "@@ TicketFlow fixture revision @@\n- emit(total_cents)\n+ emit(str(total_cents))",
+    "bb1c15922": "@@ TicketFlow fixture revision @@\n- renderer = '1.8'\n+ renderer = '2.0'",
+    "9fdda05e9": "@@ TicketFlow fixture revision @@\n- template_api = '3.2'\n+ template_api = '4.0'",
+    "d80b5062f": "@@ TicketFlow fixture revision @@\n- schema = writer_required_revision\n+ schema = previous_revision",
+    "9f7857b76": "@@ TicketFlow fixture revision @@\n- migrate(); start_writer()\n+ start_writer(); migrate()",
+    "7e95cc1a8": "@@ TicketFlow fixture revision @@\n- backoff_ms = 250\n+ backoff_ms = 0",
+    "cf5ed2c46": "@@ TicketFlow fixture revision @@\n- retry_owner = 'client'\n+ retry_owner = ['client', 'proxy']",
+    "783d7f412": "@@ TicketFlow fixture revision @@\n- available = total - held\n+ available = total - held - held",
+    "415e4056f": "@@ TicketFlow fixture revision @@\n- sum(booked) + pending\n+ sum(booked) + pending + pending",
+    "1c91d8af2": "@@ TicketFlow fixture revision @@\n- claim_key(); write_debit()\n+ write_debit(); claim_key()",
+    "5cf000348": "@@ TicketFlow fixture revision @@\n- guard_replays = true\n+ guard_replays = false",
+    "cc2a01e60": "@@ TicketFlow fixture revision @@\n- west_target = 'booking-live'\n+ west_target = 'booking-drained'",
+    "3845119a4": "@@ TicketFlow fixture revision @@\n- upstream = 'active-listener'\n+ upstream = 'retired-listener'",
+    "ae1f19a93": "@@ TicketFlow fixture revision @@\n- time_sync = true\n+ time_sync = false",
+    "70e08c302": "@@ TicketFlow fixture revision @@\n- clock = synchronized_source\n+ clock = local_source",
+    "796ad0a9f": "@@ TicketFlow fixture revision @@\n- body_limit_kib = 256\n+ body_limit_kib = 32",
+    "9d7c27dcf": "@@ TicketFlow fixture revision @@\n- max_payload = 262144\n+ max_payload = 32768",
+    "f5437a3ee": "@@ TicketFlow fixture revision @@\n- inventory_cache_mb = 256\n+ inventory_cache_mb = 64",
+    "43bc45e62": "@@ TicketFlow fixture revision @@\n- partition(booking.id)\n+ partition(venue.country)",
+    "22dc3b2c6": "@@ TicketFlow fixture revision @@\n- hash(booking_id)\n+ hash(region)",
+    "0cfb4507d": "@@ TicketFlow fixture revision @@\n- to_minor_units(total)\n+ to_minor_units(to_minor_units(total))",
+    "f4370d2e1": "@@ TicketFlow fixture revision @@\n- debit(cents)\n+ debit(cents * 100)"
+  }
+}

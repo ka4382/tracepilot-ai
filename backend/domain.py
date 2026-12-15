@@ -31,6 +31,7 @@ class Evidence(Strict):
     text: str = Field(max_length=4000)
     at: str
     source: str
+    request_id: str | None = None
 
 
 class IncidentInput(Strict):

@@ -627,6 +627,9 @@ export default function Console() {
                             <span className="kind">{e.kind}</span> {e.source}
                           </summary>
                           <code>{e.text}</code>
+                          {e.request_id && (
+                            <small>Request {e.request_id}</small>
+                          )}
                           <small>
                             {e.id} · {e.at}
                           </small>
