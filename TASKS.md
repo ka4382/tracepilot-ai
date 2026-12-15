@@ -28,7 +28,7 @@
 ## Retrieval (10%)
 
 - [x] Implement ingestion and hybrid search
-- [ ] Evaluate retrieval and full-stack index
+- [x] Evaluate retrieval and full-stack index
 
 ## MCP (7%)
 
@@ -67,8 +67,8 @@
 
 ## Docker and CI (3%)
 
-- [ ] Prepare Compose and CI jobs
-- [ ] Verify available deployment profiles
+- [x] Prepare Compose and CI jobs
+- [x] Verify available deployment profiles
 
 ## Documentation (3%)
 

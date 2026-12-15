@@ -1,0 +1,53 @@
+name: tracepilot-local
+x-runtime: &runtime
+  TRACEPILOT_DB: postgresql+psycopg://tracepilot:${TRACEPILOT_PG_PASSWORD:?set a project-local alphanumeric password}@postgres/tracepilot
+  TRACEPILOT_BROKER: redis://redis:6379/0
+  TRACEPILOT_QUEUE: celery
+  TRACEPILOT_TOOLS: mcp
+  TRACEPILOT_VECTOR: postgres
+  TRACEPILOT_PROVIDER: ${TRACEPILOT_PROVIDER:-demo}
+  TRACEPILOT_MODEL: ${TRACEPILOT_MODEL:-ticketflow-rules-v1}
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: tracepilot
+      POSTGRES_DB: tracepilot
+      POSTGRES_PASSWORD: ${TRACEPILOT_PG_PASSWORD:?set a local password}
+    volumes: [ticketflow-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U tracepilot -d tracepilot]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  api:
+    image: tracepilot-local:dev
+    build: .
+    environment: *runtime
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    ports: ["127.0.0.1:8010:8000"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 4s
+      timeout: 3s
+      retries: 30
+  worker:
+    image: tracepilot-local:dev
+    environment: *runtime
+    pull_policy: never
+    command: [celery, -A, backend.worker:queue, worker, --loglevel=INFO, --concurrency=2]
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  ticketflow-data:

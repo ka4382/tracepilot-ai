@@ -11,3 +11,4 @@
 | Evaluation | 20 held-out cases scored for three systems and 10 retrieval queries checked | Verified | See TASKS.md | Local checks | after 6f44ed0 | 12:04 IST |
 | Console | Production export, desktop and mobile Playwright workflows passed | Verified | See TASKS.md | Local checks | after cab0258 | 12:07 IST |
 | Observability | Metrics and opt-in Langfuse export verified using an HTTP test double | Verified | See TASKS.md | Local checks | after 720b4ff | 12:11 IST |
+| Deployment | Compose smoke passed against PostgreSQL Redis Celery MCP and pgvector | Verified | See TASKS.md | Local checks | after 77fc95f | 12:16 IST |
