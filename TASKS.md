@@ -1,81 +1,28 @@
 # Acceptance checks
 
-## Setup (3%)
+## Setup & Foundations (Codex Phases 0–3, 5–16)
+- [x] Inspect repository, lock dependencies, define architecture & vertical slice
+- [x] Build FastAPI CRUD, uploads, pagination, exports, SSE & metrics
+- [x] Build bounded LangGraph, hybrid BM25 + pgvector RAG & scoped stdio MCP
+- [x] Build durable optimistic-concurrency checkpoints, leases, cancel/resume & human review
+- [x] Build 7-view Next.js console with desktop/mobile Playwright E2E coverage
 
-- [x] Inspect repository and environment
-- [x] Lock project dependencies
+## Phase 17 — Audit & Recovery
+- [x] Independently verify 26 baseline backend tests, Ruff, mypy, Playwright & Docker stack
+- [x] Audit LangChain absence, `report()` keyword coupling & benchmark leakage vectors
 
-## Architecture (4%)
+## Phase 18 — Real AI Integration
+- [x] Upgrade Gemini `responseJsonSchema`, OpenAI/Ollama adapters, replanning prompt, input/output token tracking & bounded retries
+- [x] Decouple live `report()` grounding from `procedures.json` substrings while preserving citation & contradiction checks
+- [ ] Run live investigation & live benchmark against an authorized `GEMINI_API_KEY`, `OPENAI_API_KEY`, or local Ollama model (blocked: no credentials/Ollama on host)
 
-- [x] Define architecture and roadmap
-- [x] Verify end-to-end vertical slice
+## Phases 19–20 — Benchmark Integrity & Evaluation Separation
+- [x] Expand dataset to 108 scenarios across 30 family-disjoint `dev`/`test` families (`v1` + 48 challenging `v2` cases)
+- [x] Separate `benchmarks/results/deterministic/` from `benchmarks/results/live/` and generate comparison reports & SVGs
 
-## Backend (10%)
-
-- [x] Create and retrieve incidents
-- [x] Validate uploads, pagination and exports
-
-## Simulator (7%)
-
-- [x] Freeze 50+ scenarios with noise
-- [x] Validate five executable recovery cases
-
-## Orchestration (12%)
-
-- [x] Implement bounded conditional graph
-- [ ] Validate citations, abstention and live adapters (citation, abstention and HTTP contract tests passed; external model execution unverified)
-
-## Retrieval (10%)
-
-- [x] Implement ingestion and hybrid search
-- [x] Evaluate retrieval and full-stack index
-
-## MCP (7%)
-
-- [x] Implement typed fixture tools
-- [x] Verify stdio discovery and calls
-
-## Persistence (5%)
-
-- [x] Persist checkpoints and events
-- [x] Test recovery, cancellation and concurrency
-
-## Frontend (12%)
-
-- [x] Build all seven views
-- [x] Test desktop and mobile interactions
-
-## Remediation (5%)
-
-- [x] Gate isolated checks on approval
-- [x] Verify approval and rejection
-
-## Evaluation (8%)
-
-- [x] Freeze splits and scoring
-- [x] Measure all three systems and archive results
-
-## Observability (3%)
-
-- [x] Expose traces, usage and metrics
-- [x] Verify telemetry and optional integration
-
-## Testing (6%)
-
-- [x] Run backend suite with coverage
-- [x] Run regression and end-to-end suite
-
-## Docker and CI (3%)
-
-- [x] Prepare Compose and CI jobs
-- [x] Verify available deployment profiles
-
-## Documentation (3%)
-
-- [x] Write operating and architecture guides
-- [x] Write learning and interview package
-
-## Audit (2%)
-
-- [x] Review code and resolve material findings
-- [x] Reconcile delivery checklist and Git state
+## Phases 21–25 — Publication, CI, UI, Docs & Deployment Readiness
+- [x] Publish full commit history to `https://github.com/ka4382/tracepilot-ai` (`main`)
+- [x] Fix and verify GitHub Actions CI (`application` and `compose` jobs both passing)
+- [x] Surface active provider/model, token breakdown & live/deterministic benchmark split in UI; capture 4 screenshots
+- [x] Publish recruiter-ready `README.md`, `docs/recruiter-overview.md`, `docs/demo-script.md`, `docs/technical-deep-dive.md` & deployment suitability matrix
+- [ ] Verify hosted Langfuse OTLP ingestion (requires configured Langfuse project credentials)

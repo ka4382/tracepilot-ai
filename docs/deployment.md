@@ -8,4 +8,13 @@
 
 **Tracing.** LANGFUSE_BASE_URL, LANGFUSE_SECRET_KEY and LANGFUSE_PROJECT_ID enable opt-in metadata export through OTLP over HTTP. The backend retains local timeline events if export fails. To enable it in Compose, pass those variables to the worker. [Langfuse OTLP reference](https://langfuse.com/integrations/native/opentelemetry)
 
-**Exposure boundary.** Both profiles bind the host UI to loopback. External deployment requires authentication, per-tenant authorization and scoped queries, a secret manager, TLS, request quotas, backups and multi-worker operational testing. GitHub Actions defines Linux verification and a Compose smoke job. Hosted results require authorized publication.
+**Exposure boundary.** Both profiles bind the host UI to loopback. External deployment requires authentication, per-tenant authorization and scoped queries, a secret manager, TLS, request quotas, backups and multi-worker operational testing. GitHub Actions defines Linux verification and a Compose smoke job, both verified passing on `ubuntu-latest`.
+
+## Deployment Suitability Matrix
+
+| Target Profile | Suitability | Notes |
+|---|---|---|
+| Local developer use | **Suitable** | Zero-key SQLite profile or Compose stack; full tests and smoke scripts verified. |
+| Single-user portfolio demonstration | **Suitable (loopback)** | Safe for local/screen-shared demo; redacts secrets on ingest and guards CSRF origin on POST. |
+| Public internet demonstration | **Not recommended without hardening** | Lacks login auth, per-IP/user rate limits, and API spending caps. |
+| Multi-user production use | **Not ready** | Requires user/tenant authentication, row-level authorization, secret manager, TLS, and live LLM evaluation. |

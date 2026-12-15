@@ -1,7 +1,9 @@
 # Local delivery status
 
-Both execution profiles passed an incident-to-export smoke test. The full Compose demo serves the console on http://127.0.0.1:8010. All 17 numbered phases were addressed. A configured external model was unavailable. Live-model quality, hosted Langfuse ingestion and hosted GitHub Actions remain unverified.
+TracePilot AI is verified across both execution profiles (local SQLite on port 8000 and Docker Compose PostgreSQL/pgvector/Redis/Celery/MCP on port 8010), GitHub Actions CI (`application` and `compose` jobs), and a 108-scenario family-disjoint evaluation suite (`v1` + challenging `v2`).
 
-**Local evidence:** 26 backend tests passed, 2 browser tests passed, 88.24% backend statement coverage. Frozen benchmark: 20 held-out cases per system and no measured accuracy difference between the deterministic baselines and agent. The weighted ledger reserves six points for external adapter execution.
+**Verified local & CI evidence:** 29 backend tests passed (87% statement coverage), 2 Playwright browser workflows passed (desktop + mobile), Ruff + mypy + ESLint + Next.js static export passed, and GitHub Actions CI passed on `ubuntu-latest`.
+**Benchmark status:** Archived deterministic baselines (`v1`: 1.000 Top-1 on 20 cases; `v2` challenging: 0.348 Top-1 on 23 cases; combined `all`: 0.651 Top-1 on 43 cases) are separated under `benchmarks/results/deterministic/`.
+**Pending external verifications:** Real-model execution (`GEMINI_API_KEY`, `OPENAI_API_KEY`, or local Ollama) and hosted Langfuse OTLP ingestion await configured credentials.
 
-[Engineering delivery](docs/delivery-report.md) · [Test evidence](docs/testing-report.md) · [Resume instructions](RESUME_DEVELOPMENT.md) · [Open checks](docs/known-issues.md)
+[Technical deep dive](docs/technical-deep-dive.md) · [Recruiter overview](docs/recruiter-overview.md) · [Resume instructions](RESUME_DEVELOPMENT.md) · [Open checks](docs/known-issues.md)

@@ -1,25 +1,29 @@
 # Resume TracePilot development
 
-**Objective and current phase.** The local portfolio product is delivered. Begin any subsequent work from the existing Git tree. The outstanding model execution check requires a configured local model or explicit authorization for a metered call. Hosted tracing needs an endpoint and hosted CI needs publication approval.
+**Current state.** Published to `https://github.com/ka4382/tracepilot-ai` (`main`). GitHub Actions CI (`application` and `compose` jobs) is passing. All local backend tests (29 passed, 87% coverage), Ruff, mypy, ESLint, Next.js static export, Playwright desktop/mobile E2E workflows (2 passed), and deterministic `v1`/`v2`/`all` benchmarks are verified.
 
-**Verified implementation.** FastAPI and a static Next.js console; SQLite or PostgreSQL, pgvector, Redis and Celery; bounded LangGraph; scoped stdio MCP; four provider modes; durable events, review and export; 60 labelled fixtures; five executable toy components; evaluation and operator/learning guides.
+**Completed by Hydrogen (Phases 17–25):**
+- Audited codebase, fixed live LLM adapters (`backend/providers.py`), replanning context, `input_tokens`/`output_tokens` tracking, and live `report()` grounding (`backend/graph.py`).
+- Expanded dataset to 108 family-disjoint scenarios (`TF-001..TF-108` across 30 families), separating `benchmarks/results/deterministic/` from `benchmarks/results/live/`.
+- Fixed GitHub Actions workflow (`actions/checkout@v7`, `fetch-depth: 0`) and verified both `application` and `compose` jobs pass remotely.
+- Polished Next.js UI (active `provider/model`, token breakdown, planner rationale, tool status, live vs deterministic evaluation panel) and captured 4 screenshots.
+- Updated `README.md`, `docs/recruiter-overview.md`, `docs/demo-script.md`, `docs/technical-deep-dive.md`, `docs/interview/resume-bullets.md`, and `docs/deployment.md`.
 
-**Verification.** The verified product revision includes `6b3cde1` (fixture excerpts and request IDs). Later commits record the dashboard and engineering handoff. Last run: 26 backend tests and two browser tests passed, 88.24% backend coverage. Full-stack approved replay completed; see docs/delivery-report.md for its ID. The final local Git hash and working-tree state are generated into .runtime/delivery.txt after committing.
+**Outstanding external dependencies (blocked on credentials):**
+1. **Live LLM execution & benchmark (`benchmarks/results/live/`):** Set `TRACEPILOT_PROVIDER=gemini`, `TRACEPILOT_MODEL=gemini-2.5-flash`, and `GEMINI_API_KEY` (or start local Ollama on `127.0.0.1:11434`), then run:
+   ```powershell
+   .\.venv\Scripts\python.exe -m benchmarks.evaluate --live --smoke --suite v2
+   .\.venv\Scripts\python.exe -m benchmarks.evaluate --live --suite all
+   ```
+2. **Hosted Langfuse OTLP trace verification:** Set `LANGFUSE_BASE_URL`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_PROJECT_ID`, then run one investigation and verify trace ingestion in Langfuse.
 
-**Resume commands** from the repository root:
-
+**Environment & verification commands:**
 ```powershell
 git status -sb
-git log -8 --oneline --decorate
-.\scripts\start.ps1
 .\scripts\test.ps1
 .\scripts\benchmark.ps1 -Smoke
+.\scripts\start.ps1
 ```
-
-The Python virtual environment is .venv. Frontend packages live under frontend/node_modules. The lightweight dashboard uses port 8000. The existing full stack uses port 8010, with private Compose settings in .runtime/compose.env. To resume it use `docker compose --env-file .runtime/compose.env up -d --wait`. Credentials, local databases, build caches and dependencies are ignored.
-
-**Exact next external verification.** Once an appropriate model is configured and authorized, set TRACEPILOT_PROVIDER and TRACEPILOT_MODEL, restart the local profile, run one synthetic incident and verify the selected tools and actual usage. Use a separate output directory for a live benchmark. Do not treat deterministic measurements as live results. Expected runtime depends on provider availability and rate limits. The remaining external checks have no reliable completion estimate.
-
-[Acceptance ledger](TASKS.md) · [Known issues](docs/known-issues.md) · [Local release report](docs/delivery-report.md)
-
-12:24 IST, base 3c82a66. Reviewed implementation and recorded external verification boundaries. Next: configure an authorized live model for the remaining adapter check.
+- Python venv: `.venv` (Python 3.11.6); Frontend: `frontend/` (Node 22.16.0).
+- Note on Windows sandbox: `pytest` tests using `asyncio.run` / `TestClient` require loopback socket access outside restricted sandboxes.
+- Running full Docker Compose profile (if active): `http://127.0.0.1:8010`; local demo port: `http://127.0.0.1:8000`.
