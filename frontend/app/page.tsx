@@ -123,15 +123,23 @@ export default function Console() {
       }
     };
     es = new EventSource("/api/investigations/" + key + "/events");
-    es.onmessage = () => {
-      sync().catch((e) => setErr(e.message));
+    let pending: ReturnType<typeof setTimeout> | undefined;
+    const refresh = () => {
+      if (pending || closed) return;
+      pending = setTimeout(() => {
+        sync()
+          .catch((e) => setErr(e.message))
+          .finally(() => {
+            pending = undefined;
+          });
+      }, 80);
     };
-    es.onerror = () => {
-      sync().catch((e) => setErr(e.message));
-    };
+    es.onmessage = refresh;
+    es.onerror = refresh;
     sync().catch((e) => setErr(e.message));
     return () => {
       closed = true;
+      clearTimeout(pending);
       es?.close();
     };
   }, [key, load, run?.status]);
