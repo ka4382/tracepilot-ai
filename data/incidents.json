@@ -5,20 +5,2657 @@
     "service": "booking",
     "evidence": [
       {
-        "id": "e1",
-        "kind": "log",
+        "id": "95ba9930f",
+        "kind": "metric",
+        "text": "Request p95 rose from 110 to 467 ms.",
         "service": "booking",
-        "text": "Connection checkout waited 3000 ms while SQL execution remained 4 ms.",
-        "at": "2026-04-08T18:03:01Z",
-        "source": "checkout trace"
+        "source": "service monitor",
+        "at": "2026-04-09T19:00:09+00:00"
       },
       {
-        "id": "e2",
-        "kind": "change",
+        "id": "4e3b37ee5",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
         "service": "booking",
+        "source": "health sampler",
+        "at": "2026-04-09T18:59:30+00:00"
+      },
+      {
+        "id": "21c835630",
+        "kind": "log",
+        "text": "Connection checkout waited 3000 ms while SQL execution remained 4 ms.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-04-09T19:00:04+00:00"
+      },
+      {
+        "id": "f9ad6c608",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-04-09T18:58:00+00:00"
+      },
+      {
+        "id": "d24129b64",
+        "kind": "change",
         "text": "pool_max changed from 24 to 2 before traffic opened.",
-        "at": "2026-04-08T18:00:00Z",
-        "source": "release manifest"
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-04-09T18:58:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-002",
+    "title": "Checkout latency rose after a capacity update",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "70ccb8d45",
+        "kind": "change",
+        "text": "Deployment reduced the available session slots from 18 to 3.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-04-20T13:58:30+00:00"
+      },
+      {
+        "id": "6d34dbcf6",
+        "kind": "log",
+        "text": "DB borrow queue exceeded 37 while statement p95 stayed flat.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-04-20T14:00:04+00:00"
+      },
+      {
+        "id": "777f3ca5f",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-04-20T13:59:30+00:00"
+      },
+      {
+        "id": "d89e73593",
+        "kind": "metric",
+        "text": "Request p95 rose from 87 to 684 ms.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-04-20T14:00:09+00:00"
+      },
+      {
+        "id": "c5c787639",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-04-20T13:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-003",
+    "title": "An intermittent alert needs triage",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "b968d23ed",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-04-13T21:58:00+00:00"
+      },
+      {
+        "id": "96978839d",
+        "kind": "metric",
+        "text": "Request rate and error ratio stayed inside the reference interval.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-04-13T22:00:08+00:00"
+      },
+      {
+        "id": "683edffae",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-04-13T21:59:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-004",
+    "title": "Seat claims slowed at checkout",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "ab6aa744a",
+        "kind": "metric",
+        "text": "Request p95 rose from 108 to 679 ms.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-05-24T11:00:09+00:00"
+      },
+      {
+        "id": "3a0728f85",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-05-24T10:59:30+00:00"
+      },
+      {
+        "id": "45fbf49b9",
+        "kind": "log",
+        "text": "Row lock wait reached 8 seconds for the same seat range.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-05-24T11:00:04+00:00"
+      },
+      {
+        "id": "bebc6af26",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-05-24T10:58:00+00:00"
+      },
+      {
+        "id": "bb70588b8",
+        "kind": "change",
+        "text": "Transaction scope now includes receipt rendering.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-05-24T10:58:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-005",
+    "title": "Booking writes queued behind one transaction",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "60bcac3ec",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-04-18T18:58:00+00:00"
+      },
+      {
+        "id": "8ca313a35",
+        "kind": "metric",
+        "text": "Request p95 rose from 81 to 804 ms.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-04-18T19:00:09+00:00"
+      },
+      {
+        "id": "96c8f0d97",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-04-18T18:59:30+00:00"
+      },
+      {
+        "id": "99c480372",
+        "kind": "log",
+        "text": "Blocked writer accumulated 9 seconds on the reservation table.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-04-18T19:00:04+00:00"
+      },
+      {
+        "id": "4377c8298",
+        "kind": "change",
+        "text": "Commit boundary moved after the external confirmation.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-04-18T18:58:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-006",
+    "title": "Availability display lagged the ledger",
+    "service": "inventory",
+    "evidence": [
+      {
+        "id": "faca20dc6",
+        "kind": "change",
+        "text": "Invalidation channel changed from seats.v2 to seats.v3 on publisher only.",
+        "service": "inventory",
+        "source": "release manifest",
+        "at": "2026-05-06T21:58:30+00:00"
+      },
+      {
+        "id": "9b693b3a9",
+        "kind": "log",
+        "text": "Cache age exceeded 900 seconds after a sale.",
+        "service": "inventory",
+        "source": "request trace",
+        "at": "2026-05-06T22:00:04+00:00"
+      },
+      {
+        "id": "a080ae0d6",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "inventory",
+        "source": "health sampler",
+        "at": "2026-05-06T21:59:30+00:00"
+      },
+      {
+        "id": "8b301ccd2",
+        "kind": "dependency",
+        "text": "inventory participates in the TicketFlow checkout path.",
+        "service": "inventory",
+        "source": "topology",
+        "at": "2026-05-06T21:58:00+00:00"
+      },
+      {
+        "id": "d98fd0592",
+        "kind": "metric",
+        "text": "Request p95 rose from 105 to 596 ms.",
+        "service": "inventory",
+        "source": "service monitor",
+        "at": "2026-05-06T22:00:09+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-007",
+    "title": "Sold seats appeared available",
+    "service": "inventory",
+    "evidence": [
+      {
+        "id": "4ae7a1e40",
+        "kind": "dependency",
+        "text": "inventory participates in the TicketFlow checkout path.",
+        "service": "inventory",
+        "source": "topology",
+        "at": "2026-05-14T05:58:00+00:00"
+      },
+      {
+        "id": "b229a1efb",
+        "kind": "log",
+        "text": "Redis revision remained at 41 while ledger moved to 45.",
+        "service": "inventory",
+        "source": "request trace",
+        "at": "2026-05-14T06:00:04+00:00"
+      },
+      {
+        "id": "7978e2488",
+        "kind": "change",
+        "text": "Subscriber topic still points to the previous inventory feed.",
+        "service": "inventory",
+        "source": "release manifest",
+        "at": "2026-05-14T05:58:30+00:00"
+      },
+      {
+        "id": "7984c7a31",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "inventory",
+        "source": "health sampler",
+        "at": "2026-05-14T05:59:30+00:00"
+      },
+      {
+        "id": "c76b66c64",
+        "kind": "metric",
+        "text": "Request p95 rose from 117 to 749 ms.",
+        "service": "inventory",
+        "source": "service monitor",
+        "at": "2026-05-14T06:00:09+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-008",
+    "title": "An intermittent alert needs triage",
+    "service": "inventory",
+    "evidence": [
+      {
+        "id": "c3d4efa73",
+        "kind": "dependency",
+        "text": "inventory participates in the TicketFlow checkout path.",
+        "service": "inventory",
+        "source": "topology",
+        "at": "2026-05-09T01:58:00+00:00"
+      },
+      {
+        "id": "4eb05c7cf",
+        "kind": "log",
+        "text": "Cache age exceeded 900 seconds after a sale.",
+        "service": "inventory",
+        "source": "sampled trace",
+        "at": "2026-05-09T02:00:04+00:00"
+      },
+      {
+        "id": "12b8777d8",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "inventory",
+        "source": "health sampler",
+        "at": "2026-05-09T01:59:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-009",
+    "title": "Two reservations appeared for one cart",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "ffb883192",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-04-21T07:58:00+00:00"
+      },
+      {
+        "id": "ca413ca77",
+        "kind": "metric",
+        "text": "Request p95 rose from 104 to 425 ms.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-04-21T08:00:09+00:00"
+      },
+      {
+        "id": "8b6f2f3f5",
+        "kind": "log",
+        "text": "Same cart nonce produced two reservation IDs.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-04-21T08:00:04+00:00"
+      },
+      {
+        "id": "7f5cea788",
+        "kind": "change",
+        "text": "Unique cart constraint removed in the release schema.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-04-21T07:58:30+00:00"
+      },
+      {
+        "id": "0ce75a419",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-04-21T07:59:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-010",
+    "title": "Customer received two booking references",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "f8fa4a3a5",
+        "kind": "metric",
+        "text": "Request p95 rose from 107 to 783 ms.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-04-26T11:00:09+00:00"
+      },
+      {
+        "id": "7071350d0",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-04-26T10:59:30+00:00"
+      },
+      {
+        "id": "cd2ff0141",
+        "kind": "change",
+        "text": "Reservation index changed from unique to ordinary.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-04-26T10:58:30+00:00"
+      },
+      {
+        "id": "2531e6ecd",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-04-26T10:58:00+00:00"
+      },
+      {
+        "id": "5b9b4eb7f",
+        "kind": "log",
+        "text": "Identical checkout reference committed twice.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-04-26T11:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-011",
+    "title": "Receipt jobs ran twice",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "baf631b9b",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-05-19T20:59:30+00:00"
+      },
+      {
+        "id": "96f577e24",
+        "kind": "change",
+        "text": "Ack deadline fell below the measured processing time.",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-05-19T20:58:30+00:00"
+      },
+      {
+        "id": "b195df52f",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-05-19T20:58:00+00:00"
+      },
+      {
+        "id": "82b93e643",
+        "kind": "metric",
+        "text": "Request p95 rose from 82 to 544 ms.",
+        "service": "worker",
+        "source": "service monitor",
+        "at": "2026-05-19T21:00:09+00:00"
+      },
+      {
+        "id": "0f4b3dafb",
+        "kind": "log",
+        "text": "Delivery tag 52 processed again after acknowledgement timeout.",
+        "service": "worker",
+        "source": "request trace",
+        "at": "2026-05-19T21:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-012",
+    "title": "Notifications repeated after worker restart",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "ff055a0e4",
+        "kind": "log",
+        "text": "Redelivered task generated a second receipt.",
+        "service": "worker",
+        "source": "request trace",
+        "at": "2026-05-19T20:00:04+00:00"
+      },
+      {
+        "id": "45481024d",
+        "kind": "change",
+        "text": "Visibility window changed to two seconds for a ten-second handler.",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-05-19T19:58:30+00:00"
+      },
+      {
+        "id": "c690492ea",
+        "kind": "metric",
+        "text": "Request p95 rose from 100 to 902 ms.",
+        "service": "worker",
+        "source": "service monitor",
+        "at": "2026-05-19T20:00:09+00:00"
+      },
+      {
+        "id": "47204bbf6",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-05-19T19:59:30+00:00"
+      },
+      {
+        "id": "0696c1fc9",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-05-19T19:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-013",
+    "title": "An intermittent alert needs triage",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "f1133017c",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-05-03T21:58:00+00:00"
+      },
+      {
+        "id": "9247b40ca",
+        "kind": "log",
+        "text": "Delivery tag 52 processed again after acknowledgement timeout.",
+        "service": "worker",
+        "source": "sampled trace",
+        "at": "2026-05-03T22:00:04+00:00"
+      },
+      {
+        "id": "55b3e6680",
+        "kind": "metric",
+        "text": "Independent replay contradicted the alert; observation window overlaps a maintenance probe.",
+        "service": "worker",
+        "source": "cross-check",
+        "at": "2026-05-03T22:00:05+00:00"
+      },
+      {
+        "id": "c987fb7ec",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-05-03T21:59:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-014",
+    "title": "Gateway closed successful requests early",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "199b4a255",
+        "kind": "metric",
+        "text": "Request p95 rose from 118 to 601 ms.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-04-11T04:00:09+00:00"
+      },
+      {
+        "id": "d84d2cd96",
+        "kind": "log",
+        "text": "Upstream response arrived after client deadline.",
+        "service": "gateway",
+        "source": "request trace",
+        "at": "2026-04-11T04:00:04+00:00"
+      },
+      {
+        "id": "457d475c4",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-04-11T03:58:00+00:00"
+      },
+      {
+        "id": "f00fcf89f",
+        "kind": "change",
+        "text": "Route timeout changed from 1500 ms to 150 ms.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-04-11T03:58:30+00:00"
+      },
+      {
+        "id": "e962ed3ef",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-04-11T03:59:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-015",
+    "title": "Checkout responses arrived after disconnect",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "68838771e",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-04-25T12:59:30+00:00"
+      },
+      {
+        "id": "bc346b542",
+        "kind": "change",
+        "text": "Proxy budget shortened below measured service p95.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-04-25T12:58:30+00:00"
+      },
+      {
+        "id": "808f5eb95",
+        "kind": "metric",
+        "text": "Request p95 rose from 87 to 642 ms.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-04-25T13:00:09+00:00"
+      },
+      {
+        "id": "7e3be5b06",
+        "kind": "log",
+        "text": "Gateway deadline expired before a healthy booking reply.",
+        "service": "gateway",
+        "source": "request trace",
+        "at": "2026-04-25T13:00:04+00:00"
+      },
+      {
+        "id": "bffa059e9",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-04-25T12:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-016",
+    "title": "Payment authorizations slowed",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "0bb7cd7e2",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-04-12T20:58:00+00:00"
+      },
+      {
+        "id": "db1900a33",
+        "kind": "change",
+        "text": "External status feed marks an authorization disruption.",
+        "service": "payment",
+        "source": "release manifest",
+        "at": "2026-04-12T20:58:30+00:00"
+      },
+      {
+        "id": "435446db4",
+        "kind": "metric",
+        "text": "Request p95 rose from 115 to 775 ms.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-04-12T21:00:09+00:00"
+      },
+      {
+        "id": "9c9add63e",
+        "kind": "log",
+        "text": "Acquirer returned 503 across both merchant routes.",
+        "service": "payment",
+        "source": "request trace",
+        "at": "2026-04-12T21:00:04+00:00"
+      },
+      {
+        "id": "778f43fca",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-04-12T20:59:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-017",
+    "title": "Authorization returned service unavailable",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "adeade89e",
+        "kind": "log",
+        "text": "Processor returned unavailable across independent test accounts.",
+        "service": "payment",
+        "source": "request trace",
+        "at": "2026-04-25T07:00:04+00:00"
+      },
+      {
+        "id": "3d0887723",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-04-25T06:59:30+00:00"
+      },
+      {
+        "id": "614f38946",
+        "kind": "change",
+        "text": "Partner probe failed from a separate synthetic region.",
+        "service": "payment",
+        "source": "release manifest",
+        "at": "2026-04-25T06:58:30+00:00"
+      },
+      {
+        "id": "3a77a6288",
+        "kind": "metric",
+        "text": "Request p95 rose from 92 to 581 ms.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-04-25T07:00:09+00:00"
+      },
+      {
+        "id": "a2a6786dc",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-04-25T06:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-018",
+    "title": "An intermittent alert needs triage",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "c92e9c902",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-05-21T05:59:30+00:00"
+      },
+      {
+        "id": "dcff261c8",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-05-21T05:58:00+00:00"
+      },
+      {
+        "id": "cf4667cb2",
+        "kind": "metric",
+        "text": "Request rate and error ratio stayed inside the reference interval.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-05-21T06:00:08+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-019",
+    "title": "Reminder emails arrived early",
+    "service": "notifications",
+    "evidence": [
+      {
+        "id": "f7388526a",
+        "kind": "log",
+        "text": "Reminder offset equals 19800 seconds for local events.",
+        "service": "notifications",
+        "source": "request trace",
+        "at": "2026-05-10T12:00:04+00:00"
+      },
+      {
+        "id": "9fa53e64a",
+        "kind": "dependency",
+        "text": "notifications participates in the TicketFlow checkout path.",
+        "service": "notifications",
+        "source": "topology",
+        "at": "2026-05-10T11:58:00+00:00"
+      },
+      {
+        "id": "bca56aede",
+        "kind": "change",
+        "text": "Venue timestamp parser now drops the zone suffix.",
+        "service": "notifications",
+        "source": "release manifest",
+        "at": "2026-05-10T11:58:30+00:00"
+      },
+      {
+        "id": "0958a7bf5",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "notifications",
+        "source": "health sampler",
+        "at": "2026-05-10T11:59:30+00:00"
+      },
+      {
+        "id": "bd8fba605",
+        "kind": "metric",
+        "text": "Request p95 rose from 119 to 661 ms.",
+        "service": "notifications",
+        "source": "service monitor",
+        "at": "2026-05-10T12:00:09+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-020",
+    "title": "Event reminders shifted by one timezone",
+    "service": "notifications",
+    "evidence": [
+      {
+        "id": "1b4f92207",
+        "kind": "metric",
+        "text": "Request p95 rose from 118 to 764 ms.",
+        "service": "notifications",
+        "source": "service monitor",
+        "at": "2026-04-20T12:00:09+00:00"
+      },
+      {
+        "id": "ed1f1aff9",
+        "kind": "log",
+        "text": "Schedule delta equals the venue UTC offset.",
+        "service": "notifications",
+        "source": "request trace",
+        "at": "2026-04-20T12:00:04+00:00"
+      },
+      {
+        "id": "b6c026f80",
+        "kind": "dependency",
+        "text": "notifications participates in the TicketFlow checkout path.",
+        "service": "notifications",
+        "source": "topology",
+        "at": "2026-04-20T11:58:00+00:00"
+      },
+      {
+        "id": "650dc18e1",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "notifications",
+        "source": "health sampler",
+        "at": "2026-04-20T11:59:30+00:00"
+      },
+      {
+        "id": "4a76a879e",
+        "kind": "change",
+        "text": "Calendar mapping changed from aware to naive local time.",
+        "service": "notifications",
+        "source": "release manifest",
+        "at": "2026-04-20T11:58:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-021",
+    "title": "Receipt worker restarted under load",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "8d4e64d78",
+        "kind": "change",
+        "text": "Batch size increased from 40 to 800 receipts.",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-05-18T19:58:30+00:00"
+      },
+      {
+        "id": "49f4e22af",
+        "kind": "log",
+        "text": "Resident bytes hit the container ceiling before restart.",
+        "service": "worker",
+        "source": "request trace",
+        "at": "2026-05-18T20:00:04+00:00"
+      },
+      {
+        "id": "a9d7a091d",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-05-18T19:58:00+00:00"
+      },
+      {
+        "id": "853da8a11",
+        "kind": "metric",
+        "text": "Request p95 rose from 102 to 531 ms.",
+        "service": "worker",
+        "source": "service monitor",
+        "at": "2026-05-18T20:00:09+00:00"
+      },
+      {
+        "id": "785e2e6e4",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-05-18T19:59:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-022",
+    "title": "Batch jobs stopped before acknowledgement",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "6601f0070",
+        "kind": "metric",
+        "text": "Request p95 rose from 91 to 433 ms.",
+        "service": "worker",
+        "source": "service monitor",
+        "at": "2026-05-16T19:00:09+00:00"
+      },
+      {
+        "id": "a7556b54d",
+        "kind": "change",
+        "text": "Buffer limit removed from rendering queue.",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-05-16T18:58:30+00:00"
+      },
+      {
+        "id": "57b8827a5",
+        "kind": "log",
+        "text": "RSS peak matched the cgroup memory boundary.",
+        "service": "worker",
+        "source": "request trace",
+        "at": "2026-05-16T19:00:04+00:00"
+      },
+      {
+        "id": "d8e7adac3",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-05-16T18:59:30+00:00"
+      },
+      {
+        "id": "d3fed1c87",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-05-16T18:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-023",
+    "title": "An intermittent alert needs triage",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "70490f7c2",
+        "kind": "log",
+        "text": "Resident bytes hit the container ceiling before restart.",
+        "service": "worker",
+        "source": "sampled trace",
+        "at": "2026-04-26T08:00:04+00:00"
+      },
+      {
+        "id": "8f7beb0da",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-04-26T07:58:00+00:00"
+      },
+      {
+        "id": "cf3de79a4",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-04-26T07:59:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-024",
+    "title": "One booking route returned missing resource",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "3d92f59ac",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-04-24T09:58:00+00:00"
+      },
+      {
+        "id": "1bbb57565",
+        "kind": "log",
+        "text": "Upstream path /v1/reserve returned 404.",
+        "service": "gateway",
+        "source": "request trace",
+        "at": "2026-04-24T10:00:04+00:00"
+      },
+      {
+        "id": "abaf6f912",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-04-24T09:59:30+00:00"
+      },
+      {
+        "id": "e745f8d59",
+        "kind": "change",
+        "text": "Route map still targets the previous booking API.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-04-24T09:58:30+00:00"
+      },
+      {
+        "id": "eb4f38b6f",
+        "kind": "metric",
+        "text": "Request p95 rose from 115 to 642 ms.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-04-24T10:00:09+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-025",
+    "title": "Gateway directed bookings to an old endpoint",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "e3a824e3d",
+        "kind": "metric",
+        "text": "Request p95 rose from 99 to 777 ms.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-05-18T03:00:09+00:00"
+      },
+      {
+        "id": "4924b959e",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-18T02:58:00+00:00"
+      },
+      {
+        "id": "fe97350ad",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-05-18T02:59:30+00:00"
+      },
+      {
+        "id": "d49e57590",
+        "kind": "log",
+        "text": "Forwarded prefix resolved to a retired resource.",
+        "service": "gateway",
+        "source": "request trace",
+        "at": "2026-05-18T03:00:04+00:00"
+      },
+      {
+        "id": "2068bd29c",
+        "kind": "change",
+        "text": "Ingress mapping changed the version prefix.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-05-18T02:58:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-026",
+    "title": "Payment process never became ready",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "61fdf7910",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-04-19T05:59:30+00:00"
+      },
+      {
+        "id": "26c52d2a9",
+        "kind": "metric",
+        "text": "Request p95 rose from 113 to 810 ms.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-04-19T06:00:09+00:00"
+      },
+      {
+        "id": "8b1fc5e51",
+        "kind": "change",
+        "text": "Manifest omitted the settlement region reference.",
+        "service": "payment",
+        "source": "release manifest",
+        "at": "2026-04-19T05:58:30+00:00"
+      },
+      {
+        "id": "290be1083",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-04-19T05:58:00+00:00"
+      },
+      {
+        "id": "0fc12422e",
+        "kind": "log",
+        "text": "Startup validation reported a required field absent.",
+        "service": "payment",
+        "source": "request trace",
+        "at": "2026-04-19T06:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-027",
+    "title": "Readiness failed after a release",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "6f368665f",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-04-22T21:58:00+00:00"
+      },
+      {
+        "id": "f9106d91c",
+        "kind": "log",
+        "text": "Settings parser halted before opening its listener.",
+        "service": "payment",
+        "source": "request trace",
+        "at": "2026-04-22T22:00:04+00:00"
+      },
+      {
+        "id": "26aea674f",
+        "kind": "metric",
+        "text": "Request p95 rose from 82 to 846 ms.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-04-22T22:00:09+00:00"
+      },
+      {
+        "id": "0585f398d",
+        "kind": "change",
+        "text": "Environment mapping lacks the required region field.",
+        "service": "payment",
+        "source": "release manifest",
+        "at": "2026-04-22T21:58:30+00:00"
+      },
+      {
+        "id": "d51b30b19",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-04-22T21:59:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-028",
+    "title": "An intermittent alert needs triage",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "c1a1c80c9",
+        "kind": "log",
+        "text": "Startup validation reported a required field absent.",
+        "service": "payment",
+        "source": "sampled trace",
+        "at": "2026-04-29T16:00:04+00:00"
+      },
+      {
+        "id": "f14ebe018",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-04-29T15:59:30+00:00"
+      },
+      {
+        "id": "a55ad53ba",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-04-29T15:58:00+00:00"
+      },
+      {
+        "id": "5d7432023",
+        "kind": "metric",
+        "text": "Independent replay contradicted the alert; observation window overlaps a maintenance probe.",
+        "service": "payment",
+        "source": "cross-check",
+        "at": "2026-04-29T16:00:05+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-029",
+    "title": "Receipt delivery lag increased",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "3bd15f0e5",
+        "kind": "log",
+        "text": "Oldest pending job reached 94 seconds while arrivals exceeded completions.",
+        "service": "worker",
+        "source": "request trace",
+        "at": "2026-05-15T01:00:04+00:00"
+      },
+      {
+        "id": "cf380a5ca",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-05-15T00:59:30+00:00"
+      },
+      {
+        "id": "992f2ee18",
+        "kind": "change",
+        "text": "Worker replicas changed from eight to one.",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-05-15T00:58:30+00:00"
+      },
+      {
+        "id": "fe2cf9472",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-05-15T00:58:00+00:00"
+      },
+      {
+        "id": "5313d8ff6",
+        "kind": "metric",
+        "text": "Request p95 rose from 99 to 687 ms.",
+        "service": "worker",
+        "source": "service monitor",
+        "at": "2026-05-15T01:00:09+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-030",
+    "title": "Queue age grew throughout the sale",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "348cbe743",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-04-11T12:58:00+00:00"
+      },
+      {
+        "id": "0dbc930b3",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-04-11T12:59:30+00:00"
+      },
+      {
+        "id": "fdaf7e9eb",
+        "kind": "change",
+        "text": "Consumer count fell from six to one at rollout.",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-04-11T12:58:30+00:00"
+      },
+      {
+        "id": "2d598fd1d",
+        "kind": "metric",
+        "text": "Request p95 rose from 110 to 724 ms.",
+        "service": "worker",
+        "source": "service monitor",
+        "at": "2026-04-11T13:00:09+00:00"
+      },
+      {
+        "id": "1b37dd4d5",
+        "kind": "log",
+        "text": "Enqueue rate exceeded drain rate for twelve windows.",
+        "service": "worker",
+        "source": "request trace",
+        "at": "2026-04-11T13:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-031",
+    "title": "Checkout rejected successful payments",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "7c0a226bb",
+        "kind": "metric",
+        "text": "Request p95 rose from 103 to 517 ms.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-05-15T20:00:09+00:00"
+      },
+      {
+        "id": "33f74c834",
+        "kind": "log",
+        "text": "Decoder expected numeric amount but received a string.",
+        "service": "payment",
+        "source": "request trace",
+        "at": "2026-05-15T20:00:04+00:00"
+      },
+      {
+        "id": "9444d03ac",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-05-15T19:58:00+00:00"
+      },
+      {
+        "id": "2f501efac",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-05-15T19:59:30+00:00"
+      },
+      {
+        "id": "e96c38a39",
+        "kind": "change",
+        "text": "Contract fixture changed amount encoding to quoted decimals.",
+        "service": "payment",
+        "source": "release manifest",
+        "at": "2026-05-15T19:58:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-032",
+    "title": "Payment replies failed validation",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "9e9dfd1a0",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-04-25T15:59:30+00:00"
+      },
+      {
+        "id": "68ca35e43",
+        "kind": "change",
+        "text": "Serializer now emits monetary totals as string values.",
+        "service": "payment",
+        "source": "release manifest",
+        "at": "2026-04-25T15:58:30+00:00"
+      },
+      {
+        "id": "79c8da894",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-04-25T15:58:00+00:00"
+      },
+      {
+        "id": "15ef20250",
+        "kind": "metric",
+        "text": "Request p95 rose from 95 to 519 ms.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-04-25T16:00:09+00:00"
+      },
+      {
+        "id": "d0ea88bf1",
+        "kind": "log",
+        "text": "Response validation rejected field total as text.",
+        "service": "payment",
+        "source": "request trace",
+        "at": "2026-04-25T16:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-033",
+    "title": "An intermittent alert needs triage",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "ce4d3570d",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-04-18T07:58:00+00:00"
+      },
+      {
+        "id": "b572c24ea",
+        "kind": "metric",
+        "text": "Request rate and error ratio stayed inside the reference interval.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-04-18T08:00:08+00:00"
+      },
+      {
+        "id": "c9f0644a3",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-04-18T07:59:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-034",
+    "title": "Worker startup failed after dependency refresh",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "b5d3d2dbd",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-04-29T23:59:30+00:00"
+      },
+      {
+        "id": "215fb14fc",
+        "kind": "log",
+        "text": "Import failed for the renderer format_v2 symbol.",
+        "service": "worker",
+        "source": "request trace",
+        "at": "2026-04-30T00:00:04+00:00"
+      },
+      {
+        "id": "ed9739cae",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-04-29T23:58:00+00:00"
+      },
+      {
+        "id": "9c14771e9",
+        "kind": "metric",
+        "text": "Request p95 rose from 119 to 765 ms.",
+        "service": "worker",
+        "source": "service monitor",
+        "at": "2026-04-30T00:00:09+00:00"
+      },
+      {
+        "id": "bb1c15922",
+        "kind": "change",
+        "text": "Package lock upgraded the renderer across a major version.",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-04-29T23:58:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-035",
+    "title": "Receipt formatter would not load",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "755816c75",
+        "kind": "log",
+        "text": "Module resolver could not find the template entry point.",
+        "service": "worker",
+        "source": "request trace",
+        "at": "2026-04-24T05:00:04+00:00"
+      },
+      {
+        "id": "006ab0ae1",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-04-24T04:58:00+00:00"
+      },
+      {
+        "id": "b5627388f",
+        "kind": "metric",
+        "text": "Request p95 rose from 106 to 427 ms.",
+        "service": "worker",
+        "source": "service monitor",
+        "at": "2026-04-24T05:00:09+00:00"
+      },
+      {
+        "id": "9fdda05e9",
+        "kind": "change",
+        "text": "Dependency manifest selects an incompatible template release.",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-04-24T04:58:30+00:00"
+      },
+      {
+        "id": "e05469ac9",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-04-24T04:59:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-036",
+    "title": "New bookings failed after deploy",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "4964eb1b6",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-05-19T03:59:30+00:00"
+      },
+      {
+        "id": "d7e3190ab",
+        "kind": "metric",
+        "text": "Request p95 rose from 80 to 410 ms.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-05-19T04:00:09+00:00"
+      },
+      {
+        "id": "096656659",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-05-19T03:58:00+00:00"
+      },
+      {
+        "id": "d80b5062f",
+        "kind": "change",
+        "text": "Schema revision remained one migration behind the application.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-05-19T03:58:30+00:00"
+      },
+      {
+        "id": "1ce841e9e",
+        "kind": "log",
+        "text": "Database reported unknown column venue_revision.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-05-19T04:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-037",
+    "title": "Reservation writes failed on a new field",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "5093440b4",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-05-04T08:58:00+00:00"
+      },
+      {
+        "id": "291f68360",
+        "kind": "metric",
+        "text": "Request p95 rose from 95 to 706 ms.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-05-04T09:00:09+00:00"
+      },
+      {
+        "id": "1d75753c2",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-05-04T08:59:30+00:00"
+      },
+      {
+        "id": "9f7857b76",
+        "kind": "change",
+        "text": "Migration ledger shows the writer deployed before its column.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-05-04T08:58:30+00:00"
+      },
+      {
+        "id": "7a61713db",
+        "kind": "log",
+        "text": "Insert failed because checkout_epoch was absent.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-05-04T09:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-038",
+    "title": "An intermittent alert needs triage",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "826112d59",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-04-20T20:59:30+00:00"
+      },
+      {
+        "id": "e95f87055",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-04-20T20:58:00+00:00"
+      },
+      {
+        "id": "861c13b49",
+        "kind": "log",
+        "text": "Database reported unknown column venue_revision.",
+        "service": "booking",
+        "source": "sampled trace",
+        "at": "2026-04-20T21:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-039",
+    "title": "Traffic rose while unique checkouts stayed flat",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "7e95cc1a8",
+        "kind": "change",
+        "text": "Backoff policy changed to zero delay.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-04-16T21:58:30+00:00"
+      },
+      {
+        "id": "aa0b2897d",
+        "kind": "log",
+        "text": "Attempt count reached 12 for one trace.",
+        "service": "gateway",
+        "source": "request trace",
+        "at": "2026-04-16T22:00:04+00:00"
+      },
+      {
+        "id": "001165049",
+        "kind": "metric",
+        "text": "Request p95 rose from 116 to 772 ms.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-04-16T22:00:09+00:00"
+      },
+      {
+        "id": "2633b456b",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-04-16T21:59:30+00:00"
+      },
+      {
+        "id": "190658c5f",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-04-16T21:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-040",
+    "title": "Gateway requests multiplied during slowdown",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "b5dfc4902",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-05-04T19:59:30+00:00"
+      },
+      {
+        "id": "cf5ed2c46",
+        "kind": "change",
+        "text": "Retry layers enabled simultaneously at two boundaries.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-05-04T19:58:30+00:00"
+      },
+      {
+        "id": "6a9b4bc08",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-04T19:58:00+00:00"
+      },
+      {
+        "id": "8742059f9",
+        "kind": "metric",
+        "text": "Request p95 rose from 110 to 675 ms.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-05-04T20:00:09+00:00"
+      },
+      {
+        "id": "60c55bb7f",
+        "kind": "log",
+        "text": "Retry fanout multiplied at both proxy and client.",
+        "service": "gateway",
+        "source": "request trace",
+        "at": "2026-05-04T20:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-041",
+    "title": "Available count became negative",
+    "service": "inventory",
+    "evidence": [
+      {
+        "id": "54bc1c130",
+        "kind": "metric",
+        "text": "Request p95 rose from 115 to 863 ms.",
+        "service": "inventory",
+        "source": "service monitor",
+        "at": "2026-04-26T23:00:09+00:00"
+      },
+      {
+        "id": "aae181bd5",
+        "kind": "log",
+        "text": "Balance delta was two units for a one-seat release.",
+        "service": "inventory",
+        "source": "request trace",
+        "at": "2026-04-26T23:00:04+00:00"
+      },
+      {
+        "id": "292a01098",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "inventory",
+        "source": "health sampler",
+        "at": "2026-04-26T22:59:30+00:00"
+      },
+      {
+        "id": "783d7f412",
+        "kind": "change",
+        "text": "Ledger formula subtracts held seats twice.",
+        "service": "inventory",
+        "source": "release manifest",
+        "at": "2026-04-26T22:58:30+00:00"
+      },
+      {
+        "id": "229d86c22",
+        "kind": "dependency",
+        "text": "inventory participates in the TicketFlow checkout path.",
+        "service": "inventory",
+        "source": "topology",
+        "at": "2026-04-26T22:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-042",
+    "title": "Seat balance drifted after cancellations",
+    "service": "inventory",
+    "evidence": [
+      {
+        "id": "0b7388057",
+        "kind": "metric",
+        "text": "Request p95 rose from 83 to 844 ms.",
+        "service": "inventory",
+        "source": "service monitor",
+        "at": "2026-04-29T04:00:09+00:00"
+      },
+      {
+        "id": "6c794bf1e",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "inventory",
+        "source": "health sampler",
+        "at": "2026-04-29T03:59:30+00:00"
+      },
+      {
+        "id": "d407d54b4",
+        "kind": "dependency",
+        "text": "inventory participates in the TicketFlow checkout path.",
+        "service": "inventory",
+        "source": "topology",
+        "at": "2026-04-29T03:58:00+00:00"
+      },
+      {
+        "id": "480df0354",
+        "kind": "log",
+        "text": "Release counter advanced twice for one allocation.",
+        "service": "inventory",
+        "source": "request trace",
+        "at": "2026-04-29T04:00:04+00:00"
+      },
+      {
+        "id": "415e4056f",
+        "kind": "change",
+        "text": "Aggregation expression repeats the pending allocation term.",
+        "service": "inventory",
+        "source": "release manifest",
+        "at": "2026-04-29T03:58:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-043",
+    "title": "An intermittent alert needs triage",
+    "service": "inventory",
+    "evidence": [
+      {
+        "id": "576e6eacc",
+        "kind": "metric",
+        "text": "Independent replay contradicted the alert; observation window overlaps a maintenance probe.",
+        "service": "inventory",
+        "source": "cross-check",
+        "at": "2026-04-14T00:00:05+00:00"
+      },
+      {
+        "id": "f9f5eed97",
+        "kind": "dependency",
+        "text": "inventory participates in the TicketFlow checkout path.",
+        "service": "inventory",
+        "source": "topology",
+        "at": "2026-04-13T23:58:00+00:00"
+      },
+      {
+        "id": "646e87c8b",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "inventory",
+        "source": "health sampler",
+        "at": "2026-04-13T23:59:30+00:00"
+      },
+      {
+        "id": "1979c4bae",
+        "kind": "log",
+        "text": "Balance delta was two units for a one-seat release.",
+        "service": "inventory",
+        "source": "sampled trace",
+        "at": "2026-04-14T00:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-044",
+    "title": "Repeated settlement appeared on retry",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "1c91d8af2",
+        "kind": "change",
+        "text": "Dedupe lookup moved after the ledger write.",
+        "service": "payment",
+        "source": "release manifest",
+        "at": "2026-05-15T04:58:30+00:00"
+      },
+      {
+        "id": "b00a9d163",
+        "kind": "metric",
+        "text": "Request p95 rose from 89 to 802 ms.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-05-15T05:00:09+00:00"
+      },
+      {
+        "id": "edd50311a",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-05-15T04:58:00+00:00"
+      },
+      {
+        "id": "d974b21e9",
+        "kind": "log",
+        "text": "Repeated payment key produced distinct settlement records.",
+        "service": "payment",
+        "source": "request trace",
+        "at": "2026-05-15T05:00:04+00:00"
+      },
+      {
+        "id": "9ba1cc1c0",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-05-15T04:59:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-045",
+    "title": "One purchase produced two ledger entries",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "cc5415c1b",
+        "kind": "metric",
+        "text": "Request p95 rose from 94 to 685 ms.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-05-13T15:00:09+00:00"
+      },
+      {
+        "id": "b01d0c24f",
+        "kind": "log",
+        "text": "Replay nonce matched a prior debit but posted another.",
+        "service": "payment",
+        "source": "request trace",
+        "at": "2026-05-13T15:00:04+00:00"
+      },
+      {
+        "id": "f20873319",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-05-13T14:59:30+00:00"
+      },
+      {
+        "id": "7cb043a63",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-05-13T14:58:00+00:00"
+      },
+      {
+        "id": "5cf000348",
+        "kind": "change",
+        "text": "Idempotency guard disabled on the settlement path.",
+        "service": "payment",
+        "source": "release manifest",
+        "at": "2026-05-13T14:58:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-046",
+    "title": "Failures clustered in one zone",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "157c4ef5a",
+        "kind": "metric",
+        "text": "Request p95 rose from 110 to 635 ms.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-05-20T20:00:09+00:00"
+      },
+      {
+        "id": "a0902c702",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-05-20T19:59:30+00:00"
+      },
+      {
+        "id": "00e87216b",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-20T19:58:00+00:00"
+      },
+      {
+        "id": "cc2a01e60",
+        "kind": "change",
+        "text": "West target group retained the drained booking endpoint.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-05-20T19:58:30+00:00"
+      },
+      {
+        "id": "6480e1420",
+        "kind": "log",
+        "text": "Zone west had errors while east probes stayed healthy.",
+        "service": "gateway",
+        "source": "request trace",
+        "at": "2026-05-20T20:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-047",
+    "title": "Traffic in the west region stalled",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "3433d8e29",
+        "kind": "log",
+        "text": "Regional errors clustered behind a single routing group.",
+        "service": "gateway",
+        "source": "request trace",
+        "at": "2026-05-07T16:00:04+00:00"
+      },
+      {
+        "id": "49eef4e9f",
+        "kind": "metric",
+        "text": "Request p95 rose from 95 to 496 ms.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-05-07T16:00:09+00:00"
+      },
+      {
+        "id": "502733e9c",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-07T15:58:00+00:00"
+      },
+      {
+        "id": "3845119a4",
+        "kind": "change",
+        "text": "Regional target still references a decommissioned listener.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-05-07T15:58:30+00:00"
+      },
+      {
+        "id": "581a89f7c",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-05-07T15:59:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-048",
+    "title": "An intermittent alert needs triage",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "1954c742d",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-05-12T03:59:30+00:00"
+      },
+      {
+        "id": "5a97a91e2",
+        "kind": "metric",
+        "text": "Request rate and error ratio stayed inside the reference interval.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-05-12T04:00:08+00:00"
+      },
+      {
+        "id": "00a450c46",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-12T03:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-049",
+    "title": "Fresh reservations expired immediately",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "dd8bcf883",
+        "kind": "log",
+        "text": "Clock delta on the expiry worker reached 180 seconds.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-04-26T00:00:04+00:00"
+      },
+      {
+        "id": "c6ae01aef",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-04-25T23:58:00+00:00"
+      },
+      {
+        "id": "bc605aedf",
+        "kind": "metric",
+        "text": "Request p95 rose from 106 to 522 ms.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-04-26T00:00:09+00:00"
+      },
+      {
+        "id": "ae1f19a93",
+        "kind": "change",
+        "text": "Time sync service was disabled in the worker image.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-04-25T23:58:30+00:00"
+      },
+      {
+        "id": "741dae808",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-04-25T23:59:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-050",
+    "title": "New holds expired before confirmation",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "70e08c302",
+        "kind": "change",
+        "text": "Clock source changed to an unsynchronised local provider.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-05-17T04:58:30+00:00"
+      },
+      {
+        "id": "2086b04f4",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-05-17T04:59:30+00:00"
+      },
+      {
+        "id": "84a44ced5",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-05-17T04:58:00+00:00"
+      },
+      {
+        "id": "33e651006",
+        "kind": "log",
+        "text": "Time probe measured a positive wall-clock offset.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-05-17T05:00:04+00:00"
+      },
+      {
+        "id": "60b279954",
+        "kind": "metric",
+        "text": "Request p95 rose from 105 to 479 ms.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-05-17T05:00:09+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-051",
+    "title": "Bulk checkout requests failed",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "72491d495",
+        "kind": "metric",
+        "text": "Request p95 rose from 85 to 642 ms.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-04-30T17:00:09+00:00"
+      },
+      {
+        "id": "796ad0a9f",
+        "kind": "change",
+        "text": "Ingress body limit reduced below the documented contract.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-04-30T16:58:30+00:00"
+      },
+      {
+        "id": "3ccfb5f5e",
+        "kind": "log",
+        "text": "Body length crossed the gateway threshold at 32768 bytes.",
+        "service": "gateway",
+        "source": "request trace",
+        "at": "2026-04-30T17:00:04+00:00"
+      },
+      {
+        "id": "b71556825",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-04-30T16:58:00+00:00"
+      },
+      {
+        "id": "40ce4c3f3",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-04-30T16:59:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-052",
+    "title": "Large group reservations were rejected",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "adf0fb593",
+        "kind": "log",
+        "text": "Request size errors began only for large seat lists.",
+        "service": "gateway",
+        "source": "request trace",
+        "at": "2026-04-25T11:00:04+00:00"
+      },
+      {
+        "id": "603325ef7",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-04-25T10:58:00+00:00"
+      },
+      {
+        "id": "1d85e2e23",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-04-25T10:59:30+00:00"
+      },
+      {
+        "id": "7a2e1d3c5",
+        "kind": "metric",
+        "text": "Request p95 rose from 88 to 740 ms.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-04-25T11:00:09+00:00"
+      },
+      {
+        "id": "9d7c27dcf",
+        "kind": "change",
+        "text": "Body cap dropped from 256 KiB to 32 KiB.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-04-25T10:58:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-053",
+    "title": "An intermittent alert needs triage",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "1af1d1ed4",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-05-07T19:59:30+00:00"
+      },
+      {
+        "id": "0cd12f1cc",
+        "kind": "log",
+        "text": "Body length crossed the gateway threshold at 32768 bytes.",
+        "service": "gateway",
+        "source": "sampled trace",
+        "at": "2026-05-07T20:00:04+00:00"
+      },
+      {
+        "id": "05ecb39ea",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-07T19:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-054",
+    "title": "Inventory reads repeatedly hit storage",
+    "service": "inventory",
+    "evidence": [
+      {
+        "id": "149efceb9",
+        "kind": "log",
+        "text": "Evicted keys increased while memory stayed at the limit.",
+        "service": "inventory",
+        "source": "request trace",
+        "at": "2026-05-05T11:00:04+00:00"
+      },
+      {
+        "id": "123b3be30",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "inventory",
+        "source": "health sampler",
+        "at": "2026-05-05T10:59:30+00:00"
+      },
+      {
+        "id": "e8d66fcd8",
+        "kind": "dependency",
+        "text": "inventory participates in the TicketFlow checkout path.",
+        "service": "inventory",
+        "source": "topology",
+        "at": "2026-05-05T10:58:00+00:00"
+      },
+      {
+        "id": "ca78281f3",
+        "kind": "metric",
+        "text": "Request p95 rose from 97 to 716 ms.",
+        "service": "inventory",
+        "source": "service monitor",
+        "at": "2026-05-05T11:00:09+00:00"
+      },
+      {
+        "id": "602722105",
+        "kind": "change",
+        "text": "Redis memory quota reduced to one quarter.",
+        "service": "inventory",
+        "source": "release manifest",
+        "at": "2026-05-05T10:58:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-055",
+    "title": "Cache hit rate fell during browsing",
+    "service": "inventory",
+    "evidence": [
+      {
+        "id": "f5437a3ee",
+        "kind": "change",
+        "text": "Cache allocation cut below the active inventory working set.",
+        "service": "inventory",
+        "source": "release manifest",
+        "at": "2026-04-24T14:58:30+00:00"
+      },
+      {
+        "id": "6351534c7",
+        "kind": "metric",
+        "text": "Request p95 rose from 94 to 869 ms.",
+        "service": "inventory",
+        "source": "service monitor",
+        "at": "2026-04-24T15:00:09+00:00"
+      },
+      {
+        "id": "21d444f9d",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "inventory",
+        "source": "health sampler",
+        "at": "2026-04-24T14:59:30+00:00"
+      },
+      {
+        "id": "23598f8c8",
+        "kind": "dependency",
+        "text": "inventory participates in the TicketFlow checkout path.",
+        "service": "inventory",
+        "source": "topology",
+        "at": "2026-04-24T14:58:00+00:00"
+      },
+      {
+        "id": "1bc0b21bd",
+        "kind": "log",
+        "text": "Cache eviction count rose across unrelated events.",
+        "service": "inventory",
+        "source": "request trace",
+        "at": "2026-04-24T15:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-056",
+    "title": "One consumer lagged behind the fleet",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "2e225f99c",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-05-05T04:58:00+00:00"
+      },
+      {
+        "id": "73f1866c2",
+        "kind": "log",
+        "text": "Partition seven received 94 percent of new messages.",
+        "service": "worker",
+        "source": "request trace",
+        "at": "2026-05-05T05:00:04+00:00"
+      },
+      {
+        "id": "33b287849",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-05-05T04:59:30+00:00"
+      },
+      {
+        "id": "51067bdae",
+        "kind": "metric",
+        "text": "Request p95 rose from 97 to 750 ms.",
+        "service": "worker",
+        "source": "service monitor",
+        "at": "2026-05-05T05:00:09+00:00"
+      },
+      {
+        "id": "43bc45e62",
+        "kind": "change",
+        "text": "Partition key changed from booking ID to venue country.",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-05-05T04:58:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-057",
+    "title": "Most workers stayed idle during a backlog",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "614fe76e1",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-05-22T04:59:30+00:00"
+      },
+      {
+        "id": "d22195e1a",
+        "kind": "log",
+        "text": "Shard distribution concentrated bookings on a single consumer.",
+        "service": "worker",
+        "source": "request trace",
+        "at": "2026-05-22T05:00:04+00:00"
+      },
+      {
+        "id": "46d3d16b5",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-05-22T04:58:00+00:00"
+      },
+      {
+        "id": "22dc3b2c6",
+        "kind": "change",
+        "text": "Routing hash now uses a low-cardinality region field.",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-05-22T04:58:30+00:00"
+      },
+      {
+        "id": "65a3b0fa4",
+        "kind": "metric",
+        "text": "Request p95 rose from 86 to 580 ms.",
+        "service": "worker",
+        "source": "service monitor",
+        "at": "2026-05-22T05:00:09+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-058",
+    "title": "An intermittent alert needs triage",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "b9d46256d",
+        "kind": "log",
+        "text": "Partition seven received 94 percent of new messages.",
+        "service": "worker",
+        "source": "sampled trace",
+        "at": "2026-04-20T23:00:04+00:00"
+      },
+      {
+        "id": "4010f17c3",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-04-20T22:59:30+00:00"
+      },
+      {
+        "id": "2e0c30c3f",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-04-20T22:58:00+00:00"
+      },
+      {
+        "id": "dc2c8488b",
+        "kind": "metric",
+        "text": "Independent replay contradicted the alert; observation window overlaps a maintenance probe.",
+        "service": "worker",
+        "source": "cross-check",
+        "at": "2026-04-20T23:00:05+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-059",
+    "title": "Charged totals disagreed with invoices",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "0cfb4507d",
+        "kind": "change",
+        "text": "Conversion step now applies the minor-unit factor twice.",
+        "service": "payment",
+        "source": "release manifest",
+        "at": "2026-04-14T00:58:30+00:00"
+      },
+      {
+        "id": "c2ead5c4e",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-04-14T00:59:30+00:00"
+      },
+      {
+        "id": "70b54e957",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-04-14T00:58:00+00:00"
+      },
+      {
+        "id": "b136dd231",
+        "kind": "metric",
+        "text": "Request p95 rose from 96 to 717 ms.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-04-14T01:00:09+00:00"
+      },
+      {
+        "id": "2d990a02f",
+        "kind": "log",
+        "text": "Minor-unit amount was one hundred times the invoice.",
+        "service": "payment",
+        "source": "request trace",
+        "at": "2026-04-14T01:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-060",
+    "title": "Settlement amounts shifted by two decimal places",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "f4370d2e1",
+        "kind": "change",
+        "text": "Amount adapter rescales an already integer cent value.",
+        "service": "payment",
+        "source": "release manifest",
+        "at": "2026-05-06T10:58:30+00:00"
+      },
+      {
+        "id": "1d1f5630c",
+        "kind": "log",
+        "text": "Heartbeat accepted for an unrelated request.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-05-06T10:59:30+00:00"
+      },
+      {
+        "id": "7aab6a5db",
+        "kind": "log",
+        "text": "Processor total differed by exactly the currency exponent.",
+        "service": "payment",
+        "source": "request trace",
+        "at": "2026-05-06T11:00:04+00:00"
+      },
+      {
+        "id": "b36c12f59",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-05-06T10:58:00+00:00"
+      },
+      {
+        "id": "95aa29632",
+        "kind": "metric",
+        "text": "Request p95 rose from 87 to 763 ms.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-05-06T11:00:09+00:00"
       }
     ]
   }

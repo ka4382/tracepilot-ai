@@ -1,0 +1,386 @@
+[
+  {
+    "cause": "pool_capacity",
+    "service": "booking",
+    "variants": [
+      [
+        "Bookings stalled during the evening sale",
+        "Connection checkout waited 3000 ms while SQL execution remained 4 ms.",
+        "pool_max changed from 24 to 2 before traffic opened."
+      ],
+      [
+        "Checkout latency rose after a capacity update",
+        "DB borrow queue exceeded 37 while statement p95 stayed flat.",
+        "Deployment reduced the available session slots from 18 to 3."
+      ]
+    ]
+  },
+  {
+    "cause": "lock_contention",
+    "service": "booking",
+    "variants": [
+      [
+        "Seat claims slowed at checkout",
+        "Row lock wait reached 8 seconds for the same seat range.",
+        "Transaction scope now includes receipt rendering."
+      ],
+      [
+        "Booking writes queued behind one transaction",
+        "Blocked writer accumulated 9 seconds on the reservation table.",
+        "Commit boundary moved after the external confirmation."
+      ]
+    ]
+  },
+  {
+    "cause": "stale_cache",
+    "service": "inventory",
+    "variants": [
+      [
+        "Availability display lagged the ledger",
+        "Cache age exceeded 900 seconds after a sale.",
+        "Invalidation channel changed from seats.v2 to seats.v3 on publisher only."
+      ],
+      [
+        "Sold seats appeared available",
+        "Redis revision remained at 41 while ledger moved to 45.",
+        "Subscriber topic still points to the previous inventory feed."
+      ]
+    ]
+  },
+  {
+    "cause": "duplicate_booking",
+    "service": "booking",
+    "variants": [
+      [
+        "Two reservations appeared for one cart",
+        "Same cart nonce produced two reservation IDs.",
+        "Unique cart constraint removed in the release schema."
+      ],
+      [
+        "Customer received two booking references",
+        "Identical checkout reference committed twice.",
+        "Reservation index changed from unique to ordinary."
+      ]
+    ]
+  },
+  {
+    "cause": "duplicate_job",
+    "service": "worker",
+    "variants": [
+      [
+        "Receipt jobs ran twice",
+        "Delivery tag 52 processed again after acknowledgement timeout.",
+        "Ack deadline fell below the measured processing time."
+      ],
+      [
+        "Notifications repeated after worker restart",
+        "Redelivered task generated a second receipt.",
+        "Visibility window changed to two seconds for a ten-second handler."
+      ]
+    ]
+  },
+  {
+    "cause": "timeout_budget",
+    "service": "gateway",
+    "variants": [
+      [
+        "Gateway closed successful requests early",
+        "Upstream response arrived after client deadline.",
+        "Route timeout changed from 1500 ms to 150 ms."
+      ],
+      [
+        "Checkout responses arrived after disconnect",
+        "Gateway deadline expired before a healthy booking reply.",
+        "Proxy budget shortened below measured service p95."
+      ]
+    ]
+  },
+  {
+    "cause": "partner_outage",
+    "service": "payment",
+    "variants": [
+      [
+        "Payment authorizations slowed",
+        "Acquirer returned 503 across both merchant routes.",
+        "External status feed marks an authorization disruption."
+      ],
+      [
+        "Authorization returned service unavailable",
+        "Processor returned unavailable across independent test accounts.",
+        "Partner probe failed from a separate synthetic region."
+      ]
+    ]
+  },
+  {
+    "cause": "timezone_offset",
+    "service": "notifications",
+    "variants": [
+      [
+        "Reminder emails arrived early",
+        "Reminder offset equals 19800 seconds for local events.",
+        "Venue timestamp parser now drops the zone suffix."
+      ],
+      [
+        "Event reminders shifted by one timezone",
+        "Schedule delta equals the venue UTC offset.",
+        "Calendar mapping changed from aware to naive local time."
+      ]
+    ]
+  },
+  {
+    "cause": "memory_limit",
+    "service": "worker",
+    "variants": [
+      [
+        "Receipt worker restarted under load",
+        "Resident bytes hit the container ceiling before restart.",
+        "Batch size increased from 40 to 800 receipts."
+      ],
+      [
+        "Batch jobs stopped before acknowledgement",
+        "RSS peak matched the cgroup memory boundary.",
+        "Buffer limit removed from rendering queue."
+      ]
+    ]
+  },
+  {
+    "cause": "route_config",
+    "service": "gateway",
+    "variants": [
+      [
+        "One booking route returned missing resource",
+        "Upstream path /v1/reserve returned 404.",
+        "Route map still targets the previous booking API."
+      ],
+      [
+        "Gateway directed bookings to an old endpoint",
+        "Forwarded prefix resolved to a retired resource.",
+        "Ingress mapping changed the version prefix."
+      ]
+    ]
+  },
+  {
+    "cause": "missing_setting",
+    "service": "payment",
+    "variants": [
+      [
+        "Payment process never became ready",
+        "Startup validation reported a required field absent.",
+        "Manifest omitted the settlement region reference."
+      ],
+      [
+        "Readiness failed after a release",
+        "Settings parser halted before opening its listener.",
+        "Environment mapping lacks the required region field."
+      ]
+    ]
+  },
+  {
+    "cause": "queue_capacity",
+    "service": "worker",
+    "variants": [
+      [
+        "Receipt delivery lag increased",
+        "Oldest pending job reached 94 seconds while arrivals exceeded completions.",
+        "Worker replicas changed from eight to one."
+      ],
+      [
+        "Queue age grew throughout the sale",
+        "Enqueue rate exceeded drain rate for twelve windows.",
+        "Consumer count fell from six to one at rollout."
+      ]
+    ]
+  },
+  {
+    "cause": "response_schema",
+    "service": "payment",
+    "variants": [
+      [
+        "Checkout rejected successful payments",
+        "Decoder expected numeric amount but received a string.",
+        "Contract fixture changed amount encoding to quoted decimals."
+      ],
+      [
+        "Payment replies failed validation",
+        "Response validation rejected field total as text.",
+        "Serializer now emits monetary totals as string values."
+      ]
+    ]
+  },
+  {
+    "cause": "dependency_version",
+    "service": "worker",
+    "variants": [
+      [
+        "Worker startup failed after dependency refresh",
+        "Import failed for the renderer format_v2 symbol.",
+        "Package lock upgraded the renderer across a major version."
+      ],
+      [
+        "Receipt formatter would not load",
+        "Module resolver could not find the template entry point.",
+        "Dependency manifest selects an incompatible template release."
+      ]
+    ]
+  },
+  {
+    "cause": "migration_order",
+    "service": "booking",
+    "variants": [
+      [
+        "New bookings failed after deploy",
+        "Database reported unknown column venue_revision.",
+        "Schema revision remained one migration behind the application."
+      ],
+      [
+        "Reservation writes failed on a new field",
+        "Insert failed because checkout_epoch was absent.",
+        "Migration ledger shows the writer deployed before its column."
+      ]
+    ]
+  },
+  {
+    "cause": "retry_amplification",
+    "service": "gateway",
+    "variants": [
+      [
+        "Traffic rose while unique checkouts stayed flat",
+        "Attempt count reached 12 for one trace.",
+        "Backoff policy changed to zero delay."
+      ],
+      [
+        "Gateway requests multiplied during slowdown",
+        "Retry fanout multiplied at both proxy and client.",
+        "Retry layers enabled simultaneously at two boundaries."
+      ]
+    ]
+  },
+  {
+    "cause": "inventory_math",
+    "service": "inventory",
+    "variants": [
+      [
+        "Available count became negative",
+        "Balance delta was two units for a one-seat release.",
+        "Ledger formula subtracts held seats twice."
+      ],
+      [
+        "Seat balance drifted after cancellations",
+        "Release counter advanced twice for one allocation.",
+        "Aggregation expression repeats the pending allocation term."
+      ]
+    ]
+  },
+  {
+    "cause": "missing_idempotency",
+    "service": "payment",
+    "variants": [
+      [
+        "Repeated settlement appeared on retry",
+        "Repeated payment key produced distinct settlement records.",
+        "Dedupe lookup moved after the ledger write."
+      ],
+      [
+        "One purchase produced two ledger entries",
+        "Replay nonce matched a prior debit but posted another.",
+        "Idempotency guard disabled on the settlement path."
+      ]
+    ]
+  },
+  {
+    "cause": "partial_region",
+    "service": "gateway",
+    "variants": [
+      [
+        "Failures clustered in one zone",
+        "Zone west had errors while east probes stayed healthy.",
+        "West target group retained the drained booking endpoint."
+      ],
+      [
+        "Traffic in the west region stalled",
+        "Regional errors clustered behind a single routing group.",
+        "Regional target still references a decommissioned listener."
+      ]
+    ]
+  },
+  {
+    "cause": "clock_skew",
+    "service": "booking",
+    "variants": [
+      [
+        "Fresh reservations expired immediately",
+        "Clock delta on the expiry worker reached 180 seconds.",
+        "Time sync service was disabled in the worker image."
+      ],
+      [
+        "New holds expired before confirmation",
+        "Time probe measured a positive wall-clock offset.",
+        "Clock source changed to an unsynchronised local provider."
+      ]
+    ]
+  },
+  {
+    "cause": "payload_limit",
+    "service": "gateway",
+    "variants": [
+      [
+        "Bulk checkout requests failed",
+        "Body length crossed the gateway threshold at 32768 bytes.",
+        "Ingress body limit reduced below the documented contract."
+      ],
+      [
+        "Large group reservations were rejected",
+        "Request size errors began only for large seat lists.",
+        "Body cap dropped from 256 KiB to 32 KiB."
+      ]
+    ]
+  },
+  {
+    "cause": "cache_eviction",
+    "service": "inventory",
+    "variants": [
+      [
+        "Inventory reads repeatedly hit storage",
+        "Evicted keys increased while memory stayed at the limit.",
+        "Redis memory quota reduced to one quarter."
+      ],
+      [
+        "Cache hit rate fell during browsing",
+        "Cache eviction count rose across unrelated events.",
+        "Cache allocation cut below the active inventory working set."
+      ]
+    ]
+  },
+  {
+    "cause": "partition_skew",
+    "service": "worker",
+    "variants": [
+      [
+        "One consumer lagged behind the fleet",
+        "Partition seven received 94 percent of new messages.",
+        "Partition key changed from booking ID to venue country."
+      ],
+      [
+        "Most workers stayed idle during a backlog",
+        "Shard distribution concentrated bookings on a single consumer.",
+        "Routing hash now uses a low-cardinality region field."
+      ]
+    ]
+  },
+  {
+    "cause": "currency_scale",
+    "service": "payment",
+    "variants": [
+      [
+        "Charged totals disagreed with invoices",
+        "Minor-unit amount was one hundred times the invoice.",
+        "Conversion step now applies the minor-unit factor twice."
+      ],
+      [
+        "Settlement amounts shifted by two decimal places",
+        "Processor total differed by exactly the currency exponent.",
+        "Amount adapter rescales an already integer cent value."
+      ]
+    ]
+  }
+]

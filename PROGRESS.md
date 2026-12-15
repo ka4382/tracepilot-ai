@@ -4,3 +4,4 @@
 |---|---|---|---|---|---|---|
 | Setup | Inventory and origin | Verified | 1/2 | Remote ref and local tree match | 726e7b5 (base) | 11:13 IST |
 | Architecture | Roadmap and design | Reviewed | 1/2 | Weights total 100 | See git log | 11:13 IST |
+| TicketFlow | 60 cases and five isolated recovery components verified | Verified | See TASKS.md | Local checks | after 36cc6a0 | 11:19 IST |

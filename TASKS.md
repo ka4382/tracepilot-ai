@@ -3,7 +3,7 @@
 ## Setup (3%)
 
 - [x] Inspect repository and environment
-- [ ] Lock project dependencies
+- [x] Lock project dependencies
 
 ## Architecture (4%)
 
@@ -12,13 +12,13 @@
 
 ## Backend (10%)
 
-- [ ] Create and retrieve incidents
+- [x] Create and retrieve incidents
 - [ ] Validate uploads, pagination and exports
 
 ## Simulator (7%)
 
-- [ ] Freeze 50+ scenarios with noise
-- [ ] Validate five executable recovery cases
+- [x] Freeze 50+ scenarios with noise
+- [x] Validate five executable recovery cases
 
 ## Orchestration (12%)
 
