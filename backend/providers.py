@@ -29,9 +29,23 @@ class Decision(Strict):
     )
 
 
+EXTRA_CAUSE_LABELS = (
+    "certificate_expiry",
+    "connection_leak",
+    "deadlock_cycle",
+    "dns_resolution_drift",
+    "rate_limiter_misconfig",
+    "thread_pool_starvation",
+)
+
+
 @lru_cache
 def procedures():
     return json.loads((ROOT / "data/procedures.json").read_text(encoding="utf-8"))
+
+
+def cause_labels() -> list[str]:
+    return sorted(set(procedures()) | set(EXTRA_CAUSE_LABELS))
 
 
 def candidates(rows):
@@ -239,7 +253,7 @@ async def decide(state, force_finish=False, transport=None):
             for h in state.get("history", [])
         ],
         "prior_hypotheses": state.get("hypotheses", []),
-        "known_cause_labels": list(procedures()),
+        "known_cause_labels": cause_labels(),
         "schema": Decision.model_json_schema(),
         "incident": state["description"],
         "service": state["service"],
