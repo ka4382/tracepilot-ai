@@ -1,29 +1,19 @@
 # Resume TracePilot development
 
-**Current state.** Published to `https://github.com/ka4382/tracepilot-ai` (`main`). GitHub Actions CI (`application` and `compose` jobs) is passing. All local backend tests (29 passed, 87% coverage), Ruff, mypy, ESLint, Next.js static export, Playwright desktop/mobile E2E workflows (2 passed), and deterministic `v1`/`v2`/`all` benchmarks are verified.
+**Current state.** Published to `https://github.com/ka4382/tracepilot-ai` (`main`). All Phase 26 real AI validation, live 43-incident benchmarking (`gemini-3.5-flash-lite`), `all-MiniLM-L6-v2` neural retrieval ablation, UI screenshots, and recruiter documentation are complete and verified.
 
-**Completed by Hydrogen (Phases 17–25):**
-- Audited codebase, fixed live LLM adapters (`backend/providers.py`), replanning context, `input_tokens`/`output_tokens` tracking, and live `report()` grounding (`backend/graph.py`).
-- Expanded dataset to 108 family-disjoint scenarios (`TF-001..TF-108` across 30 families), separating `benchmarks/results/deterministic/` from `benchmarks/results/live/`.
-- Fixed GitHub Actions workflow (`actions/checkout@v7`, `fetch-depth: 0`) and verified both `application` and `compose` jobs pass remotely.
-- Polished Next.js UI (active `provider/model`, token breakdown, planner rationale, tool status, live vs deterministic evaluation panel) and captured 4 screenshots.
-- Updated `README.md`, `docs/recruiter-overview.md`, `docs/demo-script.md`, `docs/technical-deep-dive.md`, `docs/interview/resume-bullets.md`, and `docs/deployment.md`.
+**Verified live & local metrics:**
+- **Live Benchmark (`gemini-3.5-flash-lite`, 43 held-out cases / 129 trials):** `RAG 93.0%` Top-1 (`95.7%` on `v2`, `69,748` tokens), `Single pass 86.0%` (`58,776` tokens), `Agent 74.4%` (`88.4%` Top-3, `100%` abstention, `145,887` tokens). Archived in `benchmarks/results/live/`.
+- **Neural Retrieval Ablation (24 queries):** `hybrid_neural` (`BM25 + all-MiniLM-L6-v2`) achieved `0.958` Recall@3 / `0.868` MRR (`0.929` Semantic Recall@3 vs `0.571` for `hybrid_hashing`). Archived in `benchmarks/results/retrieval_comparison.json`.
+- **Tests:** 32 backend tests (`86%` coverage), Ruff, mypy, ESLint, Next.js build, 2 Playwright E2E tests, Docker Compose smoke, and GitHub Actions CI (`application` + `compose`) passing.
 
-**Outstanding external dependencies (blocked on credentials):**
-1. **Live LLM execution & benchmark (`benchmarks/results/live/`):** Set `TRACEPILOT_PROVIDER=gemini`, `TRACEPILOT_MODEL=gemini-2.5-flash`, and `GEMINI_API_KEY` (or start local Ollama on `127.0.0.1:11434`), then run:
-   ```powershell
-   .\.venv\Scripts\python.exe -m benchmarks.evaluate --live --smoke --suite v2
-   .\.venv\Scripts\python.exe -m benchmarks.evaluate --live --suite all
-   ```
-2. **Hosted Langfuse OTLP trace verification:** Set `LANGFUSE_BASE_URL`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_PROJECT_ID`, then run one investigation and verify trace ingestion in Langfuse.
+**Outstanding external optional dependency:**
+- Hosted Langfuse OTLP ingestion (`LANGFUSE_BASE_URL`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_PROJECT_ID` in git-ignored `.env`).
 
-**Environment & verification commands:**
+**Quick verification commands:**
 ```powershell
 git status -sb
 .\scripts\test.ps1
-.\scripts\benchmark.ps1 -Smoke
-.\scripts\start.ps1
+.\.venv\Scripts\python.exe -m benchmarks.evaluate --retrieval-eval
+.\.venv\Scripts\python.exe -m benchmarks.evaluate --live --split test --suite all   # resumes from checkpoint.jsonl cleanly
 ```
-- Python venv: `.venv` (Python 3.11.6); Frontend: `frontend/` (Node 22.16.0).
-- Note on Windows sandbox: `pytest` tests using `asyncio.run` / `TestClient` require loopback socket access outside restricted sandboxes.
-- Running full Docker Compose profile (if active): `http://127.0.0.1:8010`; local demo port: `http://127.0.0.1:8000`.

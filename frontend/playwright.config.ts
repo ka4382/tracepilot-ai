@@ -32,6 +32,7 @@ export default defineConfig({
     env: {
       TRACEPILOT_DB: "sqlite:///.runtime/browser-" + Date.now() + ".db",
       TRACEPILOT_PROVIDER: "demo",
+      TRACEPILOT_MODEL: "ticketflow-rules-v1",
       TRACEPILOT_QUEUE: "local",
       TRACEPILOT_TOOLS: "local",
     },

@@ -3,9 +3,8 @@
 | Phase | Task | Status | Progress | Tests | Commit | Time |
 |---|---|---|---|---|---|---|
 | 0–16 | Initial Codex delivery | Verified | 31/32 | 26 backend, 2 Playwright, 88.24% cov | `d48ce16` | 12:24 IST |
-| 17 | Independent source audit & GitHub push | Verified | Complete | 26 backend, Ruff/mypy/Playwright, 26 commits pushed | `d48ce16` | 13:02 IST |
-| 18 | Live LLM adapters, replanning & grounding | Verified (contract) | Complete (live key pending) | 28 backend passed, mypy/ruff clean | `8dc758a` | 13:13 IST |
-| 19–20 | 108-case `v1+v2` benchmark & split isolation | Verified (deterministic) | Complete (live run pending) | 29 backend passed, `v1`/`v2`/`all` archived | `3df7ca0` | 13:23 IST |
-| 21–22 | GitHub publication & Actions CI v7 fix | Verified | Complete | Both `application` and `compose` CI jobs passed | `2168e48` | 13:34 IST |
-| 23 | UI provider/model/evaluation polish & screenshots | Verified | Complete | ESLint, Next.js build, 2 Playwright passed, 4 PNGs | `e334e84` | 13:37 IST |
-| 24–25 | Recruiter docs, deployment matrix & fresh clone test | In Progress | Finalizing | Fresh-clone verification next | Pending | 13:40 IST |
+| 17–25 | Audit, live adapters, `v2` dataset, GitHub CI, UI & docs | Verified | Complete | 29 backend, green GitHub CI, fresh clone | `4280462` | 13:34 IST |
+| 26.1–26.3 | `.env` Gemini key validation, `all-MiniLM-L6-v2` + `v002`, resumable benchmark | Verified | Complete | 32 backend (`86%` cov), 24-query retrieval ablation | `4d9e188` | 14:29 IST |
+| 26.4 | Title-leakage removal & 30-class taxonomy freeze | Verified | Complete | 32 backend, deterministic `v1`/`v2`/`all` | `ca473a1` | 14:36 IST |
+| 26.5 | Live Gemini evaluation (`43` held-out cases) & 5-case agent audit | Verified | 129/129 trials | `RAG 93.0%`, `Single 86.0%`, `Agent 74.4%`, `0` errors | Pending commit | 15:03 IST |
+| 26.6 | Final screenshots, recruiter docs & full verification | Verified | Complete | Backend, Playwright, Docker, MCP, secret scan | Final commit | 15:08 IST |

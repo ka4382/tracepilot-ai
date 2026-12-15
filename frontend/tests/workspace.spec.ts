@@ -49,7 +49,7 @@ test("investigate, inspect citations, approve, export and review benchmark", asy
     });
   await page.getByRole("button", { name: /Evaluation/ }).click();
   await expect(
-    page.getByRole("cell", { name: "Agent", exact: true }),
+    page.getByRole("cell", { name: "Agent", exact: true }).first(),
   ).toBeVisible();
   if (capture)
     await page.screenshot({

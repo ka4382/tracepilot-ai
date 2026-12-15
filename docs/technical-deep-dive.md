@@ -1,48 +1,29 @@
 # TracePilot AI — Technical Deep Dive
 
-## 1. System Architecture & Execution Profiles
+## 1. Execution Profiles & Durable State
 
-TracePilot runs under two verified deployment profiles sharing one backend contract (`backend/db.py`, `backend/runtime.py`):
+TracePilot supports two verified deployment profiles sharing one SQLAlchemy Core contract (`backend/db.py`, `backend/runtime.py`):
+- **Local Demo (`8000`):** FastAPI serves the static Next.js export (`frontend/out`), executes `asyncio` investigations on SQLite WAL, and calls local read-only tools.
+- **Full Distributed Stack (`8010`):** Docker Compose runs PostgreSQL 16 + `pgvector`, Redis 7, FastAPI (`api`), Celery (`worker`), and scoped **MCP stdio** child processes (`mcp_server/server.py`).
 
-- **Local Demo Profile (`8000`):** FastAPI serves the static Next.js export (`frontend/out`) from the same origin, executes investigations via `asyncio` background tasks against SQLite (WAL mode + `PRAGMA foreign_keys=ON`), and invokes read-only tools in-process.
-- **Full Distributed Profile (`8010`):** Docker Compose runs PostgreSQL 16 + `pgvector`, Redis 7, FastAPI API (`api`), Celery worker (`worker`), and per-investigation **MCP stdio** child processes (`mcp_server/server.py`).
+Every LangGraph node transition calls `runtime.change()`, atomically incrementing `investigations.version` (optimistic concurrency) and inserting an ordered `events` row in one SQL transaction—supporting SSE stream resume (`Last-Event-ID`), 90s lease recovery, cancel, and resume from the last committed `phase`.
 
-## 2. LangGraph Orchestration & Durable Checkpointing
+## 2. Live LLM Integration, Replanning & Citation Gate
 
-`backend/graph.py` defines a bounded 4-node `StateGraph`:
+`backend/providers.py` supports `gemini`, `openai`, `ollama`, and `demo` modes with zero silent fallback:
+- **Structured Outputs & Retries:** Uses `generationConfig.responseJsonSchema = Decision.model_json_schema()` for Gemini (`json_object` for OpenAI/Ollama), strips accidental Markdown fences, executes 1 bounded schema-repair retry on validation error, honors `Retry-After` / exponential backoff on `429/502/503/504`, and extracts `input_tokens`, `output_tokens`, and `tokens`.
+- **Replanning State:** Every step passes `allowed`, `remaining_budget`, `completed_tools`, `tool_history`, `prior_hypotheses`, and collected `evidence`, instructing the model to inspect runtime observations rather than guessing from titles and to replan if new evidence contradicts an earlier hypothesis (verified live in `TF-081` and `TF-071`).
+- **Grounding Gate (`backend/graph.py:report`):** Rejects hallucinated IDs, requires primary runtime observations (`log`/`metric`/`change`/`dependency`), and enforces `abstain` whenever `contradicting` is non-empty or `insufficient_evidence` is true (plus `>= 2` primary citations in live mode, or `procedures.json` corroboration in `demo` mode).
 
-```
-START --(phase)--> triage -> plan --(collect|report)--> collect -> plan
-                                                    \--> report -> END
-```
+## 3. Hybrid Lexical + Neural Retrieval (`v002` Migration)
 
-- **Optimistic Concurrency & Event Sourcing (`backend/runtime.py`):** Every node update calls `change()`, which performs an atomic `UPDATE investigations SET ... WHERE id = :id AND version = :version` alongside an `INSERT INTO events` in one SQL transaction. Concurrent writers receive `Conflict` (`409`).
-- **Lease Recovery & Cancel/Resume:** Running investigations acquire a 90-second `lease_until`. A background sweeper (`backend/main.py:recover`) re-dispatches expired leases from their last committed `phase`.
+`backend/retrieval.py` supports both offline `hashing` (`blake2b` 192-dim) and optional `sentence-transformers` (`all-MiniLM-L6-v2`, 384-dim) with disk caching (`.runtime/embedding_cache/<model>_<corpus_sha>.json`) and strict model/dimension checks so incompatible vectors never mix. `migrations/versions/v002_semantic_vectors.py` adds a dedicated `semantic_knowledge_vectors (id, model, kind, embedding vector(384))` table in PostgreSQL.
 
-## 3. Live LLM Adapters & Evidence Grounding
+Across 24 labelled queries (`10` lexical, `14` synonym-heavy semantic):
+- `hybrid_neural` (`BM25 + all-MiniLM-L6-v2` RRF) achieved **Recall@3 `0.958`**, **MRR `0.868`**, and **Semantic Recall@3 `0.929`** at `14.91 ms` mean latency—outperforming `hybrid_hashing` (`0.750` Recall@3, `0.712` MRR, `0.571` Semantic Recall@3, `0.18 ms`).
 
-`backend/providers.py` supports four explicit modes: `demo`, `gemini`, `openai`, and `ollama`.
+## 4. Empirical Findings: 43-Case Held-Out Live Benchmark
 
-- **Zero Silent Fallback:** When `TRACEPILOT_PROVIDER != "demo"`, failures (missing credentials, HTTP errors after bounded retries, invalid JSON schema) raise `ProviderError` and mark the investigation `failed` with the error recorded on the timeline.
-- **Replanning Context:** Each `plan` call supplies `allowed` tools, `remaining_budget`, `completed_tools`, `tool_history`, `prior_hypotheses`, and collected `evidence`, instructing the model to refine or drop hypotheses when disconfirming evidence appears.
-- **Gemini Structured Output & Token Tracking:** Uses `generationConfig.responseMimeType = "application/json"` with `responseJsonSchema = Decision.model_json_schema()`, strips accidental markdown fences, performs 1 bounded schema-repair retry on validation errors, honors `Retry-After` / exponential backoff on `429/502/503/504`, and records `input_tokens`, `output_tokens`, `tokens`, and `retries`.
-- **Grounding Gate (`backend/graph.py:report`):** Rejects any hypothesis citing non-existent evidence IDs or lacking primary runtime observations (`log`/`metric`/`change`/`dependency`). In `demo` mode, requires `procedures.json` signal corroboration; in `live` mode, supports paraphrased and novel causes requiring `>= 2` distinct supporting observations, `insufficient_evidence == false`, and zero `contradicting` citations.
-
-## 4. Hybrid Retrieval & Scoped MCP Boundary
-
-- **Hybrid RAG (`backend/retrieval.py`, `backend/vector.py`):** Splits `data/knowledge/*.md` by `##` headings, assigns SHA-256 content-versioned IDs (`doc-{stem}-{i}-{hash}`), computes BM25 lexical scores and 192-dim signed `blake2b` cosine similarity (in-memory or `pgvector` `<=>` distance), discards weak matches (`<= 0.12`), and merges rankings with Reciprocal Rank Fusion (`1 / (60 + rank)`).
-- **MCP Isolation (`backend/mcp_client.py`, `mcp_server/server.py`):** Launches `mcp_server.server` over stdio with a temporary `TRACEPILOT_SCOPE` JSON file and minimal env vars—never passing API keys, database URLs (unless `TRACEPILOT_VECTOR=postgres`), or `benchmarks/labels.json`.
-
-## 5. Benchmark Integrity (`v1` vs `v2`)
-
-`simulator/generate.py` deterministically builds **108 scenarios across 30 cause families** (`seed=31`), strictly asserting zero family overlap between `dev` and `test` splits:
-
-- **`v1` (60 cases: 40 dev, 20 test):** Clean templates where deterministic keyword rules score `1.000` Top-1 (`0.17 ms` Single-pass, `0.41 ms` RAG, `16.40 ms` Agent).
-- **`v2` (48 challenging cases: 25 dev, 23 test):** Paraphrased symptoms, irrelevant deploys, 6 unseen cause families, multi-service cascades, noisy distractor logs, incomplete telemetry, false alerts, and semantic contradictions without keyword triggers. Deterministic rules drop to **`0.348` Top-1** (`0.043` Macro F1, `0.00` citation recall) on `v2` test, eliminating vocabulary-coupling inflation.
-
-## 6. Observability & Production Readiness Assessment
-
-- **Observability:** Structured JSON access logs (`X-Correlation-ID`), Prometheus `/metrics` (`tracepilot_incidents`, `tracepilot_tokens`, `tracepilot_input_tokens`, `tracepilot_output_tokens`, `tracepilot_tool_calls`), SSE timeline, and metadata-only Langfuse OTLP export (`backend/telemetry.py`, tested with HTTP test doubles; hosted Langfuse unverified).
-- **Suitability Matrix:**
-  - *Local developer use & Single-user portfolio demo:* **Ready** (loopback-bound, CSRF origin check, bounded uploads, secret redaction).
-  - *Public internet demo / Multi-user production:* **Not ready without hardening**—requires user authentication, tenant/row-level authorization, per-user rate/token budgets, external secret manager, TLS termination, and live LLM evaluation.
+Evaluated with `gemini-3.5-flash-lite` across all 43 held-out cases (`20 v1` + `23 v2` challenging cases = `129/129` trials via resumable JSONL checkpointing at 12 RPM):
+- **RAG (`93.0%` Top-1, `95.3%` Top-3, `0.937` Macro F1, `100%` abstention, `69,748` tokens)** beat **Single pass (`86.0%` Top-1, `58,776` tokens)** and **Agent (`74.4%` Top-1, `88.4%` Top-3, `100%` abstention, `145,887` tokens)**.
+- **Root Cause of Agent Trade-off:** On small 5–8 record incident snapshots, `RAG` receives all observations plus runbooks in 1 prompt, whereas `Agent` averaged only `1.7` tool calls and occasionally called `finish` after 1 tool call (`search_logs` or `get_incident_timeline`) with only 1 cited observation or without fetching `get_service_metrics`, triggering conservative `abstain` on cases like `TF-064`, `TF-069`, `TF-072`, and `TF-073` even when `Top-3` held the right cause. This highlights when single-turn RAG is superior to multi-turn tool loops on small pre-filtered contexts versus large unindexed log corpora.

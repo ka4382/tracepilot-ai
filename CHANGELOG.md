@@ -1,16 +1,17 @@
 # Changelog
 
+## 0.3.0 · Real Gemini validation, neural retrieval & final portfolio release
+
+- Validated live Gemini API execution (`gemini-3.5-flash-lite`) across real HTTP FastAPI investigations (`TF-001`, `TF-063`, `TF-071`, `TF-081`, `TF-003`), verifying dynamic tool selection, replanning on contradictions, citation grounding, isolated verification (`1 -> 3`), and abstention.
+- Executed full 43-incident held-out live benchmark (`129/129` trials across `v1` and `v2`) via resumable JSONL checkpointing (`benchmarks/results/live/`): `RAG 93.0%` Top-1 (`95.7%` on `v2`), `Single pass 86.0%`, `Agent 74.4%` (`88.4%` Top-3, `100%` abstention).
+- Added optional `sentence-transformers` (`all-MiniLM-L6-v2`, 384-dim) embeddings with disk caching, model/dimension guards, and `v002` pgvector migration; 24-query ablation showed Semantic Recall@3 rising from `57.1%` to `92.9%`.
+- Removed subtle abstention wording hints from `v2` scenario titles and exposed the complete 30-class taxonomy equally to Single pass, RAG, and Agent.
+- Updated `evaluation.png`, `README.md`, `docs/recruiter-overview.md`, `docs/demo-script.md`, `docs/technical-deep-dive.md`, `docs/interview/resume-bullets.md`, and `docs/known-limitations.md` with verified live metrics.
+
 ## 0.2.0 · Hydrogen takeover, live-adapter hardening, v2 benchmark & CI verification
 
-- Published full verified repository history (`d48ce16` onward) to `https://github.com/ka4382/tracepilot-ai`.
-- Upgraded live LLM adapters (`backend/providers.py`) with Gemini `responseJsonSchema`, replanning state context (`completed_tools`, `tool_history`, `prior_hypotheses`, `remaining_budget`), fence stripping, bounded schema-repair retries, `Retry-After` handling, and `input_tokens`/`output_tokens` tracking.
-- Decoupled live `report()` grounding (`backend/graph.py`) from hardcoded `procedures.json` substrings so paraphrased and novel causes are evaluated fairly while enforcing citation existence and contradiction abstention.
-- Expanded simulator dataset (`simulator/challenging.json`, `simulator/generate.py`) from 60 to 108 family-disjoint scenarios (`v1` + 48 challenging `v2` red-herring, cascade, semantic-contradiction, and unseen-cause scenarios), exposing deterministic rule collapse (`0.348` Top-1 on `v2`).
-- Separated `benchmarks/results/deterministic/` from `benchmarks/results/live/` and added `evaluation-report.md` and `accuracy.svg`.
-- Upgraded `.github/workflows/verify.yml` to v7 actions with clean shallow/full checkout and verified both `application` and `compose` jobs green on GitHub Actions.
-- Enhanced Next.js console (`frontend/app/page.tsx`) to display active `provider/model`, input/output token breakdown, planner rationale, tool status, and separated live vs deterministic evaluations; captured 4 verified screenshots.
-- Added `docs/recruiter-overview.md`, `docs/demo-script.md`, `docs/technical-deep-dive.md`, updated `README.md`, `docs/interview/resume-bullets.md`, and `docs/deployment.md` suitability matrix.
+- Upgraded live LLM adapters, introduced 48 challenging `v2` scenarios, fixed Actions CI (`v7` + `fetch-depth: 0`), polished UI, and verified fresh GitHub clone.
 
 ## 0.1.0 · local portfolio release (Codex)
 
-- Initial implementation of FastAPI, LangGraph, MCP, hybrid BM25/pgvector RAG, SQLite/PostgreSQL checkpoints, Next.js UI, 60 TicketFlow scenarios, and learning/interview guides.
+- Initial FastAPI, LangGraph, MCP, hybrid BM25/pgvector RAG, SQLite/PostgreSQL, Next.js UI, 60 TicketFlow scenarios, and learning materials.
