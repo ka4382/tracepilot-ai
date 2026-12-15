@@ -1,0 +1,4 @@
+system,top1,top3,macro_f1,citation_precision,citation_recall,correct_abstention,false_diagnosis,mean_ms,p50_ms,p95_ms,mean_calls,tool_success,tokens,retries,estimated_cost,verification_success,completion
+Single pass,1,1,1.0,1.0,1.0,1.0,0,0.12152500057709403,0.10019999172072858,0.17020000086631626,0.0,,0,0,,1.0,1
+RAG,1,1,1.0,1.0,1.0,1.0,0,0.41308999789180234,0.2888999879360199,0.41360000614076853,1.0,1.0,0,0,,1.0,1
+Agent,1,1,1.0,1.0,1.0,1.0,0,9.987970001384383,8.087499998509884,15.717700007371604,4.2,1.0,0,0,,1.0,1

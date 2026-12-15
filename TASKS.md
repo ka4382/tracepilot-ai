@@ -42,7 +42,7 @@
 
 ## Frontend (12%)
 
-- [ ] Build all seven views
+- [x] Build all seven views
 - [ ] Test desktop and mobile interactions
 
 ## Remediation (5%)
@@ -52,8 +52,8 @@
 
 ## Evaluation (8%)
 
-- [ ] Freeze splits and scoring
-- [ ] Measure all three systems and archive results
+- [x] Freeze splits and scoring
+- [x] Measure all three systems and archive results
 
 ## Observability (3%)
 
