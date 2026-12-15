@@ -23,7 +23,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 1.3875000004190952,
+    "elapsed_ms": 3.653799998573959,
     "verification": true,
     "error": null,
     "error_detail": null,
@@ -54,7 +54,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 2.3270999954547733,
+    "elapsed_ms": 3.0229999974835664,
     "verification": true,
     "error": null,
     "error_detail": null,
@@ -85,7 +85,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 16.40160000533797,
+    "elapsed_ms": 22.85989999654703,
     "verification": true,
     "error": null,
     "error_detail": null,
@@ -116,7 +116,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.11969999468419701,
+    "elapsed_ms": 0.1368000084767118,
     "verification": true,
     "error": null,
     "error_detail": null,
@@ -147,7 +147,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.24539999139960855,
+    "elapsed_ms": 0.31990000570658594,
     "verification": true,
     "error": null,
     "error_detail": null,
@@ -178,7 +178,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 6.3556999957654625,
+    "elapsed_ms": 8.501999996951781,
     "verification": true,
     "error": null,
     "error_detail": null,
@@ -203,7 +203,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.06769999163225293,
+    "elapsed_ms": 0.06269999721553177,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -228,7 +228,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.2435000060359016,
+    "elapsed_ms": 0.25349999486934394,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -253,7 +253,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 6.866199997602962,
+    "elapsed_ms": 9.820399995078333,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -284,7 +284,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.09650000720284879,
+    "elapsed_ms": 0.1320999872405082,
     "verification": true,
     "error": null,
     "error_detail": null,
@@ -315,7 +315,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.23700000019744039,
+    "elapsed_ms": 0.29499999072868377,
     "verification": true,
     "error": null,
     "error_detail": null,
@@ -346,7 +346,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 6.788099999539554,
+    "elapsed_ms": 7.248099995194934,
     "verification": true,
     "error": null,
     "error_detail": null,
@@ -377,7 +377,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.10969999129883945,
+    "elapsed_ms": 0.12169999536126852,
     "verification": true,
     "error": null,
     "error_detail": null,
@@ -408,7 +408,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.258700005360879,
+    "elapsed_ms": 0.2612999960547313,
     "verification": true,
     "error": null,
     "error_detail": null,
@@ -439,7 +439,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 6.707400010782294,
+    "elapsed_ms": 7.213100005174056,
     "verification": true,
     "error": null,
     "error_detail": null,
@@ -470,7 +470,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.11680000170599669,
+    "elapsed_ms": 0.13040000339969993,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -501,7 +501,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.29039999935775995,
+    "elapsed_ms": 0.2648000081535429,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -532,7 +532,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 7.580499994219281,
+    "elapsed_ms": 8.047700001043268,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -556,6 +556,900 @@
     "citations": [
       "adeade89e",
       "614f38946"
+    ],
+    "calls": 0,
+    "successful_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.13760000001639128,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-017",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "RAG",
+    "truth": "partner_outage",
+    "expected": [
+      "adeade89e",
+      "614f38946"
+    ],
+    "diagnosis": "partner_outage",
+    "top3": [
+      "partner_outage"
+    ],
+    "citations": [
+      "adeade89e",
+      "614f38946"
+    ],
+    "calls": 1,
+    "successful_calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.30109999352134764,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-017",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Agent",
+    "truth": "partner_outage",
+    "expected": [
+      "adeade89e",
+      "614f38946"
+    ],
+    "diagnosis": "partner_outage",
+    "top3": [
+      "partner_outage"
+    ],
+    "citations": [
+      "adeade89e",
+      "614f38946"
+    ],
+    "calls": 4,
+    "successful_calls": 4,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 8.259700000053272,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-018",
+    "tier": "v1",
+    "challenge_type": "v1_abstain",
+    "system": "Single pass",
+    "truth": "abstain",
+    "expected": [],
+    "diagnosis": "abstain",
+    "top3": [
+      "abstain"
+    ],
+    "citations": [],
+    "calls": 0,
+    "successful_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.0788000033935532,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-018",
+    "tier": "v1",
+    "challenge_type": "v1_abstain",
+    "system": "RAG",
+    "truth": "abstain",
+    "expected": [],
+    "diagnosis": "abstain",
+    "top3": [
+      "abstain"
+    ],
+    "citations": [],
+    "calls": 1,
+    "successful_calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.2792000013869256,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-018",
+    "tier": "v1",
+    "challenge_type": "v1_abstain",
+    "system": "Agent",
+    "truth": "abstain",
+    "expected": [],
+    "diagnosis": "abstain",
+    "top3": [
+      "abstain"
+    ],
+    "citations": [],
+    "calls": 5,
+    "successful_calls": 5,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 9.576800002832897,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-024",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Single pass",
+    "truth": "route_config",
+    "expected": [
+      "1bbb57565",
+      "e745f8d59"
+    ],
+    "diagnosis": "route_config",
+    "top3": [
+      "route_config"
+    ],
+    "citations": [
+      "1bbb57565",
+      "e745f8d59"
+    ],
+    "calls": 0,
+    "successful_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.11789999553002417,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-024",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "RAG",
+    "truth": "route_config",
+    "expected": [
+      "1bbb57565",
+      "e745f8d59"
+    ],
+    "diagnosis": "route_config",
+    "top3": [
+      "route_config"
+    ],
+    "citations": [
+      "1bbb57565",
+      "e745f8d59"
+    ],
+    "calls": 1,
+    "successful_calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.29760001052636653,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-024",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Agent",
+    "truth": "route_config",
+    "expected": [
+      "1bbb57565",
+      "e745f8d59"
+    ],
+    "diagnosis": "route_config",
+    "top3": [
+      "route_config"
+    ],
+    "citations": [
+      "1bbb57565",
+      "e745f8d59"
+    ],
+    "calls": 4,
+    "successful_calls": 4,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 8.905399998184294,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-025",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Single pass",
+    "truth": "route_config",
+    "expected": [
+      "d49e57590",
+      "2068bd29c"
+    ],
+    "diagnosis": "route_config",
+    "top3": [
+      "route_config"
+    ],
+    "citations": [
+      "d49e57590",
+      "2068bd29c"
+    ],
+    "calls": 0,
+    "successful_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.13320001016836613,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-025",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "RAG",
+    "truth": "route_config",
+    "expected": [
+      "d49e57590",
+      "2068bd29c"
+    ],
+    "diagnosis": "route_config",
+    "top3": [
+      "route_config"
+    ],
+    "citations": [
+      "d49e57590",
+      "2068bd29c"
+    ],
+    "calls": 1,
+    "successful_calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.3116000007139519,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-025",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Agent",
+    "truth": "route_config",
+    "expected": [
+      "d49e57590",
+      "2068bd29c"
+    ],
+    "diagnosis": "route_config",
+    "top3": [
+      "route_config"
+    ],
+    "citations": [
+      "d49e57590",
+      "2068bd29c"
+    ],
+    "calls": 4,
+    "successful_calls": 4,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 10.006600001361221,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-031",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Single pass",
+    "truth": "response_schema",
+    "expected": [
+      "33f74c834",
+      "e96c38a39"
+    ],
+    "diagnosis": "response_schema",
+    "top3": [
+      "response_schema"
+    ],
+    "citations": [
+      "33f74c834",
+      "e96c38a39"
+    ],
+    "calls": 0,
+    "successful_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.1466000103391707,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-031",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "RAG",
+    "truth": "response_schema",
+    "expected": [
+      "33f74c834",
+      "e96c38a39"
+    ],
+    "diagnosis": "response_schema",
+    "top3": [
+      "response_schema"
+    ],
+    "citations": [
+      "33f74c834",
+      "e96c38a39"
+    ],
+    "calls": 1,
+    "successful_calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.3647999983513728,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-031",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Agent",
+    "truth": "response_schema",
+    "expected": [
+      "33f74c834",
+      "e96c38a39"
+    ],
+    "diagnosis": "response_schema",
+    "top3": [
+      "response_schema"
+    ],
+    "citations": [
+      "33f74c834",
+      "e96c38a39"
+    ],
+    "calls": 4,
+    "successful_calls": 4,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 10.661799999070354,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-032",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Single pass",
+    "truth": "response_schema",
+    "expected": [
+      "d0ea88bf1",
+      "68ca35e43"
+    ],
+    "diagnosis": "response_schema",
+    "top3": [
+      "response_schema"
+    ],
+    "citations": [
+      "d0ea88bf1",
+      "68ca35e43"
+    ],
+    "calls": 0,
+    "successful_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.13699999544769526,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-032",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "RAG",
+    "truth": "response_schema",
+    "expected": [
+      "d0ea88bf1",
+      "68ca35e43"
+    ],
+    "diagnosis": "response_schema",
+    "top3": [
+      "response_schema"
+    ],
+    "citations": [
+      "d0ea88bf1",
+      "68ca35e43"
+    ],
+    "calls": 1,
+    "successful_calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.3648999991128221,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-032",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Agent",
+    "truth": "response_schema",
+    "expected": [
+      "d0ea88bf1",
+      "68ca35e43"
+    ],
+    "diagnosis": "response_schema",
+    "top3": [
+      "response_schema"
+    ],
+    "citations": [
+      "d0ea88bf1",
+      "68ca35e43"
+    ],
+    "calls": 4,
+    "successful_calls": 4,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 9.809000010136515,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-033",
+    "tier": "v1",
+    "challenge_type": "v1_abstain",
+    "system": "Single pass",
+    "truth": "abstain",
+    "expected": [],
+    "diagnosis": "abstain",
+    "top3": [
+      "abstain"
+    ],
+    "citations": [],
+    "calls": 0,
+    "successful_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.09630000567995012,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-033",
+    "tier": "v1",
+    "challenge_type": "v1_abstain",
+    "system": "RAG",
+    "truth": "abstain",
+    "expected": [],
+    "diagnosis": "abstain",
+    "top3": [
+      "abstain"
+    ],
+    "citations": [],
+    "calls": 1,
+    "successful_calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.2736000024015084,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-033",
+    "tier": "v1",
+    "challenge_type": "v1_abstain",
+    "system": "Agent",
+    "truth": "abstain",
+    "expected": [],
+    "diagnosis": "abstain",
+    "top3": [
+      "abstain"
+    ],
+    "citations": [],
+    "calls": 5,
+    "successful_calls": 5,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 9.842100000241771,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-039",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Single pass",
+    "truth": "retry_amplification",
+    "expected": [
+      "aa0b2897d",
+      "7e95cc1a8"
+    ],
+    "diagnosis": "retry_amplification",
+    "top3": [
+      "retry_amplification"
+    ],
+    "citations": [
+      "aa0b2897d",
+      "7e95cc1a8"
+    ],
+    "calls": 0,
+    "successful_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.12349999451544136,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-039",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "RAG",
+    "truth": "retry_amplification",
+    "expected": [
+      "aa0b2897d",
+      "7e95cc1a8"
+    ],
+    "diagnosis": "retry_amplification",
+    "top3": [
+      "retry_amplification"
+    ],
+    "citations": [
+      "aa0b2897d",
+      "7e95cc1a8"
+    ],
+    "calls": 1,
+    "successful_calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.2796000044327229,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-039",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Agent",
+    "truth": "retry_amplification",
+    "expected": [
+      "aa0b2897d",
+      "7e95cc1a8"
+    ],
+    "diagnosis": "retry_amplification",
+    "top3": [
+      "retry_amplification"
+    ],
+    "citations": [
+      "aa0b2897d",
+      "7e95cc1a8"
+    ],
+    "calls": 4,
+    "successful_calls": 4,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 9.150600002612919,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-040",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Single pass",
+    "truth": "retry_amplification",
+    "expected": [
+      "60c55bb7f",
+      "cf5ed2c46"
+    ],
+    "diagnosis": "retry_amplification",
+    "top3": [
+      "retry_amplification"
+    ],
+    "citations": [
+      "60c55bb7f",
+      "cf5ed2c46"
+    ],
+    "calls": 0,
+    "successful_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.1053000014508143,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-040",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "RAG",
+    "truth": "retry_amplification",
+    "expected": [
+      "60c55bb7f",
+      "cf5ed2c46"
+    ],
+    "diagnosis": "retry_amplification",
+    "top3": [
+      "retry_amplification"
+    ],
+    "citations": [
+      "60c55bb7f",
+      "cf5ed2c46"
+    ],
+    "calls": 1,
+    "successful_calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.31770000350661576,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-040",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Agent",
+    "truth": "retry_amplification",
+    "expected": [
+      "60c55bb7f",
+      "cf5ed2c46"
+    ],
+    "diagnosis": "retry_amplification",
+    "top3": [
+      "retry_amplification"
+    ],
+    "citations": [
+      "60c55bb7f",
+      "cf5ed2c46"
+    ],
+    "calls": 4,
+    "successful_calls": 4,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 8.307500000228174,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-046",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Single pass",
+    "truth": "partial_region",
+    "expected": [
+      "6480e1420",
+      "cc2a01e60"
+    ],
+    "diagnosis": "partial_region",
+    "top3": [
+      "partial_region"
+    ],
+    "citations": [
+      "6480e1420",
+      "cc2a01e60"
+    ],
+    "calls": 0,
+    "successful_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.11749999248422682,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-046",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "RAG",
+    "truth": "partial_region",
+    "expected": [
+      "6480e1420",
+      "cc2a01e60"
+    ],
+    "diagnosis": "partial_region",
+    "top3": [
+      "partial_region"
+    ],
+    "citations": [
+      "6480e1420",
+      "cc2a01e60"
+    ],
+    "calls": 1,
+    "successful_calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 0.2783000090857968,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-046",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Agent",
+    "truth": "partial_region",
+    "expected": [
+      "6480e1420",
+      "cc2a01e60"
+    ],
+    "diagnosis": "partial_region",
+    "top3": [
+      "partial_region"
+    ],
+    "citations": [
+      "6480e1420",
+      "cc2a01e60"
+    ],
+    "calls": 4,
+    "successful_calls": 4,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "retries": 0,
+    "elapsed_ms": 9.073000008356757,
+    "verification": null,
+    "error": null,
+    "error_detail": null,
+    "model": "ticketflow-rules-v1",
+    "provider": "demo"
+  },
+  {
+    "id": "TF-047",
+    "tier": "v1",
+    "challenge_type": "baseline",
+    "system": "Single pass",
+    "truth": "partial_region",
+    "expected": [
+      "3433d8e29",
+      "3845119a4"
+    ],
+    "diagnosis": "partial_region",
+    "top3": [
+      "partial_region"
+    ],
+    "citations": [
+      "3433d8e29",
+      "3845119a4"
     ],
     "calls": 0,
     "successful_calls": 0,
@@ -571,900 +1465,6 @@
     "provider": "demo"
   },
   {
-    "id": "TF-017",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "RAG",
-    "truth": "partner_outage",
-    "expected": [
-      "adeade89e",
-      "614f38946"
-    ],
-    "diagnosis": "partner_outage",
-    "top3": [
-      "partner_outage"
-    ],
-    "citations": [
-      "adeade89e",
-      "614f38946"
-    ],
-    "calls": 1,
-    "successful_calls": 1,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.29400001221802086,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-017",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Agent",
-    "truth": "partner_outage",
-    "expected": [
-      "adeade89e",
-      "614f38946"
-    ],
-    "diagnosis": "partner_outage",
-    "top3": [
-      "partner_outage"
-    ],
-    "citations": [
-      "adeade89e",
-      "614f38946"
-    ],
-    "calls": 4,
-    "successful_calls": 4,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 7.626799997524358,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-018",
-    "tier": "v1",
-    "challenge_type": "v1_abstain",
-    "system": "Single pass",
-    "truth": "abstain",
-    "expected": [],
-    "diagnosis": "abstain",
-    "top3": [
-      "abstain"
-    ],
-    "citations": [],
-    "calls": 0,
-    "successful_calls": 0,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.06669999856967479,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-018",
-    "tier": "v1",
-    "challenge_type": "v1_abstain",
-    "system": "RAG",
-    "truth": "abstain",
-    "expected": [],
-    "diagnosis": "abstain",
-    "top3": [
-      "abstain"
-    ],
-    "citations": [],
-    "calls": 1,
-    "successful_calls": 1,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.2674999996088445,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-018",
-    "tier": "v1",
-    "challenge_type": "v1_abstain",
-    "system": "Agent",
-    "truth": "abstain",
-    "expected": [],
-    "diagnosis": "abstain",
-    "top3": [
-      "abstain"
-    ],
-    "citations": [],
-    "calls": 5,
-    "successful_calls": 5,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 7.468299998436123,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-024",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Single pass",
-    "truth": "route_config",
-    "expected": [
-      "1bbb57565",
-      "e745f8d59"
-    ],
-    "diagnosis": "route_config",
-    "top3": [
-      "route_config"
-    ],
-    "citations": [
-      "1bbb57565",
-      "e745f8d59"
-    ],
-    "calls": 0,
-    "successful_calls": 0,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.13359999866224825,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-024",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "RAG",
-    "truth": "route_config",
-    "expected": [
-      "1bbb57565",
-      "e745f8d59"
-    ],
-    "diagnosis": "route_config",
-    "top3": [
-      "route_config"
-    ],
-    "citations": [
-      "1bbb57565",
-      "e745f8d59"
-    ],
-    "calls": 1,
-    "successful_calls": 1,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.31740000122226775,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-024",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Agent",
-    "truth": "route_config",
-    "expected": [
-      "1bbb57565",
-      "e745f8d59"
-    ],
-    "diagnosis": "route_config",
-    "top3": [
-      "route_config"
-    ],
-    "citations": [
-      "1bbb57565",
-      "e745f8d59"
-    ],
-    "calls": 4,
-    "successful_calls": 4,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 7.3195000004488975,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-025",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Single pass",
-    "truth": "route_config",
-    "expected": [
-      "d49e57590",
-      "2068bd29c"
-    ],
-    "diagnosis": "route_config",
-    "top3": [
-      "route_config"
-    ],
-    "citations": [
-      "d49e57590",
-      "2068bd29c"
-    ],
-    "calls": 0,
-    "successful_calls": 0,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.11899998935405165,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-025",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "RAG",
-    "truth": "route_config",
-    "expected": [
-      "d49e57590",
-      "2068bd29c"
-    ],
-    "diagnosis": "route_config",
-    "top3": [
-      "route_config"
-    ],
-    "citations": [
-      "d49e57590",
-      "2068bd29c"
-    ],
-    "calls": 1,
-    "successful_calls": 1,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.301199994282797,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-025",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Agent",
-    "truth": "route_config",
-    "expected": [
-      "d49e57590",
-      "2068bd29c"
-    ],
-    "diagnosis": "route_config",
-    "top3": [
-      "route_config"
-    ],
-    "citations": [
-      "d49e57590",
-      "2068bd29c"
-    ],
-    "calls": 4,
-    "successful_calls": 4,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 6.884900009026751,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-031",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Single pass",
-    "truth": "response_schema",
-    "expected": [
-      "33f74c834",
-      "e96c38a39"
-    ],
-    "diagnosis": "response_schema",
-    "top3": [
-      "response_schema"
-    ],
-    "citations": [
-      "33f74c834",
-      "e96c38a39"
-    ],
-    "calls": 0,
-    "successful_calls": 0,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.11740000627469271,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-031",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "RAG",
-    "truth": "response_schema",
-    "expected": [
-      "33f74c834",
-      "e96c38a39"
-    ],
-    "diagnosis": "response_schema",
-    "top3": [
-      "response_schema"
-    ],
-    "citations": [
-      "33f74c834",
-      "e96c38a39"
-    ],
-    "calls": 1,
-    "successful_calls": 1,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.3758999955607578,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-031",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Agent",
-    "truth": "response_schema",
-    "expected": [
-      "33f74c834",
-      "e96c38a39"
-    ],
-    "diagnosis": "response_schema",
-    "top3": [
-      "response_schema"
-    ],
-    "citations": [
-      "33f74c834",
-      "e96c38a39"
-    ],
-    "calls": 4,
-    "successful_calls": 4,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 6.789300008676946,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-032",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Single pass",
-    "truth": "response_schema",
-    "expected": [
-      "d0ea88bf1",
-      "68ca35e43"
-    ],
-    "diagnosis": "response_schema",
-    "top3": [
-      "response_schema"
-    ],
-    "citations": [
-      "d0ea88bf1",
-      "68ca35e43"
-    ],
-    "calls": 0,
-    "successful_calls": 0,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.112900001113303,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-032",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "RAG",
-    "truth": "response_schema",
-    "expected": [
-      "d0ea88bf1",
-      "68ca35e43"
-    ],
-    "diagnosis": "response_schema",
-    "top3": [
-      "response_schema"
-    ],
-    "citations": [
-      "d0ea88bf1",
-      "68ca35e43"
-    ],
-    "calls": 1,
-    "successful_calls": 1,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.29399999766610563,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-032",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Agent",
-    "truth": "response_schema",
-    "expected": [
-      "d0ea88bf1",
-      "68ca35e43"
-    ],
-    "diagnosis": "response_schema",
-    "top3": [
-      "response_schema"
-    ],
-    "citations": [
-      "d0ea88bf1",
-      "68ca35e43"
-    ],
-    "calls": 4,
-    "successful_calls": 4,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 6.01380001171492,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-033",
-    "tier": "v1",
-    "challenge_type": "v1_abstain",
-    "system": "Single pass",
-    "truth": "abstain",
-    "expected": [],
-    "diagnosis": "abstain",
-    "top3": [
-      "abstain"
-    ],
-    "citations": [],
-    "calls": 0,
-    "successful_calls": 0,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.05050000618211925,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-033",
-    "tier": "v1",
-    "challenge_type": "v1_abstain",
-    "system": "RAG",
-    "truth": "abstain",
-    "expected": [],
-    "diagnosis": "abstain",
-    "top3": [
-      "abstain"
-    ],
-    "citations": [],
-    "calls": 1,
-    "successful_calls": 1,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.1984999980777502,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-033",
-    "tier": "v1",
-    "challenge_type": "v1_abstain",
-    "system": "Agent",
-    "truth": "abstain",
-    "expected": [],
-    "diagnosis": "abstain",
-    "top3": [
-      "abstain"
-    ],
-    "citations": [],
-    "calls": 5,
-    "successful_calls": 5,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 7.598900003358722,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-039",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Single pass",
-    "truth": "retry_amplification",
-    "expected": [
-      "aa0b2897d",
-      "7e95cc1a8"
-    ],
-    "diagnosis": "retry_amplification",
-    "top3": [
-      "retry_amplification"
-    ],
-    "citations": [
-      "aa0b2897d",
-      "7e95cc1a8"
-    ],
-    "calls": 0,
-    "successful_calls": 0,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.12460000289138407,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-039",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "RAG",
-    "truth": "retry_amplification",
-    "expected": [
-      "aa0b2897d",
-      "7e95cc1a8"
-    ],
-    "diagnosis": "retry_amplification",
-    "top3": [
-      "retry_amplification"
-    ],
-    "citations": [
-      "aa0b2897d",
-      "7e95cc1a8"
-    ],
-    "calls": 1,
-    "successful_calls": 1,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.2840999950421974,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-039",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Agent",
-    "truth": "retry_amplification",
-    "expected": [
-      "aa0b2897d",
-      "7e95cc1a8"
-    ],
-    "diagnosis": "retry_amplification",
-    "top3": [
-      "retry_amplification"
-    ],
-    "citations": [
-      "aa0b2897d",
-      "7e95cc1a8"
-    ],
-    "calls": 4,
-    "successful_calls": 4,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 6.279499997617677,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-040",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Single pass",
-    "truth": "retry_amplification",
-    "expected": [
-      "60c55bb7f",
-      "cf5ed2c46"
-    ],
-    "diagnosis": "retry_amplification",
-    "top3": [
-      "retry_amplification"
-    ],
-    "citations": [
-      "60c55bb7f",
-      "cf5ed2c46"
-    ],
-    "calls": 0,
-    "successful_calls": 0,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.09800000407267362,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-040",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "RAG",
-    "truth": "retry_amplification",
-    "expected": [
-      "60c55bb7f",
-      "cf5ed2c46"
-    ],
-    "diagnosis": "retry_amplification",
-    "top3": [
-      "retry_amplification"
-    ],
-    "citations": [
-      "60c55bb7f",
-      "cf5ed2c46"
-    ],
-    "calls": 1,
-    "successful_calls": 1,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.23829999554436654,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-040",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Agent",
-    "truth": "retry_amplification",
-    "expected": [
-      "60c55bb7f",
-      "cf5ed2c46"
-    ],
-    "diagnosis": "retry_amplification",
-    "top3": [
-      "retry_amplification"
-    ],
-    "citations": [
-      "60c55bb7f",
-      "cf5ed2c46"
-    ],
-    "calls": 4,
-    "successful_calls": 4,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 6.1271000013221055,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-046",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Single pass",
-    "truth": "partial_region",
-    "expected": [
-      "6480e1420",
-      "cc2a01e60"
-    ],
-    "diagnosis": "partial_region",
-    "top3": [
-      "partial_region"
-    ],
-    "citations": [
-      "6480e1420",
-      "cc2a01e60"
-    ],
-    "calls": 0,
-    "successful_calls": 0,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.1036000030580908,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-046",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "RAG",
-    "truth": "partial_region",
-    "expected": [
-      "6480e1420",
-      "cc2a01e60"
-    ],
-    "diagnosis": "partial_region",
-    "top3": [
-      "partial_region"
-    ],
-    "citations": [
-      "6480e1420",
-      "cc2a01e60"
-    ],
-    "calls": 1,
-    "successful_calls": 1,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.2874999918276444,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-046",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Agent",
-    "truth": "partial_region",
-    "expected": [
-      "6480e1420",
-      "cc2a01e60"
-    ],
-    "diagnosis": "partial_region",
-    "top3": [
-      "partial_region"
-    ],
-    "citations": [
-      "6480e1420",
-      "cc2a01e60"
-    ],
-    "calls": 4,
-    "successful_calls": 4,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 6.148700005724095,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
-    "id": "TF-047",
-    "tier": "v1",
-    "challenge_type": "baseline",
-    "system": "Single pass",
-    "truth": "partial_region",
-    "expected": [
-      "3433d8e29",
-      "3845119a4"
-    ],
-    "diagnosis": "partial_region",
-    "top3": [
-      "partial_region"
-    ],
-    "citations": [
-      "3433d8e29",
-      "3845119a4"
-    ],
-    "calls": 0,
-    "successful_calls": 0,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "tokens": 0,
-    "retries": 0,
-    "elapsed_ms": 0.11819999781437218,
-    "verification": null,
-    "error": null,
-    "error_detail": null,
-    "model": "ticketflow-rules-v1",
-    "provider": "demo"
-  },
-  {
     "id": "TF-047",
     "tier": "v1",
     "challenge_type": "baseline",
@@ -1488,7 +1488,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.32890000147745013,
+    "elapsed_ms": 0.33340000663883984,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -1519,7 +1519,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 6.790500003262423,
+    "elapsed_ms": 11.113999993540347,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -1544,7 +1544,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.051700000767596066,
+    "elapsed_ms": 0.08110000635497272,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -1569,7 +1569,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.20229999790899456,
+    "elapsed_ms": 0.2896000078180805,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -1594,7 +1594,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 7.838599995011464,
+    "elapsed_ms": 8.896500003174879,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -1625,7 +1625,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.11490000179037452,
+    "elapsed_ms": 0.12340000830590725,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -1656,7 +1656,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.25460000324528664,
+    "elapsed_ms": 0.4322000022511929,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -1687,7 +1687,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 6.0326000093482435,
+    "elapsed_ms": 17.240400004084222,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -1718,7 +1718,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.09919999865815043,
+    "elapsed_ms": 0.19350000366102904,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -1749,7 +1749,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 0.269199998001568,
+    "elapsed_ms": 0.3462000022409484,
     "verification": null,
     "error": null,
     "error_detail": null,
@@ -1780,7 +1780,7 @@
     "output_tokens": 0,
     "tokens": 0,
     "retries": 0,
-    "elapsed_ms": 31.80179999617394,
+    "elapsed_ms": 11.38899999205023,
     "verification": null,
     "error": null,
     "error_detail": null,

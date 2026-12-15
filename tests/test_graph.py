@@ -120,7 +120,8 @@ def test_provider_schema_self_correction_retry(monkeypatch):
     assert usage["tokens"] == 100
 
 
-def test_provider_failure():
+def test_provider_failure(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "fixture")
     state, _ = setup()
     state.update(provider="ollama", model="fixture")
     with pytest.raises(ProviderError):

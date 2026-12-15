@@ -1,10 +1,10 @@
 # Investigation benchmark
-DETERMINISTIC TEST DOUBLE · ticketflow-rules-v1 · 23 test cases (v2)
+DETERMINISTIC TEST DOUBLE · ticketflow-rules-v1 · 23/23 test cases (v2, status=complete)
 | System | Top-1 | Macro F1 | Citation precision | Citation recall | Abstention | False diag | P95 ms | Tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Single pass | 0.348 | 0.043 | n/a | 0.00 | 1.00 | 0.000 | 0.16 | 0 |
-| RAG | 0.348 | 0.043 | n/a | 0.00 | 1.00 | 0.000 | 0.43 | 0 |
-| Agent | 0.348 | 0.043 | n/a | 0.00 | 1.00 | 0.000 | 16.09 | 0 |
+| Single pass | 0.348 | 0.043 | n/a | 0.00 | 1.00 | 0.000 | 0.37 | 0 |
+| RAG | 0.348 | 0.043 | n/a | 0.00 | 1.00 | 0.000 | 0.80 | 0 |
+| Agent | 0.348 | 0.043 | n/a | 0.00 | 1.00 | 0.000 | 18.57 | 0 |
 
 ## Failure analysis
 45 wrong or failed trials out of 69. See trials.json for predictions and expected citations.

@@ -3582,7 +3582,7 @@
   },
   {
     "id": "TF-076",
-    "title": "False alert: booking latency spike reported during scheduled canary drill",
+    "title": "Booking checkout latency spike reported during evening traffic",
     "service": "booking",
     "evidence": [
       {
@@ -3621,7 +3621,7 @@
   },
   {
     "id": "TF-077",
-    "title": "Stale dashboard triggered payment outage page with healthy live traffic",
+    "title": "Payment authorization outage alert triggered on operations board",
     "service": "payment",
     "evidence": [
       {
@@ -3660,7 +3660,7 @@
   },
   {
     "id": "TF-078",
-    "title": "Sporadic 404 alert with truncated logs and no deployment history",
+    "title": "Gateway HTTP 404 rate threshold alert triggered",
     "service": "gateway",
     "evidence": [
       {
@@ -3699,7 +3699,7 @@
   },
   {
     "id": "TF-079",
-    "title": "Booking alert fired without trace correlation or pool telemetry",
+    "title": "Booking connection pool saturation alert fired",
     "service": "booking",
     "evidence": [
       {
@@ -3738,7 +3738,7 @@
   },
   {
     "id": "TF-080",
-    "title": "Cache miss alert on unused staging shard",
+    "title": "Inventory cache eviction spike reported by alert monitor",
     "service": "inventory",
     "evidence": [
       {
@@ -3769,7 +3769,7 @@
   },
   {
     "id": "TF-081",
-    "title": "Suspected double charge report refuted by single settlement entry",
+    "title": "Customer double-charge report escalated for payment review",
     "service": "payment",
     "evidence": [
       {
@@ -3808,7 +3808,7 @@
   },
   {
     "id": "TF-082",
-    "title": "Unverified TLS warning from deprecated test client",
+    "title": "Gateway TLS handshake verification error alert fired",
     "service": "gateway",
     "evidence": [
       {
@@ -3839,7 +3839,7 @@
   },
   {
     "id": "TF-083",
-    "title": "High 429 count came from blocked credential-stuffing botnet",
+    "title": "Gateway HTTP 429 rate-limit alert surged above threshold",
     "service": "gateway",
     "evidence": [
       {
@@ -3870,7 +3870,7 @@
   },
   {
     "id": "TF-084",
-    "title": "Single malformed webhook from unknown external IP",
+    "title": "Payment webhook payload validation error alert triggered",
     "service": "payment",
     "evidence": [
       {
@@ -4818,7 +4818,7 @@
   },
   {
     "id": "TF-104",
-    "title": "Lock warning from read-only analytics replica without production impact",
+    "title": "Booking database lock-wait alert triggered",
     "service": "booking",
     "evidence": [
       {
@@ -4849,7 +4849,7 @@
   },
   {
     "id": "TF-105",
-    "title": "Elevated worker RSS alert contradicted by healthy GC headroom",
+    "title": "Worker high resident memory alert triggered",
     "service": "worker",
     "evidence": [
       {
@@ -4880,7 +4880,7 @@
   },
   {
     "id": "TF-106",
-    "title": "Transient alert with missing SQL statement and missing deployment context",
+    "title": "Booking transaction serialization conflict alert reported",
     "service": "booking",
     "evidence": [
       {
@@ -4911,7 +4911,7 @@
   },
   {
     "id": "TF-107",
-    "title": "Single DNS timeout during node drain with immediate retry recovery",
+    "title": "Payment DNS lookup timeout alert triggered",
     "service": "payment",
     "evidence": [
       {

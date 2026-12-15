@@ -1,0 +1,199 @@
+{
+  "settings": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mode": "LIVE MODEL",
+    "live_ready": true,
+    "tools": "local",
+    "queue": "local",
+    "database": "sqlite"
+  },
+  "investigations": [
+    {
+      "scenario": "TF-001",
+      "category": "straightforward",
+      "run_id": "c3d21ca0-f4b8-4b1f-b1de-932e54e5f22c",
+      "status": "completed",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "mode": "LIVE MODEL",
+      "diagnosis": "pool_capacity",
+      "confidence": "corroborated",
+      "citations": [
+        "d24129b64",
+        "21c835630",
+        "95ba9930f"
+      ],
+      "contradictions": [],
+      "tool_sequence": [
+        "get_incident_timeline"
+      ],
+      "tool_history": [
+        {
+          "tool": "get_incident_timeline",
+          "records": 5,
+          "duration_ms": 0.185,
+          "success": true
+        }
+      ],
+      "plan_decisions": [
+        {
+          "seq": 4,
+          "step": "plan",
+          "detail": "Selected get_incident_timeline: Fetching incident timeline to understand the sequence of events during the evening sale stall."
+        },
+        {
+          "seq": 5,
+          "step": "collect",
+          "detail": "get_incident_timeline returned 5 records"
+        },
+        {
+          "seq": 6,
+          "step": "plan",
+          "detail": "Selected finish: Sufficient strong evidence shows pool_max was changed to 2, leading to long connection checkout wait times."
+        },
+        {
+          "seq": 7,
+          "step": "report",
+          "detail": "Evidence supports pool capacity."
+        }
+      ],
+      "hypotheses": [
+        {
+          "cause": "pool_capacity",
+          "supporting": [
+            "d24129b64",
+            "21c835630",
+            "95ba9930f"
+          ],
+          "contradicting": [],
+          "summary": "Database connection pool maximum was incorrectly reduced from 24 to 2 prior to traffic, causing connection checkout starvation.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "tokens": 2391,
+        "input_tokens": 2101,
+        "output_tokens": 290,
+        "retries": 0,
+        "calls": 2
+      },
+      "elapsed_s": 7.41,
+      "verification": {
+        "check": "pool_capacity",
+        "before": 1,
+        "after": 3,
+        "expected": 3,
+        "passed": true,
+        "scope": "isolated toy component"
+      }
+    },
+    {
+      "scenario": "TF-063",
+      "category": "misleading_multi_service_cascade",
+      "run_id": "b6cda197-bbff-4e1a-a9e0-3f1b87910920",
+      "status": "awaiting_review",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "mode": "LIVE MODEL",
+      "diagnosis": "partner_outage",
+      "confidence": "corroborated",
+      "citations": [
+        "38fb48e08",
+        "7cee77fa2"
+      ],
+      "contradictions": [],
+      "tool_sequence": [
+        "search_logs"
+      ],
+      "tool_history": [
+        {
+          "tool": "search_logs",
+          "records": 4,
+          "duration_ms": 0.247,
+          "success": true
+        }
+      ],
+      "plan_decisions": [
+        {
+          "seq": 4,
+          "step": "plan",
+          "detail": "Selected search_logs: Starting investigation by searching logs for gateway checkout 502 errors to find initial evidence."
+        },
+        {
+          "seq": 5,
+          "step": "collect",
+          "detail": "search_logs returned 4 records"
+        },
+        {
+          "seq": 6,
+          "step": "plan",
+          "detail": "Selected finish: Evidence clearly points to an external payment acquirer outage causing 503 responses and subsequent gateway 502 errors."
+        },
+        {
+          "seq": 7,
+          "step": "report",
+          "detail": "Evidence supports partner outage."
+        }
+      ],
+      "hypotheses": [
+        {
+          "cause": "partner_outage",
+          "supporting": [
+            "38fb48e08",
+            "7cee77fa2"
+          ],
+          "contradicting": [],
+          "summary": "External payment acquirer experienced a complete outage, returning HTTP 503 Service Unavailable across all merchant keys, causing gateway checkout to return 502.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "tokens": 2340,
+        "input_tokens": 2023,
+        "output_tokens": 317,
+        "retries": 0,
+        "calls": 2
+      },
+      "elapsed_s": 5.27,
+      "verification": null
+    },
+    {
+      "scenario": "TF-076",
+      "category": "contradicted_false_alert_abstention",
+      "run_id": "0d985fd4-4485-4f72-9d97-039b5ebb4367",
+      "status": "completed",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "mode": "LIVE MODEL",
+      "diagnosis": "abstain",
+      "confidence": "insufficient",
+      "citations": [],
+      "contradictions": [],
+      "tool_sequence": [],
+      "tool_history": [],
+      "plan_decisions": [
+        {
+          "seq": 4,
+          "step": "plan",
+          "detail": "Selected finish: The incident is explicitly noted as a false alert during a scheduled canary drill, so no further investigation or tooling is needed."
+        },
+        {
+          "seq": 5,
+          "step": "report",
+          "detail": "Available observations do not establish a probable cause."
+        }
+      ],
+      "hypotheses": [],
+      "usage": {
+        "tokens": 837,
+        "input_tokens": 777,
+        "output_tokens": 60,
+        "retries": 0,
+        "calls": 1
+      },
+      "elapsed_s": 2.71,
+      "verification": null
+    }
+  ]
+}
