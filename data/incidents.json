@@ -1,0 +1,25 @@
+[
+  {
+    "id": "TF-001",
+    "title": "Bookings stalled during the evening sale",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "e1",
+        "kind": "log",
+        "service": "booking",
+        "text": "Connection checkout waited 3000 ms while SQL execution remained 4 ms.",
+        "at": "2026-04-08T18:03:01Z",
+        "source": "checkout trace"
+      },
+      {
+        "id": "e2",
+        "kind": "change",
+        "service": "booking",
+        "text": "pool_max changed from 24 to 2 before traffic opened.",
+        "at": "2026-04-08T18:00:00Z",
+        "source": "release manifest"
+      }
+    ]
+  }
+]
