@@ -118,7 +118,12 @@ async def run(engine, key):
                     if step == "collect":
                         detail = f"{state['history'][-1]['tool']} returned {state['history'][-1]['records']} records"
                     elif step == "plan":
-                        detail = "Selected " + state["plan"]["tool"]
+                        rationale = state["plan"].get("rationale", "")
+                        detail = (
+                            f"Selected {state['plan']['tool']}: {rationale}"
+                            if rationale
+                            else "Selected " + state["plan"]["tool"]
+                        )
                     elif step == "report":
                         status = (
                             "awaiting_review"

@@ -296,10 +296,20 @@ def make_app(url=None):
     def metrics():
         data = overview()
         with engine.connect() as conn:
-            totals = {"tokens": 0, "retries": 0, "tool_calls": 0, "tool_milliseconds": 0.0}
+            totals = {
+                "tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "retries": 0,
+                "tool_calls": 0,
+                "tool_milliseconds": 0.0,
+            }
             for state in conn.execute(select(db.runs.c.state)).scalars():
-                totals["tokens"] += state["usage"]["tokens"]
-                totals["retries"] += state["usage"]["retries"]
+                usage = state["usage"]
+                totals["tokens"] += usage["tokens"]
+                totals["input_tokens"] += usage.get("input_tokens", 0)
+                totals["output_tokens"] += usage.get("output_tokens", 0)
+                totals["retries"] += usage["retries"]
                 totals["tool_calls"] += len(state["history"])
                 totals["tool_milliseconds"] += sum(h["duration_ms"] for h in state["history"])
         return (

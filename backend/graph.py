@@ -47,7 +47,7 @@ def initial(incident, run_id):
         evidence=[],
         hypotheses=[],
         history=[],
-        usage={"tokens": 0, "retries": 0, "calls": 0},
+        usage={"tokens": 0, "input_tokens": 0, "output_tokens": 0, "retries": 0, "calls": 0},
         plan={},
         report={},
         review="pending",
@@ -58,37 +58,65 @@ def initial(incident, run_id):
 
 def report(state):
     lookup = {e["id"]: e for e in state["evidence"]}
+    is_demo = state.get("provider", "demo") == "demo"
+    primary_kinds = ("log", "change", "metric", "dependency")
     ranked = []
     for h in state["hypotheses"]:
         ids = list(dict.fromkeys(h["supporting"]))
-        contra = h["contradicting"]
-        if h["cause"] not in procedures() or not ids or any(i not in lookup for i in ids + contra):
+        contra = list(dict.fromkeys(h.get("contradicting", [])))
+        if not ids or any(i not in lookup for i in ids + contra):
             continue
-        if not all(lookup[i]["kind"] in ("log", "change", "metric") for i in ids):
-            continue
-        signals = procedures()[h["cause"]]["signals"]
-        causal = [lookup[i] for i in ids]
-        supported = any(
-            row["kind"] == kind and any(term in row["text"].lower() for term in terms)
-            for row in causal
-            for kind, terms in zip(("log", "change"), signals)
-        )
-        if supported:
-            ranked.append({**h, "supporting": ids})
-    winner = ranked[0] if ranked else {}
-    enough = (
-        winner
-        and all(
-            any(
-                lookup[i]["kind"] == kind
-                and any(term in lookup[i]["text"].lower() for term in terms)
-                for i in winner["supporting"]
+        if is_demo:
+            if h["cause"] not in procedures():
+                continue
+            if not all(lookup[i]["kind"] in ("log", "change", "metric") for i in ids):
+                continue
+            signals = procedures()[h["cause"]]["signals"]
+            causal = [lookup[i] for i in ids]
+            supported = any(
+                row["kind"] == kind and any(term in row["text"].lower() for term in terms)
+                for row in causal
+                for kind, terms in zip(("log", "change"), signals)
             )
-            for kind, terms in zip(("log", "change"), procedures()[winner["cause"]]["signals"])
+            if supported:
+                ranked.append({**h, "supporting": ids, "contradicting": contra})
+        else:
+            if h["cause"] == "abstain":
+                continue
+            if not any(lookup[i]["kind"] in primary_kinds for i in ids):
+                continue
+            ranked.append({**h, "supporting": ids, "contradicting": contra})
+    winner = ranked[0] if ranked else {}
+    if is_demo:
+        enough = (
+            bool(winner)
+            and all(
+                any(
+                    lookup[i]["kind"] == kind
+                    and any(term in lookup[i]["text"].lower() for term in terms)
+                    for i in winner["supporting"]
+                )
+                for kind, terms in zip(("log", "change"), procedures()[winner["cause"]]["signals"])
+            )
+            and not winner["contradicting"]
         )
-        and not winner["contradicting"]
-    )
+    else:
+        plan_insufficient = bool(state.get("plan", {}).get("insufficient_evidence", False))
+        enough = (
+            bool(winner)
+            and not plan_insufficient
+            and not winner["contradicting"]
+            and len(winner["supporting"]) >= 2
+            and any(lookup[i]["kind"] in primary_kinds for i in winner["supporting"])
+        )
     diagnostic = winner["cause"] if enough else "abstain"
+    action_text = (
+        procedures()[diagnostic]["action"]
+        if enough and diagnostic in procedures()
+        else (winner.get("summary") or "Review the cited observations and validate remediation.")
+        if enough
+        else "Collect more evidence for human review."
+    )
     return {
         "diagnosis": diagnostic,
         "executive_summary": ("Evidence supports " + diagnostic.replace("_", " ") + ".")
@@ -109,9 +137,7 @@ def report(state):
         "uncertainty": "A synthetic replay establishes fixture behaviour only."
         if enough
         else "Collect independent change and runtime observations.",
-        "recommendation": procedures()[diagnostic]["action"]
-        if enough
-        else "Collect more evidence for human review.",
+        "recommendation": action_text,
         "preventive_measures": "Add a regression check for the observed condition."
         if enough
         else "Improve independent incident telemetry.",
@@ -119,6 +145,8 @@ def report(state):
         "human_review": state["review"],
         "verification": state["verification"],
         "mode": state["mode"],
+        "provider": state.get("provider", "demo"),
+        "model": state.get("model", ""),
     }
 
 
@@ -152,8 +180,13 @@ def build(rows, remote=None, provider=decide):
         ):
             raise ValueError("Planner exceeded tool permissions or budget")
         return {
-            "plan": {"tool": choice.tool, "query": choice.query},
-            "usage": {k: state["usage"][k] + v for k, v in usage.items()},
+            "plan": {
+                "tool": choice.tool,
+                "query": choice.query,
+                "rationale": choice.rationale,
+                "insufficient_evidence": choice.insufficient_evidence,
+            },
+            "usage": {k: state["usage"].get(k, 0) + v for k, v in usage.items()},
             "hypotheses": [h.model_dump() for h in choice.hypotheses],
             "phase": "report" if choice.tool == "finish" else "collect",
         }

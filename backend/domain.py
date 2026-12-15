@@ -59,3 +59,4 @@ class Hypothesis(Strict):
     supporting: list[str]
     contradicting: list[str] = Field(default_factory=list)
     summary: str
+    confidence: Literal["high", "medium", "low"] = "medium"
