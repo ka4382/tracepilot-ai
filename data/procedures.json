@@ -1,0 +1,338 @@
+{
+  "pool_capacity": {
+    "service": "booking",
+    "signals": [
+      [
+        "connection checkout",
+        "borrow queue"
+      ],
+      [
+        "pool_max",
+        "session slots"
+      ]
+    ],
+    "action": "Restore the reviewed pool limit and measure checkout wait."
+  },
+  "lock_contention": {
+    "service": "booking",
+    "signals": [
+      [
+        "row lock",
+        "blocked writer"
+      ],
+      [
+        "transaction scope",
+        "commit boundary"
+      ]
+    ],
+    "action": "Shorten the reservation transaction."
+  },
+  "stale_cache": {
+    "service": "inventory",
+    "signals": [
+      [
+        "cache age",
+        "redis revision"
+      ],
+      [
+        "invalidation channel",
+        "subscriber topic"
+      ]
+    ],
+    "action": "Align the invalidation channel and refresh the affected key."
+  },
+  "duplicate_booking": {
+    "service": "booking",
+    "signals": [
+      [
+        "cart nonce",
+        "checkout reference"
+      ],
+      [
+        "cart constraint",
+        "reservation index"
+      ]
+    ],
+    "action": "Restore the unique cart constraint and replay one duplicate."
+  },
+  "duplicate_job": {
+    "service": "worker",
+    "signals": [
+      [
+        "delivery tag",
+        "redelivered task"
+      ],
+      [
+        "ack deadline",
+        "visibility window"
+      ]
+    ],
+    "action": "Restore a visibility window longer than processing time."
+  },
+  "timeout_budget": {
+    "service": "gateway",
+    "signals": [
+      [
+        "upstream response",
+        "gateway deadline"
+      ],
+      [
+        "route timeout",
+        "proxy budget"
+      ]
+    ],
+    "action": "Align gateway timeout with the measured service budget."
+  },
+  "partner_outage": {
+    "service": "payment",
+    "signals": [
+      [
+        "acquirer returned",
+        "processor returned"
+      ],
+      [
+        "external status",
+        "partner probe"
+      ]
+    ],
+    "action": "Open the payment circuit and verify partner recovery."
+  },
+  "timezone_offset": {
+    "service": "notifications",
+    "signals": [
+      [
+        "reminder offset",
+        "schedule delta"
+      ],
+      [
+        "timestamp parser",
+        "calendar mapping"
+      ]
+    ],
+    "action": "Preserve timezone offsets through reminder scheduling."
+  },
+  "memory_limit": {
+    "service": "worker",
+    "signals": [
+      [
+        "resident bytes",
+        "rss peak"
+      ],
+      [
+        "batch size",
+        "buffer limit"
+      ]
+    ],
+    "action": "Bound the render batch and measure peak memory."
+  },
+  "route_config": {
+    "service": "gateway",
+    "signals": [
+      [
+        "upstream path",
+        "forwarded prefix"
+      ],
+      [
+        "route map",
+        "ingress mapping"
+      ]
+    ],
+    "action": "Correct the versioned route and replay a fixture request."
+  },
+  "missing_setting": {
+    "service": "payment",
+    "signals": [
+      [
+        "startup validation",
+        "settings parser"
+      ],
+      [
+        "manifest omitted",
+        "environment mapping"
+      ]
+    ],
+    "action": "Restore the required region mapping."
+  },
+  "queue_capacity": {
+    "service": "worker",
+    "signals": [
+      [
+        "oldest pending",
+        "enqueue rate"
+      ],
+      [
+        "worker replicas",
+        "consumer count"
+      ]
+    ],
+    "action": "Restore worker capacity and measure queue drain."
+  },
+  "response_schema": {
+    "service": "payment",
+    "signals": [
+      [
+        "decoder expected",
+        "response validation"
+      ],
+      [
+        "contract fixture",
+        "serializer"
+      ]
+    ],
+    "action": "Restore the agreed amount type and validate the contract."
+  },
+  "dependency_version": {
+    "service": "worker",
+    "signals": [
+      [
+        "import failed",
+        "module resolver"
+      ],
+      [
+        "package lock",
+        "dependency manifest"
+      ]
+    ],
+    "action": "Pin the compatible renderer and rerun the import check."
+  },
+  "migration_order": {
+    "service": "booking",
+    "signals": [
+      [
+        "unknown column",
+        "insert failed"
+      ],
+      [
+        "schema revision",
+        "migration ledger"
+      ]
+    ],
+    "action": "Apply the reviewed schema migration before the writer."
+  },
+  "retry_amplification": {
+    "service": "gateway",
+    "signals": [
+      [
+        "attempt count",
+        "retry fanout"
+      ],
+      [
+        "backoff policy",
+        "retry layers"
+      ]
+    ],
+    "action": "Cap retries at one layer and add bounded backoff."
+  },
+  "inventory_math": {
+    "service": "inventory",
+    "signals": [
+      [
+        "balance delta",
+        "release counter"
+      ],
+      [
+        "ledger formula",
+        "aggregation expression"
+      ]
+    ],
+    "action": "Apply each allocation once and check balance conservation."
+  },
+  "missing_idempotency": {
+    "service": "payment",
+    "signals": [
+      [
+        "repeated payment key",
+        "replay nonce"
+      ],
+      [
+        "dedupe lookup",
+        "idempotency guard"
+      ]
+    ],
+    "action": "Check the payment key atomically before writing."
+  },
+  "partial_region": {
+    "service": "gateway",
+    "signals": [
+      [
+        "zone west",
+        "regional errors"
+      ],
+      [
+        "west target",
+        "regional target"
+      ]
+    ],
+    "action": "Remove the drained target and verify both zones."
+  },
+  "clock_skew": {
+    "service": "booking",
+    "signals": [
+      [
+        "clock delta",
+        "time probe"
+      ],
+      [
+        "time sync",
+        "clock source"
+      ]
+    ],
+    "action": "Restore time synchronisation and verify expiry ordering."
+  },
+  "payload_limit": {
+    "service": "gateway",
+    "signals": [
+      [
+        "body length",
+        "request size"
+      ],
+      [
+        "ingress body limit",
+        "body cap"
+      ]
+    ],
+    "action": "Restore the documented body limit for the booking route."
+  },
+  "cache_eviction": {
+    "service": "inventory",
+    "signals": [
+      [
+        "evicted keys",
+        "cache eviction"
+      ],
+      [
+        "redis memory quota",
+        "cache allocation"
+      ]
+    ],
+    "action": "Restore adequate cache memory and measure eviction rate."
+  },
+  "partition_skew": {
+    "service": "worker",
+    "signals": [
+      [
+        "partition seven",
+        "shard distribution"
+      ],
+      [
+        "partition key",
+        "routing hash"
+      ]
+    ],
+    "action": "Restore a high-cardinality partition key."
+  },
+  "currency_scale": {
+    "service": "payment",
+    "signals": [
+      [
+        "minor-unit amount",
+        "processor total"
+      ],
+      [
+        "conversion step",
+        "amount adapter"
+      ]
+    ],
+    "action": "Convert currency units exactly once at the payment boundary."
+  }
+}

@@ -22,8 +22,8 @@
 
 ## Orchestration (12%)
 
-- [ ] Implement bounded conditional graph
-- [ ] Validate citations, abstention and live adapters
+- [x] Implement bounded conditional graph
+- [x] Validate citations, abstention and live adapters
 
 ## Retrieval (10%)
 

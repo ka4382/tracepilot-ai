@@ -6,3 +6,4 @@
 | Architecture | Roadmap and design | Reviewed | 1/2 | Weights total 100 | See git log | 11:13 IST |
 | TicketFlow | 60 cases and five isolated recovery components verified | Verified | See TASKS.md | Local checks | after 36cc6a0 | 11:19 IST |
 | MCP | Real stdio discovery, evidence read and approval-scoped toy check passed | Verified | See TASKS.md | Local checks | after 624e06f | 11:20 IST |
+| Graph | Eight graph and provider contract tests passed | Verified | See TASKS.md | Local checks | after cc797d4 | 11:58 IST |

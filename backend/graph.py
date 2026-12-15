@@ -1,0 +1,178 @@
+"""Checkpointable conditional investigation graph. Each update includes its next node."""
+
+from time import perf_counter
+from typing import TypedDict
+
+from langgraph.graph import END, START, StateGraph
+
+from backend.domain import Evidence
+from backend.providers import decide, procedures, settings
+from backend.tools import TOOLS, execute
+from simulator.checks import CHECKS
+
+
+class State(TypedDict, total=False):
+    id: str
+    incident_id: str
+    description: str
+    service: str
+    provider: str
+    model: str
+    mode: str
+    phase: str
+    severity: str
+    missing: list[str]
+    budget: int
+    completed: list[str]
+    evidence: list[dict]
+    hypotheses: list[dict]
+    plan: dict
+    usage: dict
+    history: list[dict]
+    report: dict
+    review: str
+    verification: dict
+
+
+def initial(incident, run_id):
+    return State(
+        id=run_id,
+        incident_id=incident["id"],
+        description=incident["title"],
+        service=incident["service"],
+        phase="triage",
+        budget=incident["payload"]["budget"],
+        completed=[],
+        evidence=[],
+        hypotheses=[],
+        history=[],
+        usage={"tokens": 0, "retries": 0, "calls": 0},
+        plan={},
+        report={},
+        review="pending",
+        verification={},
+        **settings(),
+    )
+
+
+def report(state):
+    lookup = {e["id"]: e for e in state["evidence"]}
+    ranked = []
+    for h in state["hypotheses"]:
+        ids = list(dict.fromkeys(h["supporting"]))
+        contra = h["contradicting"]
+        if h["cause"] not in procedures() or not ids or any(i not in lookup for i in ids + contra):
+            continue
+        if not all(lookup[i]["kind"] in ("log", "change", "metric") for i in ids):
+            continue
+        ranked.append({**h, "supporting": ids})
+    winner = ranked[0] if ranked else None
+    enough = (
+        winner
+        and {"log", "change"} <= {lookup[i]["kind"] for i in winner["supporting"]}
+        and not winner["contradicting"]
+    )
+    diagnostic = winner["cause"] if enough else "abstain"
+    return {
+        "diagnosis": diagnostic,
+        "executive_summary": ("Evidence supports " + diagnostic.replace("_", " ") + ".")
+        if enough
+        else "Available observations do not establish a probable cause.",
+        "affected_components": [state["service"]],
+        "severity": state.get("severity", "unclassified"),
+        "citations": winner["supporting"] if enough else [],
+        "contradictions": list(dict.fromkeys(i for h in ranked for i in h["contradicting"])),
+        "hypotheses": ranked,
+        "timeline": [
+            {"at": e["at"], "id": e["id"]}
+            for e in sorted(lookup.values(), key=lambda x: x["at"])
+            if e["kind"] not in ("history", "document")
+        ],
+        "uncertainty": "A synthetic replay establishes fixture behaviour only."
+        if enough
+        else "Collect independent change and runtime observations.",
+        "recommendation": procedures()[diagnostic]["action"]
+        if enough
+        else "Collect more evidence for human review.",
+        "preventive_measures": "Add a regression check for the observed condition."
+        if enough
+        else "Improve independent incident telemetry.",
+        "check": diagnostic if diagnostic in CHECKS else None,
+        "human_review": state["review"],
+        "verification": state["verification"],
+        "mode": state["mode"],
+    }
+
+
+def build(rows, remote=None, provider=decide):
+    async def triage(state):
+        sev = (
+            "high"
+            if any(
+                word in state["description"].lower() for word in ("failed", "stalled", "duplicate")
+            )
+            else "moderate"
+        )
+        return {
+            "severity": sev,
+            "missing": [] if rows else ["runtime observations"],
+            "phase": "plan",
+        }
+
+    async def plan(state):
+        choice, usage = await provider(state, state["budget"] == 0)
+        if choice.tool != "finish" and (
+            choice.tool not in TOOLS or choice.tool in state["completed"] or state["budget"] <= 0
+        ):
+            raise ValueError("Planner exceeded tool permissions or budget")
+        return {
+            "plan": {"tool": choice.tool, "query": choice.query},
+            "usage": {k: state["usage"][k] + v for k, v in usage.items()},
+            "hypotheses": [h.model_dump() for h in choice.hypotheses],
+            "phase": "report" if choice.tool == "finish" else "collect",
+        }
+
+    async def collect(state):
+        tool = state["plan"]["tool"]
+        query = state["plan"]["query"]
+        started = perf_counter()
+        result = await remote(tool, query) if remote else execute(tool, rows, query)
+        found = {e["id"]: e for e in state["evidence"]}
+        for record in result:
+            ev = Evidence.model_validate(record)
+            found[ev.id] = ev.model_dump()
+        entry = {
+            "tool": tool,
+            "records": len(result),
+            "duration_ms": round((perf_counter() - started) * 1000, 3),
+            "success": True,
+        }
+        return {
+            "history": state["history"] + [entry],
+            "completed": state["completed"] + [tool],
+            "budget": state["budget"] - 1,
+            "evidence": list(found.values()),
+            "phase": "plan",
+        }
+
+    def finalize(state):
+        return {"report": report(state), "phase": "done"}
+
+    graph = StateGraph(State)
+    for name, node in (
+        ("triage", triage),
+        ("plan", plan),
+        ("collect", collect),
+        ("report", finalize),
+    ):
+        graph.add_node(name, node)
+    graph.add_conditional_edges(
+        START, lambda s: s["phase"], {v: v for v in ("triage", "plan", "collect", "report")}
+    )
+    graph.add_edge("triage", "plan")
+    graph.add_conditional_edges(
+        "plan", lambda s: s["phase"], {"collect": "collect", "report": "report"}
+    )
+    graph.add_edge("collect", "plan")
+    graph.add_edge("report", END)
+    return graph.compile()

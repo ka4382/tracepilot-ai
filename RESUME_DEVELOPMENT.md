@@ -5,3 +5,5 @@ Objective: a reproducible, evidence-grounded incident investigation demo. Read T
 11:19 IST, base 36cc6a0. 60 cases and five isolated recovery components verified. Next: finish scoped MCP transport and graph.
 
 11:20 IST, base 624e06f. Real stdio discovery, evidence read and approval-scoped toy check passed. Next: implement bounded graph and provider contracts.
+
+11:58 IST, base cc797d4. Eight graph and provider contract tests passed. Next: persist graph updates and review decisions.
