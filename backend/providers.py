@@ -102,6 +102,7 @@ async def decide(state, force_finish=False, transport=None):
         },
         ensure_ascii=False,
     )
+    body: dict
     headers = {}
     if provider == "gemini":
         key = os.getenv("GEMINI_API_KEY")

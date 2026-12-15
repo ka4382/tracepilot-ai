@@ -21,6 +21,7 @@ class State(TypedDict, total=False):
     mode: str
     phase: str
     severity: str
+    category: str
     missing: list[str]
     budget: int
     completed: list[str]
@@ -65,11 +66,26 @@ def report(state):
             continue
         if not all(lookup[i]["kind"] in ("log", "change", "metric") for i in ids):
             continue
-        ranked.append({**h, "supporting": ids})
-    winner = ranked[0] if ranked else None
+        signals = procedures()[h["cause"]]["signals"]
+        causal = [lookup[i] for i in ids]
+        supported = any(
+            row["kind"] == kind and any(term in row["text"].lower() for term in terms)
+            for row in causal
+            for kind, terms in zip(("log", "change"), signals)
+        )
+        if supported:
+            ranked.append({**h, "supporting": ids})
+    winner = ranked[0] if ranked else {}
     enough = (
         winner
-        and {"log", "change"} <= {lookup[i]["kind"] for i in winner["supporting"]}
+        and all(
+            any(
+                lookup[i]["kind"] == kind
+                and any(term in lookup[i]["text"].lower() for term in terms)
+                for i in winner["supporting"]
+            )
+            for kind, terms in zip(("log", "change"), procedures()[winner["cause"]]["signals"])
+        )
         and not winner["contradicting"]
     )
     diagnostic = winner["cause"] if enough else "abstain"
@@ -80,6 +96,8 @@ def report(state):
         else "Available observations do not establish a probable cause.",
         "affected_components": [state["service"]],
         "severity": state.get("severity", "unclassified"),
+        "confidence": "corroborated" if enough else "insufficient",
+        "category": state.get("category", "unclassified"),
         "citations": winner["supporting"] if enough else [],
         "contradictions": list(dict.fromkeys(i for h in ranked for i in h["contradicting"])),
         "hypotheses": ranked,
@@ -115,6 +133,14 @@ def build(rows, remote=None, provider=decide):
         )
         return {
             "severity": sev,
+            "category": {
+                "payment": "settlement",
+                "booking": "reservation",
+                "inventory": "availability",
+                "worker": "background processing",
+                "notifications": "delivery",
+                "gateway": "routing",
+            }.get(state["service"], "unclassified"),
             "missing": [] if rows else ["runtime observations"],
             "phase": "plan",
         }

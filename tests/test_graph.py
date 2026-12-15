@@ -69,3 +69,16 @@ def test_provider_failure():
         asyncio.run(
             decide(state, transport=httpx.MockTransport(lambda req: httpx.Response(200, json={})))
         )
+
+
+def test_reject_irrelevant_but_real_citations():
+    state, rows = setup()
+    state["evidence"] = rows
+    state["hypotheses"] = [
+        {
+            "cause": "queue_capacity",
+            "supporting": [e["id"] for e in rows if e["kind"] in ("log", "change")],
+            "contradicting": [],
+        }
+    ]
+    assert report(state)["diagnosis"] == "abstain"
