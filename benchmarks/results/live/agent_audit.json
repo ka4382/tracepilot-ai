@@ -12,7 +12,7 @@
     {
       "scenario": "TF-001",
       "category": "straightforward",
-      "run_id": "c3d21ca0-f4b8-4b1f-b1de-932e54e5f22c",
+      "run_id": "6084d632-6526-46c2-9b11-a6733ae66acb",
       "status": "completed",
       "provider": "gemini",
       "model": "gemini-3.5-flash-lite",
@@ -32,7 +32,7 @@
         {
           "tool": "get_incident_timeline",
           "records": 5,
-          "duration_ms": 0.185,
+          "duration_ms": 0.088,
           "success": true
         }
       ],
@@ -40,7 +40,7 @@
         {
           "seq": 4,
           "step": "plan",
-          "detail": "Selected get_incident_timeline: Fetching incident timeline to understand the sequence of events during the evening sale stall."
+          "detail": "Selected get_incident_timeline: Fetch the incident timeline to see when bookings started stalling and identify related logs or metrics."
         },
         {
           "seq": 5,
@@ -50,7 +50,7 @@
         {
           "seq": 6,
           "step": "plan",
-          "detail": "Selected finish: Sufficient strong evidence shows pool_max was changed to 2, leading to long connection checkout wait times."
+          "detail": "Selected finish: Sufficient evidence confirms pool_max was changed to 2, leading directly to connection checkout wait times and elevated p95 latency."
         },
         {
           "seq": 7,
@@ -67,18 +67,18 @@
             "95ba9930f"
           ],
           "contradicting": [],
-          "summary": "Database connection pool maximum was incorrectly reduced from 24 to 2 prior to traffic, causing connection checkout starvation.",
+          "summary": "Database pool_max was reduced from 24 to 2 prior to traffic opening, causing connection checkout starvation and high latency during the booking sale.",
           "confidence": "high"
         }
       ],
       "usage": {
-        "tokens": 2391,
-        "input_tokens": 2101,
-        "output_tokens": 290,
+        "tokens": 2563,
+        "input_tokens": 2251,
+        "output_tokens": 312,
         "retries": 0,
         "calls": 2
       },
-      "elapsed_s": 7.41,
+      "elapsed_s": 4.06,
       "verification": {
         "check": "pool_capacity",
         "before": 1,
@@ -91,7 +91,7 @@
     {
       "scenario": "TF-063",
       "category": "misleading_multi_service_cascade",
-      "run_id": "b6cda197-bbff-4e1a-a9e0-3f1b87910920",
+      "run_id": "7ca90d94-e703-4e06-8bab-148cd6e222fe",
       "status": "awaiting_review",
       "provider": "gemini",
       "model": "gemini-3.5-flash-lite",
@@ -99,18 +99,19 @@
       "diagnosis": "partner_outage",
       "confidence": "corroborated",
       "citations": [
+        "7cee77fa2",
         "38fb48e08",
-        "7cee77fa2"
+        "da497bf1c"
       ],
       "contradictions": [],
       "tool_sequence": [
-        "search_logs"
+        "get_incident_timeline"
       ],
       "tool_history": [
         {
-          "tool": "search_logs",
-          "records": 4,
-          "duration_ms": 0.247,
+          "tool": "get_incident_timeline",
+          "records": 7,
+          "duration_ms": 0.08,
           "success": true
         }
       ],
@@ -118,17 +119,17 @@
         {
           "seq": 4,
           "step": "plan",
-          "detail": "Selected search_logs: Starting investigation by searching logs for gateway checkout 502 errors to find initial evidence."
+          "detail": "Selected get_incident_timeline: Fetching incident timeline to see when 502 errors started and what events occurred."
         },
         {
           "seq": 5,
           "step": "collect",
-          "detail": "search_logs returned 4 records"
+          "detail": "get_incident_timeline returned 7 records"
         },
         {
           "seq": 6,
           "step": "plan",
-          "detail": "Selected finish: Evidence clearly points to an external payment acquirer outage causing 503 responses and subsequent gateway 502 errors."
+          "detail": "Selected finish: Evidence clearly shows an external partner payment acquirer outage causing 503 errors and leading to 502 responses at the gateway."
         },
         {
           "seq": 7,
@@ -140,28 +141,29 @@
         {
           "cause": "partner_outage",
           "supporting": [
+            "7cee77fa2",
             "38fb48e08",
-            "7cee77fa2"
+            "da497bf1c"
           ],
           "contradicting": [],
-          "summary": "External payment acquirer experienced a complete outage, returning HTTP 503 Service Unavailable across all merchant keys, causing gateway checkout to return 502.",
+          "summary": "External acquirer upstream returned 503 errors, causing the gateway checkout endpoint to return 502 Bad Gateway.",
           "confidence": "high"
         }
       ],
       "usage": {
-        "tokens": 2340,
-        "input_tokens": 2023,
-        "output_tokens": 317,
+        "tokens": 2668,
+        "input_tokens": 2427,
+        "output_tokens": 241,
         "retries": 0,
         "calls": 2
       },
-      "elapsed_s": 5.27,
+      "elapsed_s": 4.13,
       "verification": null
     },
     {
-      "scenario": "TF-076",
-      "category": "contradicted_false_alert_abstention",
-      "run_id": "0d985fd4-4485-4f72-9d97-039b5ebb4367",
+      "scenario": "TF-071",
+      "category": "novel_unseen_connection_leak",
+      "run_id": "6c4846d9-7253-4530-ae61-fc41af816aa5",
       "status": "completed",
       "provider": "gemini",
       "model": "gemini-3.5-flash-lite",
@@ -170,29 +172,217 @@
       "confidence": "insufficient",
       "citations": [],
       "contradictions": [],
-      "tool_sequence": [],
-      "tool_history": [],
+      "tool_sequence": [
+        "search_logs"
+      ],
+      "tool_history": [
+        {
+          "tool": "search_logs",
+          "records": 2,
+          "duration_ms": 0.266,
+          "success": true
+        }
+      ],
       "plan_decisions": [
         {
           "seq": 4,
           "step": "plan",
-          "detail": "Selected finish: The incident is explicitly noted as a false alert during a scheduled canary drill, so no further investigation or tooling is needed."
+          "detail": "Selected search_logs: Searching logs to inspect error patterns and symptoms related to hung reservation workers."
         },
         {
           "seq": 5,
+          "step": "collect",
+          "detail": "search_logs returned 2 records"
+        },
+        {
+          "seq": 6,
+          "step": "plan",
+          "detail": "Selected finish: Evidence strongly confirms connection pool exhaustion and unclosed SQLAlchemy sessions on aborted checkouts matching the connection_leak label."
+        },
+        {
+          "seq": 7,
           "step": "report",
           "detail": "Available observations do not establish a probable cause."
         }
       ],
-      "hypotheses": [],
+      "hypotheses": [
+        {
+          "cause": "connection_leak",
+          "supporting": [
+            "305d1f46f"
+          ],
+          "contradicting": [],
+          "summary": "Unclosed SQLAlchemy session warning on aborted checkout path causing connection pool exhaustion (active_checked_out 24/24), hanging workers until pod restart.",
+          "confidence": "high"
+        }
+      ],
       "usage": {
-        "tokens": 837,
-        "input_tokens": 777,
-        "output_tokens": 60,
+        "tokens": 2252,
+        "input_tokens": 1961,
+        "output_tokens": 291,
         "retries": 0,
-        "calls": 1
+        "calls": 2
       },
-      "elapsed_s": 2.71,
+      "elapsed_s": 4.34,
+      "verification": null
+    },
+    {
+      "scenario": "TF-081",
+      "category": "contradicted_double_charge_abstention",
+      "run_id": "667c332b-5855-429d-9401-fa4dadd319b8",
+      "status": "completed",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "mode": "LIVE MODEL",
+      "diagnosis": "abstain",
+      "confidence": "insufficient",
+      "citations": [],
+      "contradictions": [
+        "40a985250"
+      ],
+      "tool_sequence": [
+        "search_logs",
+        "get_incident_timeline"
+      ],
+      "tool_history": [
+        {
+          "tool": "search_logs",
+          "records": 2,
+          "duration_ms": 0.109,
+          "success": true
+        },
+        {
+          "tool": "get_incident_timeline",
+          "records": 4,
+          "duration_ms": 0.14,
+          "success": true
+        }
+      ],
+      "plan_decisions": [
+        {
+          "seq": 4,
+          "step": "plan",
+          "detail": "Selected search_logs: Search payment logs for indications of duplicate transactions or retry amplification leading to double charges."
+        },
+        {
+          "seq": 5,
+          "step": "collect",
+          "detail": "search_logs returned 2 records"
+        },
+        {
+          "seq": 6,
+          "step": "plan",
+          "detail": "Selected get_incident_timeline: Inspect the incident timeline to see the exact sequence of events for the double charge report."
+        },
+        {
+          "seq": 7,
+          "step": "collect",
+          "detail": "get_incident_timeline returned 4 records"
+        },
+        {
+          "seq": 8,
+          "step": "plan",
+          "detail": "Selected finish: Evidence 40a985250 confirms the settlement ledger audit shows only 1 debit entry for k812 and the second UI spinner was a client display bug. Therefore, the incident is contradicted and insufficient for a real duplicate charge issue."
+        },
+        {
+          "seq": 9,
+          "step": "report",
+          "detail": "Available observations do not establish a probable cause."
+        }
+      ],
+      "hypotheses": [
+        {
+          "cause": "duplicate_booking",
+          "supporting": [
+            "bb6a6240a"
+          ],
+          "contradicting": [
+            "40a985250"
+          ],
+          "summary": "Initial hypothesis of duplicate booking was disproved by audit confirming only 1 debit entry for k812.",
+          "confidence": "low"
+        }
+      ],
+      "usage": {
+        "tokens": 3760,
+        "input_tokens": 3297,
+        "output_tokens": 463,
+        "retries": 0,
+        "calls": 3
+      },
+      "elapsed_s": 6.52,
+      "verification": null
+    },
+    {
+      "scenario": "TF-003",
+      "category": "insufficient_evidence_abstention",
+      "run_id": "7635ac50-7125-4312-886e-b27dd3f26677",
+      "status": "completed",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "mode": "LIVE MODEL",
+      "diagnosis": "abstain",
+      "confidence": "insufficient",
+      "citations": [],
+      "contradictions": [
+        "683edffae",
+        "96978839d"
+      ],
+      "tool_sequence": [
+        "get_incident_timeline"
+      ],
+      "tool_history": [
+        {
+          "tool": "get_incident_timeline",
+          "records": 3,
+          "duration_ms": 0.111,
+          "success": true
+        }
+      ],
+      "plan_decisions": [
+        {
+          "seq": 4,
+          "step": "plan",
+          "detail": "Selected get_incident_timeline: Fetching incident timeline to gather initial evidence about the alert."
+        },
+        {
+          "seq": 5,
+          "step": "collect",
+          "detail": "get_incident_timeline returned 3 records"
+        },
+        {
+          "seq": 6,
+          "step": "plan",
+          "detail": "Selected finish: Evidence indicates the service is healthy with normal request rates and heartbeats accepted."
+        },
+        {
+          "seq": 7,
+          "step": "report",
+          "detail": "Available observations do not establish a probable cause."
+        }
+      ],
+      "hypotheses": [
+        {
+          "cause": "timeout_budget",
+          "supporting": [
+            "b968d23ed"
+          ],
+          "contradicting": [
+            "683edffae",
+            "96978839d"
+          ],
+          "summary": "Initial suspicion of a timeout issue.",
+          "confidence": "low"
+        }
+      ],
+      "usage": {
+        "tokens": 2266,
+        "input_tokens": 2012,
+        "output_tokens": 254,
+        "retries": 0,
+        "calls": 2
+      },
+      "elapsed_s": 5.16,
       "verification": null
     }
   ]
