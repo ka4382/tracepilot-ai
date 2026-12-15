@@ -72,7 +72,7 @@
 
 ## Documentation (3%)
 
-- [ ] Write operating and architecture guides
+- [x] Write operating and architecture guides
 - [x] Write learning and interview package
 
 ## Audit (2%)

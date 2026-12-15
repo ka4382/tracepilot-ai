@@ -19,3 +19,5 @@ Objective: a reproducible, evidence-grounded incident investigation demo. Read T
 12:16 IST, base 77fc95f. Compose smoke passed against PostgreSQL Redis Celery MCP and pgvector. Next: review operator documentation and final acceptance.
 
 12:22 IST, base 03b9d4e. 19 chapters, 57 technical answers and nine interview guides validated. Next: finish engineering audit.
+
+12:22 IST, base 57bd02f. Operator guides, screenshots and relative links checked. Next: reconcile final tests and Git state.
