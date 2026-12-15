@@ -128,6 +128,27 @@ def test_provider_failure():
             decide(state, transport=httpx.MockTransport(lambda req: httpx.Response(200, json={})))
         )
 
+    state.update(provider="gemini", model="models/gemini-3.5-flash-lite")
+    with pytest.raises(ProviderError, match="RESOURCE_EXHAUSTED"):
+        asyncio.run(
+            decide(
+                state,
+                transport=httpx.MockTransport(
+                    lambda req: httpx.Response(
+                        400, json={"error": {"status": "RESOURCE_EXHAUSTED", "message": "Quota"}}
+                    )
+                ),
+            )
+        )
+
+    state.update(provider="gemini", model="../bad")
+    with pytest.raises(ProviderError, match="valid model"):
+        asyncio.run(decide(state))
+
+    state.update(provider="unknown", model="m")
+    with pytest.raises(ProviderError, match="Unknown provider"):
+        asyncio.run(decide(state))
+
 
 def test_reject_irrelevant_but_real_citations():
     state, rows = setup()

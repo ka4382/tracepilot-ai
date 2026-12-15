@@ -136,10 +136,10 @@ def _retry_delay(response: httpx.Response, attempt: int, is_mock: bool) -> float
     retry_after = response.headers.get("Retry-After")
     if retry_after:
         try:
-            return min(max(float(retry_after), 0.05), 10.0)
+            return min(max(float(retry_after), 0.05), 0.5 if is_mock else 30.0)
         except ValueError:
             pass
-    base = 0.15 if is_mock else 0.75
+    base = 0.15 if is_mock else 2.0
     return base * (2**attempt)
 
 
@@ -265,7 +265,19 @@ async def decide(state, force_finish=False, transport=None):
                     await asyncio.sleep(_retry_delay(response, attempt, transport is not None))
                     continue
                 if response.status_code >= 400:
-                    raise ProviderError(f"Provider HTTP {response.status_code}")
+                    detail = ""
+                    try:
+                        err = response.json().get("error", {})
+                        if isinstance(err, dict):
+                            status_name = err.get("status") or ""
+                            msg = str(err.get("message", ""))[:120]
+                            if status_name or msg:
+                                detail = f" ({status_name}: {msg})".strip()
+                    except (ValueError, AttributeError, TypeError):
+                        detail = ""
+                    raise ProviderError(
+                        f"Provider HTTP {response.status_code}{(' ' + detail) if detail else ''}"
+                    )
                 data = response.json()
                 if provider == "gemini":
                     raw = data["candidates"][0]["content"]["parts"][-1]["text"]

@@ -1,0 +1,60 @@
+{
+  "queries": 24,
+  "modes": {
+    "lexical_bm25": {
+      "queries": 24,
+      "recall_at_3": 0.75,
+      "recall_at_5": 0.7916666666666666,
+      "precision_at_3": 0.25,
+      "mrr": 0.6819444444444445,
+      "mean_ms": 0.23265416469560782,
+      "lexical_mrr": 1.0,
+      "semantic_mrr": 0.45476190476190476,
+      "semantic_recall_at_3": 0.5714285714285714
+    },
+    "hashing_vector": {
+      "queries": 24,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 0.7083333333333334,
+      "precision_at_3": 0.2222222222222222,
+      "mrr": 0.5729166666666666,
+      "mean_ms": 0.13567499991040677,
+      "lexical_mrr": 0.9,
+      "semantic_mrr": 0.3392857142857143,
+      "semantic_recall_at_3": 0.42857142857142855
+    },
+    "hybrid_hashing": {
+      "queries": 24,
+      "recall_at_3": 0.75,
+      "recall_at_5": 0.7916666666666666,
+      "precision_at_3": 0.25,
+      "mrr": 0.7118055555555556,
+      "mean_ms": 0.179858333770729,
+      "lexical_mrr": 1.0,
+      "semantic_mrr": 0.5059523809523809,
+      "semantic_recall_at_3": 0.5714285714285714
+    },
+    "neural_minilm": {
+      "queries": 24,
+      "recall_at_3": 0.9166666666666666,
+      "recall_at_5": 0.9583333333333334,
+      "precision_at_3": 0.3055555555555556,
+      "mrr": 0.8576388888888888,
+      "mean_ms": 17.803799999455805,
+      "lexical_mrr": 1.0,
+      "semantic_mrr": 0.7559523809523809,
+      "semantic_recall_at_3": 0.8571428571428571
+    },
+    "hybrid_neural": {
+      "queries": 24,
+      "recall_at_3": 0.9583333333333334,
+      "recall_at_5": 0.9583333333333334,
+      "precision_at_3": 0.3194444444444444,
+      "mrr": 0.8680555555555556,
+      "mean_ms": 14.91294166650429,
+      "lexical_mrr": 1.0,
+      "semantic_mrr": 0.7738095238095238,
+      "semantic_recall_at_3": 0.9285714285714286
+    }
+  }
+}

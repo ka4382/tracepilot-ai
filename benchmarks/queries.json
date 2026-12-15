@@ -2,51 +2,145 @@
   [
     "connection checkout row lock",
     "checkout",
-    1
+    1,
+    "lexical"
   ],
   [
     "seat ledger invalidation age",
     "checkout",
-    2
+    2,
+    "lexical"
   ],
   [
     "processor authorization idempotency",
     "payments",
-    1
+    1,
+    "lexical"
   ],
   [
     "currency minor unit invoice amount",
     "payments",
-    2
+    2,
+    "lexical"
   ],
   [
     "queue consumer lag oldest pending job",
     "queue",
-    1
+    1,
+    "lexical"
   ],
   [
     "receipt redelivery ack deadline",
     "queue",
-    2
+    2,
+    "lexical"
   ],
   [
     "schema additive migration manifest",
     "deploy",
-    1
+    1,
+    "lexical"
   ],
   [
     "gateway path body limit region",
     "gateway",
-    1
+    1,
+    "lexical"
   ],
   [
     "retry attempts backoff traffic",
     "gateway",
-    2
+    2,
+    "lexical"
   ],
   [
     "review authorization toy verification",
     "response",
-    2
+    2,
+    "lexical"
+  ],
+  [
+    "database pool exhausted threads blocked waiting to acquire handle while SQL stays fast",
+    "checkout",
+    1,
+    "semantic"
+  ],
+  [
+    "sold tickets still look purchasable because Redis and PostgreSQL fell out of sync",
+    "checkout",
+    2,
+    "semantic"
+  ],
+  [
+    "customer charged twice when mobile client resent payment request after timeout",
+    "payments",
+    1,
+    "semantic"
+  ],
+  [
+    "JSON serializer emitted quoted string dollars instead of numeric cents causing parser failure",
+    "payments",
+    2,
+    "semantic"
+  ],
+  [
+    "one hot Kafka shard overwhelmed while sibling worker partitions sit idle",
+    "queue",
+    1,
+    "semantic"
+  ],
+  [
+    "background email task executed twice because job duration exceeded broker visibility window",
+    "queue",
+    2,
+    "semantic"
+  ],
+  [
+    "app pods deployed before database column existed causing UndefinedColumn errors",
+    "deploy",
+    1,
+    "semantic"
+  ],
+  [
+    "worker container killed OOM at cgroup RAM ceiling after raising batch size",
+    "deploy",
+    2,
+    "semantic"
+  ],
+  [
+    "proxy severed slow healthy requests early because ingress deadline was shorter than backend",
+    "deploy",
+    2,
+    "semantic"
+  ],
+  [
+    "EU west availability zone failing on retired target IP while US east stays normal",
+    "gateway",
+    1,
+    "semantic"
+  ],
+  [
+    "cascading proxy and SDK retries multiplied internal RPS ninefold during slowdown",
+    "gateway",
+    2,
+    "semantic"
+  ],
+  [
+    "contradictory canary health probes mean alert lacks corroborating evidence and must abstain",
+    "response",
+    1,
+    "semantic"
+  ],
+  [
+    "require human approval signoff before executing isolated remediation check",
+    "response",
+    2,
+    "semantic"
+  ],
+  [
+    "corporate bulk booking rejected with HTTP 413 payload too large at ingress",
+    "gateway",
+    1,
+    "semantic"
   ]
 ]

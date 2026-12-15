@@ -15,7 +15,7 @@ def test_repeatable_schema_and_existing_data(tmp_path):
     db.migrate(e)
     db.migrate(e)
     with e.connect() as conn:
-        assert conn.scalar(text("select version_num from alembic_version")) == "v001"
+        assert conn.scalar(text("select version_num from alembic_version")) == "v002"
         assert conn.scalar(text("select title from incidents")) == "Old snapshot"
     assert inspect(e).get_foreign_keys("events")[0]["referred_table"] == "investigations"
     e.dispose()

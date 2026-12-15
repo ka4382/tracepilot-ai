@@ -2,9 +2,12 @@ import asyncio
 import os
 
 from celery import Celery
+from dotenv import load_dotenv
 
 from backend import db
 from backend.runtime import run
+
+load_dotenv()
 
 queue = Celery("tracepilot", broker=os.getenv("TRACEPILOT_BROKER", "redis://localhost:6379/0"))
 queue.conf.update(
