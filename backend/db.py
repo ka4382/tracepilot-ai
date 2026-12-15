@@ -62,7 +62,7 @@ def connect(url=None):
     url = url or os.getenv("TRACEPILOT_DB", "sqlite:///.runtime/tracepilot.db")
     if url == "sqlite:///.runtime/tracepilot.db":
         Path(".runtime").mkdir(exist_ok=True)
-    kwargs = {}
+    kwargs: dict = {}
     if url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False, "timeout": 20}
         if url.endswith(":memory:"):
@@ -76,3 +76,15 @@ def connect(url=None):
             connection.execute("PRAGMA journal_mode=WAL")
 
     return engine
+
+
+def migrate(engine):
+    from alembic import command
+    from alembic.config import Config
+
+    from backend.catalog import ROOT
+
+    config = Config(str(ROOT / "alembic.ini"))
+    with engine.begin() as conn:
+        config.attributes["connection"] = conn
+        command.upgrade(config, "head")

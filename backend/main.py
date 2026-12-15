@@ -60,7 +60,7 @@ def make_app(url=None):
 
     @asynccontextmanager
     async def lifespan(app):
-        db.meta.create_all(engine)
+        db.migrate(engine)
         sweep = asyncio.create_task(recover())
         yield
         sweep.cancel()
