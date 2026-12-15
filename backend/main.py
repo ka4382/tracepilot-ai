@@ -284,7 +284,13 @@ def make_app(url=None):
                 .all()
             )
             total = conn.scalar(select(func.count()).select_from(db.incidents))
-        return {"incidents": total, "statuses": counts}
+            cause = db.runs.c.state["report"]["diagnosis"].as_string()
+            diagnoses = dict(
+                conn.execute(select(cause, func.count()).where(cause.is_not(None)).group_by(cause))
+                .tuples()
+                .all()
+            )
+        return {"incidents": total, "statuses": counts, "diagnoses": diagnoses}
 
     @app.get("/metrics", response_class=PlainTextResponse)
     def metrics():

@@ -1,7 +1,8 @@
 import { defineConfig } from "@playwright/test";
 import { resolve } from "node:path";
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 const root = resolve(__dirname, "..");
+mkdirSync(resolve(root, ".runtime"), { recursive: true });
 const python =
   process.env.TRACEPILOT_PYTHON ||
   resolve(

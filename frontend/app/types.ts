@@ -61,7 +61,7 @@ export type Summary = {
     system: string;
     top1: number;
     p95_ms: number;
-    citation_precision: number;
+    citation_precision: number | null;
     mean_calls: number;
     estimated_cost: number | null;
   }[];

@@ -66,6 +66,7 @@ export default function Console() {
     [bench, setBench] = useState<Summary>({ systems: [] }),
     [counts, setCounts] = useState({
       incidents: 0,
+      diagnoses: {} as Record<string, number>,
       statuses: {} as Record<string, number>,
     });
   const [run, setRun] = useState<Run>(),
@@ -382,6 +383,21 @@ export default function Console() {
                   ) : (
                     <Empty>No recorded runs yet.</Empty>
                   )}
+                  {Object.keys(counts.diagnoses).length > 0 && (
+                    <>
+                      <h3>Reported causes</h3>
+                      {Object.entries(counts.diagnoses).map(
+                        ([label, count]) => (
+                          <div className="barrow" key={label}>
+                            <label>
+                              {fmt(label)} <b>{count}</b>
+                            </label>
+                            <progress value={count} max={total} />
+                          </div>
+                        ),
+                      )}
+                    </>
+                  )}
                 </section>
               </div>
               <section className="panel">
@@ -576,6 +592,29 @@ export default function Console() {
                     </section>
                     <section className="panel">
                       <h2>Evidence inspector</h2>
+                      {run.state.history.length > 0 && (
+                        <details>
+                          <summary>Tool call statistics</summary>
+                          <table>
+                            <thead>
+                              <tr>
+                                <th>Tool</th>
+                                <th>Records</th>
+                                <th>Duration</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {run.state.history.map((h) => (
+                                <tr key={h.tool}>
+                                  <td>{fmt(h.tool)}</td>
+                                  <td>{h.records}</td>
+                                  <td>{h.duration_ms.toFixed(2)} ms</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </details>
+                      )}
                       {run.state.evidence.length === 0 && (
                         <Empty>Waiting for observations.</Empty>
                       )}
@@ -738,7 +777,7 @@ export default function Console() {
                             <td>{b.system}</td>
                             <td>{(100 * b.top1).toFixed(1)}%</td>
                             <td>{b.p95_ms.toFixed(1)} ms</td>
-                            <td>{b.citation_precision.toFixed(2)}</td>
+                            <td>{b.citation_precision?.toFixed(2) ?? "—"}</td>
                             <td>{b.mean_calls.toFixed(1)}</td>
                           </tr>
                         ))}
@@ -747,6 +786,11 @@ export default function Console() {
                   </div>
                   {bench.systems.map((s) => (
                     <div className="barrow" key={s.system}>
+                      <label>
+                        {s.system} · Top-1 accuracy ({Math.round(s.top1 * 100)}
+                        %)
+                      </label>
+                      <progress value={s.top1} max={1} />
                       <label>{s.system} · P95 latency</label>
                       <progress
                         value={s.p95_ms}

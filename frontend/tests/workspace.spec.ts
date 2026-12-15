@@ -15,6 +15,10 @@ test("investigate, inspect citations, approve, export and review benchmark", asy
   await expect(
     page.getByRole("heading", { name: "Execution timeline" }),
   ).toBeVisible();
+  await page.getByText("Tool call statistics", { exact: true }).click();
+  await expect(
+    page.getByRole("cell", { name: "search logs", exact: true }),
+  ).toBeVisible();
   await page.getByText("request trace", { exact: false }).first().click();
   if (capture) {
     mkdirSync(out, { recursive: true });
@@ -35,6 +39,9 @@ test("investigate, inspect citations, approve, export and review benchmark", asy
   await expect(
     page.getByRole("button", { name: /Bookings stalled/ }).first(),
   ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Reported causes" }),
+  ).toBeVisible();
   if (capture)
     await page.screenshot({
       path: resolve(out, "overview.png"),
@@ -52,13 +59,11 @@ test("mobile custom upload, theme and history", async ({ page }) => {
   await page.getByRole("button", { name: /New incident/ }).click();
   await page.getByLabel("Sample scenario").selectOption("");
   await page.getByLabel("Description").fill("Worker emitted an isolated alert");
-  await page
-    .getByLabel(/Synthetic log file/)
-    .setInputFiles({
-      name: "sample.log",
-      mimeType: "text/plain",
-      buffer: Buffer.from("Heartbeat completed"),
-    });
+  await page.getByLabel(/Synthetic log file/).setInputFiles({
+    name: "sample.log",
+    mimeType: "text/plain",
+    buffer: Buffer.from("Heartbeat completed"),
+  });
   await page.getByRole("button", { name: "Start investigation" }).click();
   await page.getByRole("button", { name: "Open report" }).click();
   await expect(
