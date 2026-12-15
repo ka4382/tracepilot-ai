@@ -9,3 +9,4 @@
 | Graph | Eight graph and provider contract tests passed | Verified | See TASKS.md | Local checks | after cc797d4 | 11:58 IST |
 | Runtime | 18 backend tests passed with 87 percent statement coverage | Verified | See TASKS.md | Local checks | after f12f038 | 12:02 IST |
 | Evaluation | 20 held-out cases scored for three systems and 10 retrieval queries checked | Verified | See TASKS.md | Local checks | after 6f44ed0 | 12:04 IST |
+| Console | Production export, desktop and mobile Playwright workflows passed | Verified | See TASKS.md | Local checks | after cab0258 | 12:07 IST |

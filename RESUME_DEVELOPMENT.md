@@ -11,3 +11,5 @@ Objective: a reproducible, evidence-grounded incident investigation demo. Read T
 12:02 IST, base f12f038. 18 backend tests passed with 87 percent statement coverage. Next: verify dashboard build and browser flow.
 
 12:04 IST, base 6f44ed0. 20 held-out cases scored for three systems and 10 retrieval queries checked. Next: capture browser evidence and verify deployment configuration.
+
+12:07 IST, base cab0258. Production export, desktop and mobile Playwright workflows passed. Next: complete full-stack checks and operator guides.

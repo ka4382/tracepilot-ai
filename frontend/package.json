@@ -15,12 +15,13 @@
     "react-dom": "^19.2.3"
   },
   "devDependencies": {
-    "typescript": "^5.8.0",
+    "@playwright/test": "^1.51.0",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@playwright/test": "^1.51.0",
     "eslint": "^9",
-    "eslint-config-next": "^16.0.10"
+    "eslint-config-next": "^16.0.10",
+    "prettier": "3.10.3",
+    "typescript": "^5.8.0"
   }
 }

@@ -8,7 +8,7 @@
 ## Architecture (4%)
 
 - [x] Define architecture and roadmap
-- [ ] Verify end-to-end vertical slice
+- [x] Verify end-to-end vertical slice
 
 ## Backend (10%)
 
@@ -43,7 +43,7 @@
 ## Frontend (12%)
 
 - [x] Build all seven views
-- [ ] Test desktop and mobile interactions
+- [x] Test desktop and mobile interactions
 
 ## Remediation (5%)
 
@@ -63,7 +63,7 @@
 ## Testing (6%)
 
 - [x] Run backend suite with coverage
-- [ ] Run regression and end-to-end suite
+- [x] Run regression and end-to-end suite
 
 ## Docker and CI (3%)
 
