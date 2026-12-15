@@ -27,13 +27,13 @@
 
 ## Retrieval (10%)
 
-- [ ] Implement ingestion and hybrid search
+- [x] Implement ingestion and hybrid search
 - [ ] Evaluate retrieval and full-stack index
 
 ## MCP (7%)
 
-- [ ] Implement typed fixture tools
-- [ ] Verify stdio discovery and calls
+- [x] Implement typed fixture tools
+- [x] Verify stdio discovery and calls
 
 ## Persistence (5%)
 

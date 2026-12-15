@@ -3,3 +3,5 @@
 Objective: a reproducible, evidence-grounded incident investigation demo. Read TASKS.md, PROGRESS.md and docs/architecture.md. Run `git status -sb` and `git log -5 --oneline` to identify the latest actual commit. Initial base 726e7b5. Local Python 3.11 and Node 22 available. Next: lock dependencies, then implement one end-to-end investigation. Estimated total 6–12 engineering hours, low confidence. See docs/known-issues.md for external dependencies.
 
 11:19 IST, base 36cc6a0. 60 cases and five isolated recovery components verified. Next: finish scoped MCP transport and graph.
+
+11:20 IST, base 624e06f. Real stdio discovery, evidence read and approval-scoped toy check passed. Next: implement bounded graph and provider contracts.
