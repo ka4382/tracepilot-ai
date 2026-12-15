@@ -1,1 +1,101 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TracePilot development progress</title><style>body{max-width:880px;margin:32px auto;padding:16px;background:#101722;color:#e6edf5;font:16px/1.5 system-ui}h1,h2{letter-spacing:-.04em}pre{white-space:pre-wrap;color:#aebed2}progress{width:100%;accent-color:#5bd2bc}li{margin:5px}section{border:1px solid #344457;border-radius:12px;padding:18px;margin:14px 0}</style><h1>TracePilot development progress</h1><p id="status"></p><progress id="bar" max="100"></progress><section><h2>Verification</h2><pre id="checks"></pre></section><section><h2>Milestones</h2><ul id="phases"></ul></section><section><h2>Open and resolved issues</h2><pre id="issues"></pre></section><section><h2>Commit history</h2><pre id="history"></pre></section><script>async function load(){const d=await(await fetch('/status.json')).json();const put=(id,s)=>document.getElementById(id).textContent=s;put('status',d.phase+' · '+d.task);document.getElementById('bar').value=d.verified_percent;put('checks',d.verified_percent+'% weighted acceptance · '+d.tests.backend+' backend tests · '+d.tests.browser+' browser tests · '+d.tests.failed+' failures · '+d.tests.coverage_percent+'% coverage\nElapsed '+d.elapsed_minutes+' minutes through '+d.updated+'\n'+d.remaining);const p=document.getElementById('phases');p.replaceChildren(...d.milestones.map(m=>{const li=document.createElement('li');li.textContent=m.phase+' · '+m.done+' complete · '+(m.total-m.done)+' pending';return li}));put('history',d.history.join('\n'));put('issues',d.issues+'\nResolved\n'+d.resolved.join('\n'))}load();setInterval(load,10000)</script></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>TracePilot development progress</title
+  ><style>
+    body {
+      max-width: 880px;
+      margin: 32px auto;
+      padding: 16px;
+      background: #101722;
+      color: #e6edf5;
+      font: 16px/1.5 system-ui;
+    }
+    h1,
+    h2 {
+      letter-spacing: -0.04em;
+    }
+    pre {
+      white-space: pre-wrap;
+      color: #aebed2;
+    }
+    progress {
+      width: 100%;
+      accent-color: #5bd2bc;
+    }
+    li {
+      margin: 5px;
+    }
+    section {
+      border: 1px solid #344457;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 14px 0;
+    }
+  </style>
+  <h1>TracePilot development progress</h1>
+  <p id="status"></p>
+  <progress id="bar" max="100"></progress>
+  <section>
+    <h2>Verification</h2>
+    <pre id="checks"></pre>
+  </section>
+  <section>
+    <h2>Milestones</h2>
+    <ul id="phases"></ul>
+  </section>
+  <section>
+    <h2>Open and resolved issues</h2>
+    <pre id="issues"></pre>
+  </section>
+  <section>
+    <h2>Commit history</h2>
+    <pre id="history"></pre>
+  </section>
+  <script>
+    async function load() {
+      const d = await (await fetch("/status.json")).json();
+      const put = (id, s) => (document.getElementById(id).textContent = s);
+      put("status", d.phase + " · " + d.task);
+      document.getElementById("bar").value = d.verified_percent;
+      put(
+        "checks",
+        d.verified_percent +
+          "% weighted acceptance · " +
+          d.tests.backend +
+          " backend tests · " +
+          d.tests.browser +
+          " browser tests · " +
+          d.tests.failed +
+          " failures · " +
+          d.tests.coverage_percent +
+          "% coverage\nElapsed " +
+          d.elapsed_minutes +
+          " minutes through " +
+          d.updated +
+          "\n" +
+          d.remaining,
+      );
+      const p = document.getElementById("phases");
+      p.replaceChildren(
+        ...d.milestones.map((m) => {
+          const li = document.createElement("li");
+          li.textContent =
+            m.phase +
+            " · " +
+            m.done +
+            " complete · " +
+            (m.total - m.done) +
+            " pending";
+          return li;
+        }),
+      );
+      put("history", d.history.join("\n"));
+      put("issues", d.issues + "\nResolved\n" + d.resolved.join("\n"));
+    }
+    load();
+    setInterval(load, 10000);
+  </script>
+</html>

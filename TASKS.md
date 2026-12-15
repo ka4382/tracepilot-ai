@@ -77,5 +77,5 @@
 
 ## Audit (2%)
 
-- [ ] Review code and resolve material findings
-- [ ] Reconcile delivery checklist and Git state
+- [x] Review code and resolve material findings
+- [x] Reconcile delivery checklist and Git state
