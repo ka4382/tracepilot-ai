@@ -1,0 +1,3 @@
+# Resume development
+
+Objective: a reproducible, evidence-grounded incident investigation demo. Read TASKS.md, PROGRESS.md and docs/architecture.md. Run `git status -sb` and `git log -5 --oneline` to identify the latest actual commit. Initial base 726e7b5. Local Python 3.11 and Node 22 available. Next: lock dependencies, then implement one end-to-end investigation. Estimated total 6–12 engineering hours, low confidence. See docs/known-issues.md for external dependencies.
