@@ -444,13 +444,20 @@ summary {
 .chip {
   margin: 2px;
 }
-.panel code {
+.panel details code {
   display: block;
   background: var(--nav);
   padding: 10px;
   margin: 9px 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.panel p code {
+  display: inline;
+  background: var(--nav);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
 }
 .report {
   max-width: 860px;
@@ -537,6 +544,10 @@ td,
   }
   .mode {
     font-size: 9px;
+    max-width: 175px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .tableScroll {
     max-width: 100%;

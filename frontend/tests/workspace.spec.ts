@@ -51,6 +51,11 @@ test("investigate, inspect citations, approve, export and review benchmark", asy
   await expect(
     page.getByRole("cell", { name: "Agent", exact: true }),
   ).toBeVisible();
+  if (capture)
+    await page.screenshot({
+      path: resolve(out, "evaluation.png"),
+      fullPage: true,
+    });
 });
 test("mobile custom upload, theme and history", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

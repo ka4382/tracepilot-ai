@@ -302,7 +302,9 @@ export default function Console() {
             Workspace <em>/</em> {view}
           </span>
           <div>
-            <span className="mode">{cfg?.mode || "Connecting"}</span>
+            <span className="mode">
+              {cfg ? `${cfg.mode} · ${cfg.provider}/${cfg.model || "unset"}` : "Connecting"}
+            </span>
             <button
               className="theme"
               aria-label="Toggle theme"
@@ -407,7 +409,7 @@ export default function Console() {
                 </div>
                 <div className="samples">
                   {cases
-                    .filter((_, i) => [0, 8, 16].includes(i))
+                    .filter((c) => ["TF-001", "TF-003", "TF-063"].includes(c.id))
                     .map((c) => (
                       <button
                         key={c.id}
@@ -536,7 +538,8 @@ export default function Console() {
                   <Badge value={run.status} />
                   <small>
                     {run.id.slice(0, 8)} · {run.state.service} ·{" "}
-                    {run.state.mode}
+                    {run.state.mode} · {run.state.provider || "demo"}/
+                    {run.state.model || "unset"}
                   </small>
                   <h2>{run.state.description}</h2>
                 </div>
@@ -568,14 +571,25 @@ export default function Console() {
                       ["Current step", run.state.phase],
                       ["Elapsed", duration + " s"],
                       ["Tool calls", run.state.history.length],
-                      ["Tokens", run.state.usage.tokens],
+                      [
+                        "Tokens",
+                        run.state.usage.input_tokens || run.state.usage.output_tokens
+                          ? `${run.state.usage.tokens} (${run.state.usage.input_tokens || 0} in / ${run.state.usage.output_tokens || 0} out)`
+                          : run.state.usage.tokens,
+                      ],
                     ].map(([k, v]) => (
-                      <div className="stat" key={k}>
+                      <div className="stat" key={String(k)}>
                         <span>{k}</span>
                         <strong>{v}</strong>
                       </div>
                     ))}
                   </div>
+                  {run.state.plan?.rationale && (
+                    <section className="panel">
+                      <small>Latest planner rationale</small>
+                      <p>{run.state.plan.rationale}</p>
+                    </section>
+                  )}
                   <div className="grid">
                     <section className="panel">
                       <h2>Execution timeline</h2>
@@ -600,14 +614,16 @@ export default function Console() {
                               <tr>
                                 <th>Tool</th>
                                 <th>Records</th>
+                                <th>Status</th>
                                 <th>Duration</th>
                               </tr>
                             </thead>
                             <tbody>
-                              {run.state.history.map((h) => (
-                                <tr key={h.tool}>
+                              {run.state.history.map((h, idx) => (
+                                <tr key={`${idx}-${h.tool}`}>
                                   <td>{fmt(h.tool)}</td>
                                   <td>{h.records}</td>
+                                  <td>{h.success === false ? "failed" : "ok"}</td>
                                   <td>{h.duration_ms.toFixed(2)} ms</td>
                                 </tr>
                               ))}
@@ -654,7 +670,11 @@ export default function Console() {
                   </h2>
                   <p>{run.state.report.executive_summary}</p>
                   <h3>Supporting evidence</h3>
-                  {citations(run.state.report.citations)}
+                  {run.state.report.citations?.length ? (
+                    citations(run.state.report.citations)
+                  ) : (
+                    <p>None cited.</p>
+                  )}
                   <h3>Contradictory evidence</h3>
                   {run.state.report.contradictions?.length ? (
                     citations(run.state.report.contradictions)
@@ -672,7 +692,14 @@ export default function Console() {
                   )}
                   <h3>Recommendation</h3>
                   <p>{run.state.report.recommendation}</p>
+                  {run.state.report.preventive_measures && (
+                    <p>{run.state.report.preventive_measures}</p>
+                  )}
                   <p>{run.state.report.uncertainty}</p>
+                  <small>
+                    Generated in {run.state.mode} using {run.state.provider || "demo"}/
+                    {run.state.model || "unset"}
+                  </small>
                   <h3>Human review</h3>
                   <p>
                     {fmt(run.state.review)}{" "}
@@ -748,74 +775,104 @@ export default function Console() {
             </section>
           )}
           {view === "Evaluation" && (
-            <section className="panel">
-              <div className="panelhead">
-                <h2>System comparison</h2>
-                <span>{bench.mode}</span>
-              </div>
-              {bench.systems.length ? (
-                <>
-                  <p>
-                    {bench.cases} cases · {bench.split} split ·{" "}
-                    {bench.timestamp}
-                  </p>
-                  <div className="tableScroll">
-                    <table>
-                      <thead>
-                        <tr>
-                          {[
-                            "System",
-                            "Top-1",
-                            "P95 latency",
-                            "Citation precision",
-                            "Calls / case",
-                          ].map((s) => (
-                            <th key={s}>{s}</th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {bench.systems.map((b) => (
-                          <tr key={b.system}>
-                            <td>{b.system}</td>
-                            <td>{(100 * b.top1).toFixed(1)}%</td>
-                            <td>{b.p95_ms.toFixed(1)} ms</td>
-                            <td>{b.citation_precision?.toFixed(2) ?? "—"}</td>
-                            <td>{b.mean_calls.toFixed(1)}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+            <>
+              {!bench.live && (
+                <section className="panel">
+                  <div className="panelhead">
+                    <h2>Live model evaluation</h2>
+                    <span>PENDING AUTHORIZATION</span>
                   </div>
-                  {bench.systems.map((s) => (
-                    <div className="barrow" key={s.system}>
-                      <label>
-                        {s.system} · Top-1 accuracy ({Math.round(s.top1 * 100)}
-                        %)
-                      </label>
-                      <progress value={s.top1} max={1} />
-                      <label>{s.system} · P95 latency</label>
-                      <progress
-                        value={s.p95_ms}
-                        max={Math.max(...bench.systems.map((x) => x.p95_ms))}
-                      />
-                    </div>
-                  ))}
                   <p>
-                    Retrieval MRR {bench.retrieval?.mrr.toFixed(3)} · Recall@3{" "}
-                    {bench.retrieval?.recall_at_3.toFixed(3)}
+                    No live LLM evaluation is archived yet. Configure{" "}
+                    <code>TRACEPILOT_PROVIDER</code>, <code>TRACEPILOT_MODEL</code>,
+                    and an API key (or local Ollama model), then run{" "}
+                    <code>python -m benchmarks.evaluate --live --suite all</code>{" "}
+                    to compare Single pass, RAG, and Agent on real model calls.
                   </p>
-                  <p>
-                    Deterministic fixture results measure pipeline behavior.
-                    Real-model accuracy and cost require a separate run.
-                  </p>
-                </>
-              ) : (
-                <Empty>
-                  Run the benchmark to inspect measured comparisons.
-                </Empty>
+                </section>
               )}
-            </section>
+              {(
+                [
+                  ["Live model comparison", bench.live],
+                  ["Deterministic test-double comparison", bench.deterministic || bench],
+                ] as const
+              )
+                .filter(([, suite]) => suite && suite.systems.length > 0)
+                .map(([heading, suite]) => (
+                  <section className="panel" key={heading}>
+                    <div className="panelhead">
+                      <h2>{heading}</h2>
+                      <span>
+                        {suite!.mode} · {suite!.model || "ticketflow-rules-v1"}
+                      </span>
+                    </div>
+                    <p>
+                      {suite!.cases} cases · {suite!.split} split ·{" "}
+                      {suite!.suite || "all"} suite · {suite!.timestamp}
+                    </p>
+                    <div className="tableScroll">
+                      <table>
+                        <thead>
+                          <tr>
+                            {[
+                              "System",
+                              "Top-1",
+                              "Macro F1",
+                              "P95 latency",
+                              "Citation precision",
+                              "Citation recall",
+                              "Abstention",
+                              "Calls / case",
+                              "Tokens",
+                            ].map((s) => (
+                              <th key={s}>{s}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {suite!.systems.map((b) => (
+                            <tr key={b.system}>
+                              <td>{b.system}</td>
+                              <td>{(100 * b.top1).toFixed(1)}%</td>
+                              <td>{b.macro_f1 !== undefined ? b.macro_f1.toFixed(3) : "—"}</td>
+                              <td>{b.p95_ms.toFixed(1)} ms</td>
+                              <td>{b.citation_precision?.toFixed(2) ?? "—"}</td>
+                              <td>{b.citation_recall?.toFixed(2) ?? "—"}</td>
+                              <td>{b.correct_abstention?.toFixed(2) ?? "—"}</td>
+                              <td>{b.mean_calls.toFixed(1)}</td>
+                              <td>{b.tokens ?? 0}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    {suite!.systems.map((s) => (
+                      <div className="barrow" key={s.system}>
+                        <label>
+                          {s.system} · Top-1 accuracy ({(s.top1 * 100).toFixed(1)}%)
+                        </label>
+                        <progress value={s.top1} max={1} />
+                        <label>{s.system} · P95 latency</label>
+                        <progress
+                          value={s.p95_ms}
+                          max={Math.max(...suite!.systems.map((x) => x.p95_ms)) || 1}
+                        />
+                      </div>
+                    ))}
+                    <p>
+                      Retrieval MRR {suite!.retrieval?.mrr.toFixed(3)} · Recall@3{" "}
+                      {suite!.retrieval?.recall_at_3.toFixed(3)}
+                    </p>
+                  </section>
+                ))}
+              {!bench.systems.length && !bench.live && !bench.deterministic && (
+                <section className="panel">
+                  <Empty>
+                    Run the benchmark to inspect measured comparisons.
+                  </Empty>
+                </section>
+              )}
+            </>
           )}
           {view === "Settings" && (
             <section className="panel">
@@ -824,7 +881,7 @@ export default function Console() {
                 {Object.entries(cfg || {}).map(([k, v]) => (
                   <div key={k}>
                     <dt>{fmt(k)}</dt>
-                    <dd>{v}</dd>
+                    <dd>{String(v)}</dd>
                   </div>
                 ))}
               </dl>

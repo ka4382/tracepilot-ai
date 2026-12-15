@@ -13,6 +13,7 @@ export type Hypothesis = {
   supporting: string[];
   contradicting: string[];
   summary: string;
+  confidence?: string;
 };
 export type Report = {
   diagnosis?: string;
@@ -23,6 +24,11 @@ export type Report = {
   contradictions?: string[];
   check?: string;
   preventive_measures?: string;
+  provider?: string;
+  model?: string;
+  mode?: string;
+  severity?: string;
+  category?: string;
 };
 export type Run = {
   id: string;
@@ -33,14 +39,22 @@ export type Run = {
     description: string;
     service: string;
     mode: string;
+    provider?: string;
     model: string;
     phase: string;
     severity?: string;
     updated?: string;
+    plan?: { tool?: string; query?: string; rationale?: string; insufficient_evidence?: boolean };
     evidence: Evidence[];
     hypotheses: Hypothesis[];
-    usage: { tokens: number; calls: number; retries: number };
-    history: { tool: string; duration_ms: number; records: number }[];
+    usage: {
+      tokens: number;
+      input_tokens?: number;
+      output_tokens?: number;
+      calls: number;
+      retries: number;
+    };
+    history: { tool: string; duration_ms: number; records: number; success?: boolean }[];
     report: Report;
     review: string;
     verification: {
@@ -57,25 +71,39 @@ export type EventRow = {
   detail: string;
   at: string;
 };
-export type Summary = {
-  systems: {
-    system: string;
-    top1: number;
-    p95_ms: number;
-    citation_precision: number | null;
-    mean_calls: number;
-    estimated_cost: number | null;
-  }[];
+export type SystemMetric = {
+  system: string;
+  top1: number;
+  macro_f1?: number;
+  p95_ms: number;
+  citation_precision: number | null;
+  citation_recall?: number | null;
+  correct_abstention?: number | null;
+  false_diagnosis?: number;
+  mean_calls: number;
+  tokens?: number;
+  estimated_cost: number | null;
+};
+export type SuiteSummary = {
+  systems: SystemMetric[];
   mode?: string;
+  model?: string;
+  provider?: string;
+  suite?: string;
   split?: string;
   cases?: number;
   retrieval?: { mrr: number; recall_at_3: number };
   timestamp?: string;
 };
+export type Summary = SuiteSummary & {
+  live?: SuiteSummary | null;
+  deterministic?: SuiteSummary | null;
+};
 export type Config = {
   provider: string;
   model: string;
   mode: string;
+  live_ready?: boolean;
   tools: string;
   database: string;
   queue: string;
