@@ -1,0 +1,769 @@
+[
+  {
+    "family": "pool_capacity",
+    "split": "test",
+    "service": "booking",
+    "title": "Evening checkout throughput collapsed with healthy SQL timings",
+    "cause": "pool_capacity",
+    "challenge_type": "paraphrase_and_irrelevant_deploy",
+    "true_evidence": [
+      {"kind": "log", "source": "request trace", "text": "Threads stalled 3100 ms waiting for a free DB handle while query execution took 3 ms.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Helm override lowered max_connections_per_pod from 20 to 2 during evening deploy.", "offset": -180}
+    ],
+    "distractors": [
+      {"kind": "change", "source": "infra changelog", "text": "Updated static asset Cache-Control max-age from 300 to 600.", "offset": -90},
+      {"kind": "metric", "source": "service monitor", "text": "PostgreSQL CPU stayed at 14 percent and disk IOPS remained flat; request p95 jumped from 95 to 3180 ms.", "offset": 9},
+      {"kind": "log", "source": "gc sampler", "text": "Minor GC pause completed in 11 ms.", "offset": -20},
+      {"kind": "log", "source": "payment client", "text": "Downstream payment authorization probe returned 200 in 41 ms.", "offset": -10},
+      {"kind": "log", "source": "health sampler", "text": "Liveness probe succeeded on pod booking-7f9b.", "offset": -45},
+      {"kind": "log", "source": "cache sampler", "text": "Redis seat lookup hit rate measured 98.4 percent.", "offset": -5}
+    ]
+  },
+  {
+    "family": "duplicate_booking",
+    "split": "test",
+    "service": "booking",
+    "title": "Single user tap produced two confirmed seat holds",
+    "cause": "duplicate_booking",
+    "challenge_type": "similar_symptom_disambiguation",
+    "true_evidence": [
+      {"kind": "log", "source": "request trace", "text": "POST /reserve executed twice within 18 ms for cart_id=c991 and persisted two separate rows.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Migration 048 replaced UNIQUE constraint on reservations(cart_id) with a non-unique btree.", "offset": -240}
+    ],
+    "distractors": [
+      {"kind": "change", "source": "gateway config", "text": "Adjusted access log sampling rate from 0.5 to 1.0.", "offset": -120},
+      {"kind": "metric", "source": "service monitor", "text": "Duplicate row count climbed from 0 to 19 per minute; gateway retry count stayed 0.", "offset": 9},
+      {"kind": "log", "source": "payment client", "text": "Payment settlement received two distinct reservation IDs from booking.", "offset": 12},
+      {"kind": "log", "source": "health sampler", "text": "Worker heartbeat acknowledged.", "offset": -40}
+    ]
+  },
+  {
+    "family": "partner_outage",
+    "split": "test",
+    "service": "gateway",
+    "title": "Gateway checkout endpoint returned 502 errors during peak traffic",
+    "cause": "partner_outage",
+    "challenge_type": "multi_service_cascade",
+    "true_evidence": [
+      {"kind": "log", "source": "payment trace", "text": "Acquirer upstream returned HTTP 503 Service Unavailable across all merchant keys.", "offset": 4},
+      {"kind": "metric", "source": "partner monitor", "text": "External acquirer synthetic probe error rate jumped to 99 percent; booking DB p95 remained 6 ms.", "offset": 8}
+    ],
+    "distractors": [
+      {"kind": "log", "source": "gateway trace", "text": "POST /checkout returned 502 Bad Gateway after upstream payment failure.", "offset": 6},
+      {"kind": "change", "source": "release manifest", "text": "Updated footer copyright year on checkout confirmation page.", "offset": -300},
+      {"kind": "dependency", "source": "topology", "text": "gateway routes /checkout to booking and payment services.", "offset": -150},
+      {"kind": "log", "source": "booking trace", "text": "Seat hold acquired in 5 ms and released cleanly after payment abort.", "offset": 7},
+      {"kind": "log", "source": "health sampler", "text": "Gateway ingress TLS cert valid for 190 days.", "offset": -60}
+    ]
+  },
+  {
+    "family": "route_config",
+    "split": "test",
+    "service": "gateway",
+    "title": "Mobile app bookings failed immediately with 404 after edge deploy",
+    "cause": "route_config",
+    "challenge_type": "paraphrase_and_irrelevant_deploy",
+    "true_evidence": [
+      {"kind": "log", "source": "gateway trace", "text": "Upstream booking responded 404 Not Found for rewritten URI /legacy/v1/holds.", "offset": 3},
+      {"kind": "change", "source": "release manifest", "text": "Ingress rewrite rule changed target prefix from /api/v2/holds to /legacy/v1/holds.", "offset": -150}
+    ],
+    "distractors": [
+      {"kind": "change", "source": "worker deploy", "text": "Bumped worker Python minor image patch tag.", "offset": -200},
+      {"kind": "metric", "source": "service monitor", "text": "Gateway 4xx ratio spiked from 0.2 percent to 44 percent while booking error log count stayed zero.", "offset": 8},
+      {"kind": "log", "source": "booking trace", "text": "Booking /api/v2/holds health probe succeeded from internal cluster.", "offset": -10},
+      {"kind": "log", "source": "health sampler", "text": "Metrics scraper heartbeat succeeded.", "offset": -35}
+    ]
+  },
+  {
+    "family": "response_schema",
+    "split": "test",
+    "service": "payment",
+    "title": "Valid card authorizations rejected during settlement parsing",
+    "cause": "response_schema",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "log", "source": "payment trace", "text": "JSON unmarshal aborted: expected integer minor_units for authorized_cents, got \"12500\".", "offset": 5},
+      {"kind": "change", "source": "release manifest", "text": "Partner adapter v3.4 switched authorized_cents serialization to quoted string format.", "offset": -210}
+    ],
+    "distractors": [
+      {"kind": "change", "source": "booking deploy", "text": "Enabled structured JSON access logs on booking pods.", "offset": -90},
+      {"kind": "metric", "source": "service monitor", "text": "Payment decode exception rate reached 100 percent while acquirer HTTP status stayed 200.", "offset": 9},
+      {"kind": "log", "source": "gateway trace", "text": "Checkout request body 1.4 KiB within 256 KiB limit.", "offset": -15},
+      {"kind": "log", "source": "health sampler", "text": "Readiness probe passed.", "offset": -40}
+    ]
+  },
+  {
+    "family": "retry_amplification",
+    "split": "test",
+    "service": "gateway",
+    "title": "Downstream CPU saturated with flat unique customer checkouts",
+    "cause": "retry_amplification",
+    "challenge_type": "similar_symptom_disambiguation",
+    "true_evidence": [
+      {"kind": "log", "source": "gateway trace", "text": "Single client trace_id=tr-881 spawned 16 downstream attempts in 400 ms with 0 ms delay.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Envoy retry_on=5xx enabled with per_try_timeout=50ms and zero backoff on top of SDK retries.", "offset": -160}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Internal RPS jumped 9x while unique user checkout starts stayed flat.", "offset": 8},
+      {"kind": "change", "source": "inventory config", "text": "Increased Redis read timeout from 50 ms to 80 ms.", "offset": -110},
+      {"kind": "log", "source": "booking trace", "text": "SQL statement p95 rose from 4 ms to 290 ms under 9x request amplification.", "offset": 7},
+      {"kind": "log", "source": "health sampler", "text": "NTP clock offset 0.4 ms.", "offset": -50}
+    ]
+  },
+  {
+    "family": "missing_idempotency",
+    "split": "dev",
+    "service": "payment",
+    "title": "Customers billed twice when mobile clients retried slow checkouts",
+    "cause": "missing_idempotency",
+    "challenge_type": "similar_symptom_disambiguation",
+    "true_evidence": [
+      {"kind": "log", "source": "payment trace", "text": "Replayed idempotency_key=pay-404 wrote a second ledger debit instead of returning cached receipt.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Refactor moved idempotency_cache.get() into async post-commit hook after charge_card().", "offset": -190}
+    ],
+    "distractors": [
+      {"kind": "change", "source": "gateway config", "text": "Adjusted TLS keepalive idle timeout from 60 s to 75 s.", "offset": -100},
+      {"kind": "metric", "source": "service monitor", "text": "Duplicate settlement ledger rows matched mobile network retry timestamps.", "offset": 9},
+      {"kind": "log", "source": "booking trace", "text": "Only one seat reservation row created for cart_id=c404.", "offset": 5},
+      {"kind": "log", "source": "health sampler", "text": "Disk usage 41 percent.", "offset": -30}
+    ]
+  },
+  {
+    "family": "partial_region",
+    "split": "test",
+    "service": "gateway",
+    "title": "Half of EU-West traffic timed out while US-East stayed healthy",
+    "cause": "partial_region",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "log", "source": "gateway trace", "text": "eu-west-1b upstream pool attempted TCP connect to terminated IP 10.42.9.18:8080.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Target group tg-west-b remained pinned to decommissioned instance set.", "offset": -240}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "eu-west error rate 49 percent; us-east error rate 0.05 percent.", "offset": 8},
+      {"kind": "change", "source": "worker config", "text": "Updated log rotation retention from 7 to 14 days.", "offset": -120},
+      {"kind": "log", "source": "booking trace", "text": "Active booking pods in eu-west-1a served 100 percent of routed probes in 8 ms.", "offset": 5},
+      {"kind": "log", "source": "health sampler", "text": "Memory utilization 54 percent.", "offset": -30}
+    ]
+  },
+  {
+    "family": "cache_eviction",
+    "split": "test",
+    "service": "inventory",
+    "title": "PostgreSQL read load tripled during catalog browsing",
+    "cause": "cache_eviction",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "metric", "source": "cache monitor", "text": "Redis evicted_keys/sec hit 4200 at 100 percent used_memory while hit ratio plunged from 97 to 38 percent.", "offset": 6},
+      {"kind": "change", "source": "release manifest", "text": "Terraform resize shrank Redis shard memory cap from 1024 MiB to 128 MiB.", "offset": -220}
+    ],
+    "distractors": [
+      {"kind": "log", "source": "inventory trace", "text": "Seat availability query fell back to primary DB after cache miss.", "offset": 5},
+      {"kind": "change", "source": "notifications deploy", "text": "Updated email template footer link.", "offset": -130},
+      {"kind": "log", "source": "booking trace", "text": "Connection pool wait steady at 2 ms.", "offset": -10},
+      {"kind": "log", "source": "health sampler", "text": "Heartbeat accepted.", "offset": -40}
+    ]
+  },
+  {
+    "family": "connection_leak",
+    "split": "test",
+    "service": "booking",
+    "title": "Booking DB connections exhausted slowly despite unchanged pool size",
+    "cause": "connection_leak",
+    "challenge_type": "novel_unseen_cause",
+    "true_evidence": [
+      {"kind": "log", "source": "request trace", "text": "Checked out connection in hold_seat() was never returned when ValidationError raised before finally.", "offset": 4},
+      {"kind": "metric", "source": "service monitor", "text": "In-use DB connections climbed linearly from 4 to 24 over 18 minutes with zero pool_max changes.", "offset": 8}
+    ],
+    "distractors": [
+      {"kind": "change", "source": "release manifest", "text": "Added early return on promotional coupon validation inside hold_seat() without closing session.", "offset": -200},
+      {"kind": "log", "source": "request trace", "text": "Pool acquire timed out after 3000 ms; pool_max remains 24 as documented.", "offset": 9},
+      {"kind": "change", "source": "gateway config", "text": "Enabled HTTP/2 upstream pooling.", "offset": -100},
+      {"kind": "log", "source": "health sampler", "text": "SQL statement execution p95 remained 3 ms.", "offset": -20}
+    ]
+  },
+  {
+    "family": "connection_leak",
+    "split": "test",
+    "service": "booking",
+    "title": "Reservation workers hung one by one until pod restart cleared sockets",
+    "cause": "connection_leak",
+    "challenge_type": "novel_unseen_cause",
+    "true_evidence": [
+      {"kind": "log", "source": "request trace", "text": "Unclosed SQLAlchemy session warning emitted on aborted checkout path; active_checked_out reached 24/24.", "offset": 5},
+      {"kind": "change", "source": "release manifest", "text": "Replaced `with engine.begin()` context manager with manual `conn = engine.connect()` in reserve_handler.", "offset": -260}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Open PostgreSQL idle-in-transaction backends climbed steadily over 25 minutes.", "offset": 8},
+      {"kind": "change", "source": "worker deploy", "text": "Adjusted Celery prefetch from 1 to 1 (no-op).", "offset": -90},
+      {"kind": "log", "source": "health sampler", "text": "Replica lag 12 ms.", "offset": -30}
+    ]
+  },
+  {
+    "family": "certificate_expiry",
+    "split": "test",
+    "service": "gateway",
+    "title": "Internal gateway-to-booking TLS handshakes suddenly failed at midnight UTC",
+    "cause": "certificate_expiry",
+    "challenge_type": "novel_unseen_cause",
+    "true_evidence": [
+      {"kind": "log", "source": "gateway trace", "text": "TLS verify failed for internal.booking.svc: x509 certificate expired at 2026-04-12T00:00:00Z.", "offset": 2},
+      {"kind": "metric", "source": "service monitor", "text": "TLS handshake error counter jumped from 0 to 100 percent at 00:00:01Z with zero deploys in prior 4 hours.", "offset": 5}
+    ],
+    "distractors": [
+      {"kind": "change", "source": "infra changelog", "text": "No code release occurred; cert-manager renewal job failed 7 days ago on DNS-01 webhook.", "offset": -600},
+      {"kind": "log", "source": "booking trace", "text": "Booking app listening and healthy on internal port 8443; zero application exceptions.", "offset": 4},
+      {"kind": "log", "source": "health sampler", "text": "Memory 42 percent.", "offset": -30}
+    ]
+  },
+  {
+    "family": "certificate_expiry",
+    "split": "test",
+    "service": "gateway",
+    "title": "Payment webhook callbacks rejected with SSL verification error",
+    "cause": "certificate_expiry",
+    "challenge_type": "novel_unseen_cause",
+    "true_evidence": [
+      {"kind": "log", "source": "gateway trace", "text": "SSL: CERTIFICATE_VERIFY_FAILED certificate has expired when calling hooks.payment.local.", "offset": 3},
+      {"kind": "change", "source": "infra changelog", "text": "Leaf cert serial 9a:41 validity ended today; auto-rotator paused during namespace freeze.", "offset": -300}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Webhook delivery success fell from 99.9 to 0 percent immediately after UTC midnight.", "offset": 7},
+      {"kind": "log", "source": "payment trace", "text": "Payment worker running cleanly on local queue.", "offset": -15},
+      {"kind": "log", "source": "health sampler", "text": "CPU 19 percent.", "offset": -45}
+    ]
+  },
+  {
+    "family": "rate_limiter_misconfig",
+    "split": "test",
+    "service": "gateway",
+    "title": "Normal checkout traffic throttled with HTTP 429 after scaling out",
+    "cause": "rate_limiter_misconfig",
+    "challenge_type": "novel_unseen_cause",
+    "true_evidence": [
+      {"kind": "log", "source": "gateway trace", "text": "Limiter rejected request from shared NAT egress with X-RateLimit-Remaining: 0 at 12 req/s.", "offset": 3},
+      {"kind": "change", "source": "release manifest", "text": "Rate limit key changed from user_id to client_ip while global burst reduced to 10/min.", "offset": -170}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "HTTP 429 responses reached 63 percent while backend CPU remained 11 percent.", "offset": 8},
+      {"kind": "change", "source": "booking deploy", "text": "Updated Prometheus label name on booking counter.", "offset": -80},
+      {"kind": "log", "source": "booking trace", "text": "Database queries executing in 4 ms.", "offset": -10}
+    ]
+  },
+  {
+    "family": "rate_limiter_misconfig",
+    "split": "test",
+    "service": "gateway",
+    "title": "API gateway dropped legitimate venue partners after config sync",
+    "cause": "rate_limiter_misconfig",
+    "challenge_type": "novel_unseen_cause",
+    "true_evidence": [
+      {"kind": "log", "source": "gateway trace", "text": "Token bucket exhausted for partner_tier=enterprise using default 5 req/min fallback quota.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Rate limiter YAML renamed tier_quotas key to partner_limits without updating parser.", "offset": -200}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "429 quota rejections spiked immediately following ingress config reload.", "offset": 7},
+      {"kind": "log", "source": "payment trace", "text": "Acquirer healthy.", "offset": -20},
+      {"kind": "log", "source": "health sampler", "text": "Heartbeat accepted.", "offset": -35}
+    ]
+  },
+  {
+    "family": "pool_capacity",
+    "split": "test",
+    "service": "booking",
+    "title": "False alert: booking latency spike reported during scheduled canary drill",
+    "cause": "abstain",
+    "challenge_type": "semantic_contradiction",
+    "true_evidence": [],
+    "distractors": [
+      {"kind": "log", "source": "sampled trace", "text": "Connection checkout waited 3000 ms while SQL execution remained 4 ms on synthetic chaos-test tag.", "offset": 4},
+      {"kind": "metric", "source": "cross-check", "text": "Production checkout canary in same cluster recorded 18 ms p95 and 0.0 percent errors across 500 live probes during identical window.", "offset": 6},
+      {"kind": "log", "source": "ops audit", "text": "Trace request carried header x-loadtest-chaos=true from staging fault injector.", "offset": 7}
+    ]
+  },
+  {
+    "family": "partner_outage",
+    "split": "test",
+    "service": "payment",
+    "title": "Stale dashboard triggered payment outage page with healthy live traffic",
+    "cause": "abstain",
+    "challenge_type": "false_alert",
+    "true_evidence": [],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Live authorization success rate is 99.94 percent with 62 ms p95 across both merchant routes.", "offset": 5},
+      {"kind": "log", "source": "payment trace", "text": "All 400 sampled payment authorizations in the last 10 minutes returned HTTP 200.", "offset": 6},
+      {"kind": "log", "source": "alerting audit", "text": "Pager rule evaluated cached time-series bucket from 6 hours ago after metrics agent reconnect.", "offset": 8}
+    ]
+  },
+  {
+    "family": "route_config",
+    "split": "test",
+    "service": "gateway",
+    "title": "Sporadic 404 alert with truncated logs and no deployment history",
+    "cause": "abstain",
+    "challenge_type": "incomplete_logs",
+    "true_evidence": [],
+    "distractors": [
+      {"kind": "log", "source": "gateway trace", "text": "Log forwarder dropped 98 percent of edge access records; only 1 unmatched scanner probe /wp-login.php observed.", "offset": 3},
+      {"kind": "metric", "source": "service monitor", "text": "Total /checkout traffic and 200 OK volume remained normal.", "offset": 8},
+      {"kind": "log", "source": "health sampler", "text": "Heartbeat accepted.", "offset": -25}
+    ]
+  },
+  {
+    "family": "connection_leak",
+    "split": "test",
+    "service": "booking",
+    "title": "Booking alert fired without trace correlation or pool telemetry",
+    "cause": "abstain",
+    "challenge_type": "incomplete_logs",
+    "true_evidence": [],
+    "distractors": [
+      {"kind": "log", "source": "request trace", "text": "Trace collector buffer overflowed; request span payload unavailable.", "offset": 4},
+      {"kind": "log", "source": "health sampler", "text": "Pod liveness probe succeeded.", "offset": -20},
+      {"kind": "metric", "source": "service monitor", "text": "Aggregate traffic volume normal; no connection pool metrics exported.", "offset": 7}
+    ]
+  },
+  {
+    "family": "cache_eviction",
+    "split": "test",
+    "service": "inventory",
+    "title": "Cache miss alert on unused staging shard",
+    "cause": "abstain",
+    "challenge_type": "false_alert",
+    "true_evidence": [],
+    "distractors": [
+      {"kind": "log", "source": "inventory trace", "text": "Evictions incremented on ephemeral preview-pr-412 Redis instance; production Redis hit rate 98.7 percent.", "offset": 4},
+      {"kind": "metric", "source": "service monitor", "text": "Production PostgreSQL read IOPS and inventory p95 stayed within baseline bounds.", "offset": 8}
+    ]
+  },
+  {
+    "family": "missing_idempotency",
+    "split": "dev",
+    "service": "payment",
+    "title": "Suspected double charge report refuted by single settlement entry",
+    "cause": "abstain",
+    "challenge_type": "semantic_contradiction",
+    "true_evidence": [],
+    "distractors": [
+      {"kind": "log", "source": "payment trace", "text": "Client retried POST /pay once with idempotency_key=k812.", "offset": 4},
+      {"kind": "metric", "source": "cross-check", "text": "Settlement ledger audit confirmed exactly 1 debit entry for k812; second UI spinner was a client display bug.", "offset": 6},
+      {"kind": "log", "source": "health sampler", "text": "Idempotency store latency 1.2 ms.", "offset": -15}
+    ]
+  },
+  {
+    "family": "certificate_expiry",
+    "split": "test",
+    "service": "gateway",
+    "title": "Unverified TLS warning from deprecated test client",
+    "cause": "abstain",
+    "challenge_type": "semantic_contradiction",
+    "true_evidence": [],
+    "distractors": [
+      {"kind": "log", "source": "gateway trace", "text": "Single external scanner logged unknown CA error against self-signed sandbox port.", "offset": 4},
+      {"kind": "metric", "source": "cross-check", "text": "Production TLS endpoint handshake success rate 100.0 percent; leaf cert expires in 240 days.", "offset": 7}
+    ]
+  },
+  {
+    "family": "rate_limiter_misconfig",
+    "split": "test",
+    "service": "gateway",
+    "title": "High 429 count came from blocked credential-stuffing botnet",
+    "cause": "abstain",
+    "challenge_type": "semantic_contradiction",
+    "true_evidence": [],
+    "distractors": [
+      {"kind": "log", "source": "gateway trace", "text": "WAF blocked 14,000 requests/min from single ASN targeting /auth/token with invalid passwords.", "offset": 3},
+      {"kind": "metric", "source": "cross-check", "text": "Authenticated customer /checkout 429 rate remained 0.0 percent.", "offset": 6}
+    ]
+  },
+  {
+    "family": "response_schema",
+    "split": "test",
+    "service": "payment",
+    "title": "Single malformed webhook from unknown external IP",
+    "cause": "abstain",
+    "challenge_type": "incomplete_logs",
+    "true_evidence": [],
+    "distractors": [
+      {"kind": "log", "source": "payment trace", "text": "One unauthenticated POST to /webhooks/partner failed HMAC signature check before JSON parsing.", "offset": 4},
+      {"kind": "metric", "source": "service monitor", "text": "Verified partner settlement webhook success rate 99.98 percent.", "offset": 8}
+    ]
+  },
+  {
+    "family": "lock_contention",
+    "split": "dev",
+    "service": "booking",
+    "title": "Concurrent seat buyers blocked on reservation row locks",
+    "cause": "lock_contention",
+    "challenge_type": "paraphrase_and_irrelevant_deploy",
+    "true_evidence": [
+      {"kind": "log", "source": "request trace", "text": "pg_stat_activity showed 19 sessions waiting 9.4 s on ShareLock for venue_seat_42.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Moved slow PDF ticket generation inside the SELECT FOR UPDATE database transaction.", "offset": -180}
+    ],
+    "distractors": [
+      {"kind": "change", "source": "gateway config", "text": "Bumped access log buffer size.", "offset": -90},
+      {"kind": "metric", "source": "service monitor", "text": "Connection borrow wait 1 ms while transaction duration climbed from 12 ms to 9400 ms.", "offset": 9},
+      {"kind": "log", "source": "health sampler", "text": "Heartbeat accepted.", "offset": -30}
+    ]
+  },
+  {
+    "family": "stale_cache",
+    "split": "dev",
+    "service": "inventory",
+    "title": "Front-end continued showing sold-out seats as purchasable",
+    "cause": "stale_cache",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "log", "source": "inventory trace", "text": "Served cached seat map version 104 while PostgreSQL ledger committed version 119 twelve minutes ago.", "offset": 5},
+      {"kind": "change", "source": "release manifest", "text": "Publisher switched event bus topic to seat.events.v4 while inventory consumer still reads seat.events.v3.", "offset": -210}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Redis memory usage 34 percent, zero evictions.", "offset": 8},
+      {"kind": "change", "source": "worker config", "text": "Updated Prometheus scrape interval.", "offset": -100},
+      {"kind": "log", "source": "health sampler", "text": "Redis ping 0.3 ms.", "offset": -20}
+    ]
+  },
+  {
+    "family": "duplicate_job",
+    "split": "dev",
+    "service": "worker",
+    "title": "Customers received duplicate email confirmations for one booking",
+    "cause": "duplicate_job",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "log", "source": "worker trace", "text": "Task msg_id=8812 exceeded 3 s broker visibility timeout during 7 s PDF render and was redelivered.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Redis broker visibility_timeout reduced from 60 s to 3 s in worker config.", "offset": -160}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Booking reservation count stayed 1 per cart while worker ack timeout redeliveries jumped.", "offset": 8},
+      {"kind": "log", "source": "booking trace", "text": "Only one reservation row committed.", "offset": 2},
+      {"kind": "log", "source": "health sampler", "text": "Heartbeat OK.", "offset": -35}
+    ]
+  },
+  {
+    "family": "timeout_budget",
+    "split": "dev",
+    "service": "gateway",
+    "title": "Gateway severed healthy slow checkouts before booking finished",
+    "cause": "timeout_budget",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "log", "source": "gateway trace", "text": "Ingress aborted upstream connection at 120 ms; booking completed the commit cleanly at 165 ms.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Global proxy read_timeout lowered from 2000 ms to 120 ms.", "offset": -140}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Booking p95 remained steady at 170 ms with 0 DB errors.", "offset": 8},
+      {"kind": "log", "source": "health sampler", "text": "TLS handshake healthy.", "offset": -25}
+    ]
+  },
+  {
+    "family": "timezone_offset",
+    "split": "dev",
+    "service": "notifications",
+    "title": "Concert reminders dispatched 5.5 hours early for IST venues",
+    "cause": "timezone_offset",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "log", "source": "notifications trace", "text": "Event at 18:00+05:30 stored as 18:00Z, firing reminder 19800 seconds early.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Serializer changed datetime.fromisoformat(s).astimezone(UTC) to datetime.strptime(s[:19], ...).", "offset": -200}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Queue lag 0 s; SMTP delivery 100 percent.", "offset": 8},
+      {"kind": "log", "source": "health sampler", "text": "NTP synced.", "offset": -30}
+    ]
+  },
+  {
+    "family": "memory_limit",
+    "split": "dev",
+    "service": "worker",
+    "title": "Receipt generator pods killed with exit code 137 during peak batches",
+    "cause": "memory_limit",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "log", "source": "worker trace", "text": "Kernel OOM killer terminated pid 41 at 512 MiB cgroup limit while buffering 1000 PDFs in RAM.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Batch size flag changed from 25 to 1000 receipts per task.", "offset": -190}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Pod restart count jumped to 14 in 10 minutes with RSS hitting 512 MiB ceiling.", "offset": 8},
+      {"kind": "log", "source": "health sampler", "text": "Queue broker reachable.", "offset": -40}
+    ]
+  },
+  {
+    "family": "missing_setting",
+    "split": "dev",
+    "service": "payment",
+    "title": "Payment deployment failed readiness probe on boot",
+    "cause": "missing_setting",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "log", "source": "payment trace", "text": "KeyError: 'SETTLEMENT_REGION' during app startup config validation.", "offset": 2},
+      {"kind": "change", "source": "release manifest", "text": "Helm values template deleted SETTLEMENT_REGION env mapping in prod overlay.", "offset": -120}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "New payment replicas 0/3 ready.", "offset": 6},
+      {"kind": "log", "source": "health sampler", "text": "Old replica pods still draining.", "offset": -20}
+    ]
+  },
+  {
+    "family": "queue_capacity",
+    "split": "dev",
+    "service": "worker",
+    "title": "Email receipt backlog grew continuously after sale opened",
+    "cause": "queue_capacity",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "metric", "source": "queue monitor", "text": "Enqueue rate 85 jobs/s vs drain rate 14 jobs/s; oldest queued message age reached 142 s.", "offset": 6},
+      {"kind": "change", "source": "release manifest", "text": "Deployment replica override pinned worker replicas to 1 instead of HPA min 6.", "offset": -200}
+    ],
+    "distractors": [
+      {"kind": "log", "source": "worker trace", "text": "Individual receipt tasks succeeded in 70 ms with zero errors.", "offset": 4},
+      {"kind": "log", "source": "health sampler", "text": "Redis memory 22 percent.", "offset": -30}
+    ]
+  },
+  {
+    "family": "dependency_version",
+    "split": "dev",
+    "service": "worker",
+    "title": "Worker container crashed on import after library lock refresh",
+    "cause": "dependency_version",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "log", "source": "worker trace", "text": "ImportError: cannot import name 'render_receipt_v2' from 'ticket_templates'.", "offset": 2},
+      {"kind": "change", "source": "release manifest", "text": "requirements.lock bumped ticket-templates from 1.9.4 to 2.0.0 which removed render_receipt_v2.", "offset": -140}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "CrashLoopBackOff count 6 on new worker pods.", "offset": 7},
+      {"kind": "log", "source": "health sampler", "text": "Redis healthy.", "offset": -20}
+    ]
+  },
+  {
+    "family": "migration_order",
+    "split": "dev",
+    "service": "booking",
+    "title": "Booking writes failed immediately with UndefinedColumn after rollout",
+    "cause": "migration_order",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "log", "source": "request trace", "text": "psycopg.errors.UndefinedColumn: column reservations.hold_epoch does not exist.", "offset": 3},
+      {"kind": "change", "source": "release manifest", "text": "App pods deployed image v2.14 while Alembic migration v014 has not been applied.", "offset": -150}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "POST /reserve 500 rate jumped to 100 percent right after pod rollout.", "offset": 8},
+      {"kind": "log", "source": "health sampler", "text": "DB connection checkout 1 ms.", "offset": -15}
+    ]
+  },
+  {
+    "family": "inventory_math",
+    "split": "dev",
+    "service": "inventory",
+    "title": "Seat counts drifted negative after order cancellations",
+    "cause": "inventory_math",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "log", "source": "inventory trace", "text": "Cancelling 1-seat hold incremented available_seats from 10 to 12 in ledger audit.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Release handler added +held_qty twice when releasing expired reservations.", "offset": -180}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Negative inventory invariant check failed 14 times.", "offset": 8},
+      {"kind": "log", "source": "health sampler", "text": "Cache hit ratio 96 percent.", "offset": -25}
+    ]
+  },
+  {
+    "family": "clock_skew",
+    "split": "dev",
+    "service": "booking",
+    "title": "Fresh seat holds expired instantaneously on worker-03",
+    "cause": "clock_skew",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "log", "source": "worker trace", "text": "Created hold expires_at=19:02:00Z immediately swept as expired because local wall clock reads 19:05:10Z.", "offset": 4},
+      {"kind": "change", "source": "infra changelog", "text": "chronyd disabled in worker-03 base VM image, drifting +190 seconds ahead of DB clock.", "offset": -300}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Immediate hold expirations occurred exclusively on worker-03.", "offset": 8},
+      {"kind": "log", "source": "health sampler", "text": "DB clock normal.", "offset": -20}
+    ]
+  },
+  {
+    "family": "payload_limit",
+    "split": "dev",
+    "service": "gateway",
+    "title": "Corporate group bookings of 80+ seats rejected with 413",
+    "cause": "payload_limit",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "log", "source": "gateway trace", "text": "Request body 48200 bytes exceeded nginx client_max_body_size 32k.", "offset": 3},
+      {"kind": "change", "source": "release manifest", "text": "Hardened ingress template lowered client_max_body_size from 256k to 32k.", "offset": -180}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Single-seat checkouts succeeded 100 percent; HTTP 413 limited to payloads > 32 KiB.", "offset": 7},
+      {"kind": "log", "source": "health sampler", "text": "Upstream booking healthy.", "offset": -30}
+    ]
+  },
+  {
+    "family": "partition_skew",
+    "split": "dev",
+    "service": "worker",
+    "title": "Single queue shard saturated while seven consumer partitions sat idle",
+    "cause": "partition_skew",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "metric", "source": "queue monitor", "text": "Partition 2 received 96 percent of events (lag 14,200) while partitions 0,1,3..7 had lag 0.", "offset": 6},
+      {"kind": "change", "source": "release manifest", "text": "Producer partition key switched from booking_uuid to static country_code='IN'.", "offset": -210}
+    ],
+    "distractors": [
+      {"kind": "log", "source": "worker trace", "text": "Consumer-2 running at 100 percent CPU; consumers 0,1,3..7 idle.", "offset": 5},
+      {"kind": "log", "source": "health sampler", "text": "Broker cluster healthy.", "offset": -30}
+    ]
+  },
+  {
+    "family": "currency_scale",
+    "split": "dev",
+    "service": "payment",
+    "title": "Payment gateway charged 100x invoice total on INR orders",
+    "cause": "currency_scale",
+    "challenge_type": "paraphrase_and_noise",
+    "true_evidence": [
+      {"kind": "log", "source": "payment trace", "text": "Invoice 45000 paise sent to acquirer as amount=4500000 after redundant * 100 conversion.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Billing adapter applied to_paise() to booking.total_minor_units which was already in paise.", "offset": -180}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Settlement mismatch alerts triggered 100x ratio on all INR orders.", "offset": 8},
+      {"kind": "log", "source": "health sampler", "text": "Acquirer status 200.", "offset": -25}
+    ]
+  },
+  {
+    "family": "deadlock_cycle",
+    "split": "dev",
+    "service": "booking",
+    "title": "PostgreSQL aborted concurrent multi-seat checkouts with deadlock detected",
+    "cause": "deadlock_cycle",
+    "challenge_type": "novel_unseen_cause",
+    "true_evidence": [
+      {"kind": "log", "source": "request trace", "text": "psycopg.errors.DeadlockDetected: Process 91 waits for ShareLock on seat 14; Process 92 waits for seat 12.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Removed ORDER BY seat_id before SELECT FOR UPDATE on bulk seat locks.", "offset": -200}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Deadlock counter rose from 0 to 18/min during overlapping group carts.", "offset": 8},
+      {"kind": "log", "source": "health sampler", "text": "Pool connections 6/24 used.", "offset": -20}
+    ]
+  },
+  {
+    "family": "deadlock_cycle",
+    "split": "dev",
+    "service": "booking",
+    "title": "Swap-seat endpoint triggered circular lock aborts under load",
+    "cause": "deadlock_cycle",
+    "challenge_type": "novel_unseen_cause",
+    "true_evidence": [
+      {"kind": "log", "source": "request trace", "text": "SQLSTATE 40P01 deadlock detected between hold_seat(A->B) and release_seat(B->A).", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "New swap handler locks requested seats in user input order instead of canonical sorted ID.", "offset": -180}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Transaction abort rate 12 percent only on /swap-seats.", "offset": 7},
+      {"kind": "log", "source": "health sampler", "text": "CPU 24 percent.", "offset": -30}
+    ]
+  },
+  {
+    "family": "dns_resolution_drift",
+    "split": "dev",
+    "service": "payment",
+    "title": "Payment pods kept hitting retired processor IP after DNS failover",
+    "cause": "dns_resolution_drift",
+    "challenge_type": "novel_unseen_cause",
+    "true_evidence": [
+      {"kind": "log", "source": "payment trace", "text": "ConnectTimeout connecting to 203.0.113.10:443 while dig api.acquirer.test resolves to 203.0.113.88.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Long-lived httpx.AsyncClient pool pinned resolved socket address across partner DNS cutover.", "offset": -250}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Freshly restarted payment pod succeeded 100 percent while older pods failed 100 percent.", "offset": 8},
+      {"kind": "log", "source": "health sampler", "text": "Local cluster DNS healthy.", "offset": -20}
+    ]
+  },
+  {
+    "family": "thread_pool_starvation",
+    "split": "dev",
+    "service": "worker",
+    "title": "Async notification dispatcher froze completely under moderate concurrency",
+    "cause": "thread_pool_starvation",
+    "challenge_type": "novel_unseen_cause",
+    "true_evidence": [
+      {"kind": "log", "source": "worker trace", "text": "Event loop blocked for 4200 ms inside render_pdf() calling synchronous requests.post().", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Replaced await httpx.AsyncClient().post() with blocking requests.post() inside async def dispatch().", "offset": -190}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "Event loop lag spiked to 4.5 s while CPU remained 8 percent and memory 28 percent.", "offset": 8},
+      {"kind": "log", "source": "health sampler", "text": "Liveness probe timed out due to frozen event loop.", "offset": 9}
+    ]
+  },
+  {
+    "family": "lock_contention",
+    "split": "dev",
+    "service": "booking",
+    "title": "Lock warning from read-only analytics replica without production impact",
+    "cause": "abstain",
+    "challenge_type": "false_alert",
+    "true_evidence": [],
+    "distractors": [
+      {"kind": "log", "source": "analytics trace", "text": "Nightly BI export query cancelled on read-replica due to max_standby_streaming_delay.", "offset": 4},
+      {"kind": "metric", "source": "service monitor", "text": "Primary booking checkout latency 14 ms p95 and 0 errors.", "offset": 8}
+    ]
+  },
+  {
+    "family": "memory_limit",
+    "split": "dev",
+    "service": "worker",
+    "title": "Elevated worker RSS alert contradicted by healthy GC headroom",
+    "cause": "abstain",
+    "challenge_type": "semantic_contradiction",
+    "true_evidence": [],
+    "distractors": [
+      {"kind": "log", "source": "worker trace", "text": "Container memory working_set at 68 percent of 1 GiB limit after normal batch warm-up.", "offset": 4},
+      {"kind": "metric", "source": "cross-check", "text": "Zero OOM kills, zero restarts, and steady RSS plateau for 3 hours.", "offset": 7}
+    ]
+  },
+  {
+    "family": "deadlock_cycle",
+    "split": "dev",
+    "service": "booking",
+    "title": "Transient alert with missing SQL statement and missing deployment context",
+    "cause": "abstain",
+    "challenge_type": "incomplete_logs",
+    "true_evidence": [],
+    "distractors": [
+      {"kind": "log", "source": "request trace", "text": "One transaction retried after transient serialization conflict; no lock graph captured.", "offset": 4},
+      {"kind": "metric", "source": "service monitor", "text": "Checkout success rate 99.97 percent.", "offset": 8}
+    ]
+  },
+  {
+    "family": "dns_resolution_drift",
+    "split": "dev",
+    "service": "payment",
+    "title": "Single DNS timeout during node drain with immediate retry recovery",
+    "cause": "abstain",
+    "challenge_type": "false_alert",
+    "true_evidence": [],
+    "distractors": [
+      {"kind": "log", "source": "payment trace", "text": "One DNS lookup fell back to secondary nameserver during kube-dns pod rotation (12 ms extra).", "offset": 4},
+      {"kind": "metric", "source": "service monitor", "text": "Payment authorization success rate 100.0 percent.", "offset": 8}
+    ]
+  },
+  {
+    "family": "partial_region",
+    "split": "test",
+    "service": "gateway",
+    "title": "Regional checkout failures traced to stale drained target behind booking",
+    "cause": "partial_region",
+    "challenge_type": "multi_service_cascade",
+    "true_evidence": [
+      {"kind": "log", "source": "gateway trace", "text": "us-west-2 edge proxy received connection refused from drained backend 10.18.4.22:8000.", "offset": 4},
+      {"kind": "change", "source": "release manifest", "text": "Load balancer weight update left drained node 10.18.4.22 active in tg-us-west.", "offset": -180}
+    ],
+    "distractors": [
+      {"kind": "metric", "source": "service monitor", "text": "us-west-2 502 rate 38 percent while us-east-1 remained at 0.0 percent.", "offset": 8},
+      {"kind": "change", "source": "payment deploy", "text": "Updated merchant webhook timeout comment.", "offset": -90},
+      {"kind": "dependency", "source": "topology", "text": "gateway forwards regional checkout calls to booking target groups.", "offset": -120},
+      {"kind": "log", "source": "booking trace", "text": "Healthy booking pods in us-west-2 reported 0 errors.", "offset": 5}
+    ]
+  }
+]

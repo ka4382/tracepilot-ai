@@ -42,6 +42,9 @@ def test_first_investigation(client, decision):
     assert "data:" in client.get(base + "/events").text
     assert client.get("/api/incidents").json()[0]["id"] == case["id"]
     assert client.get("/metrics").text.startswith("tracepilot_incidents 1")
+    assert client.get("/api/settings").json()["provider"] == "demo"
+    assert "systems" in client.get("/api/benchmarks").json()
+    assert client.get("/api/overview").json()["incidents"] == 1
 
 
 def test_invalid_and_untrusted_input(client):

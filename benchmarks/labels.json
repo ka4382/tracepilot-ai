@@ -7,7 +7,9 @@
       "21c835630",
       "d24129b64"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-002",
@@ -17,14 +19,18 @@
       "6d34dbcf6",
       "70ccb8d45"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-003",
     "family": "pool_capacity",
     "cause": "abstain",
     "evidence": [],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "v1_abstain"
   },
   {
     "id": "TF-004",
@@ -34,7 +40,9 @@
       "45fbf49b9",
       "bb70588b8"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-005",
@@ -44,7 +52,9 @@
       "99c480372",
       "4377c8298"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-006",
@@ -54,7 +64,9 @@
       "9b693b3a9",
       "faca20dc6"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-007",
@@ -64,14 +76,18 @@
       "b229a1efb",
       "7978e2488"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-008",
     "family": "stale_cache",
     "cause": "abstain",
     "evidence": [],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "v1_abstain"
   },
   {
     "id": "TF-009",
@@ -81,7 +97,9 @@
       "8b6f2f3f5",
       "7f5cea788"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-010",
@@ -91,7 +109,9 @@
       "5b9b4eb7f",
       "cd2ff0141"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-011",
@@ -101,7 +121,9 @@
       "0f4b3dafb",
       "96f577e24"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-012",
@@ -111,14 +133,18 @@
       "ff055a0e4",
       "45481024d"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-013",
     "family": "duplicate_job",
     "cause": "abstain",
     "evidence": [],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "v1_abstain"
   },
   {
     "id": "TF-014",
@@ -128,7 +154,9 @@
       "d84d2cd96",
       "f00fcf89f"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-015",
@@ -138,7 +166,9 @@
       "7e3be5b06",
       "bc346b542"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-016",
@@ -148,7 +178,9 @@
       "9c9add63e",
       "db1900a33"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-017",
@@ -158,14 +190,18 @@
       "adeade89e",
       "614f38946"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-018",
     "family": "partner_outage",
     "cause": "abstain",
     "evidence": [],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "v1_abstain"
   },
   {
     "id": "TF-019",
@@ -175,7 +211,9 @@
       "f7388526a",
       "bca56aede"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-020",
@@ -185,7 +223,9 @@
       "ed1f1aff9",
       "4a76a879e"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-021",
@@ -195,7 +235,9 @@
       "49f4e22af",
       "8d4e64d78"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-022",
@@ -205,14 +247,18 @@
       "57b8827a5",
       "a7556b54d"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-023",
     "family": "memory_limit",
     "cause": "abstain",
     "evidence": [],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "v1_abstain"
   },
   {
     "id": "TF-024",
@@ -222,7 +268,9 @@
       "1bbb57565",
       "e745f8d59"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-025",
@@ -232,7 +280,9 @@
       "d49e57590",
       "2068bd29c"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-026",
@@ -242,7 +292,9 @@
       "0fc12422e",
       "8b1fc5e51"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-027",
@@ -252,14 +304,18 @@
       "f9106d91c",
       "0585f398d"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-028",
     "family": "missing_setting",
     "cause": "abstain",
     "evidence": [],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "v1_abstain"
   },
   {
     "id": "TF-029",
@@ -269,7 +325,9 @@
       "3bd15f0e5",
       "992f2ee18"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-030",
@@ -279,7 +337,9 @@
       "1b37dd4d5",
       "fdaf7e9eb"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-031",
@@ -289,7 +349,9 @@
       "33f74c834",
       "e96c38a39"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-032",
@@ -299,14 +361,18 @@
       "d0ea88bf1",
       "68ca35e43"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-033",
     "family": "response_schema",
     "cause": "abstain",
     "evidence": [],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "v1_abstain"
   },
   {
     "id": "TF-034",
@@ -316,7 +382,9 @@
       "215fb14fc",
       "bb1c15922"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-035",
@@ -326,7 +394,9 @@
       "755816c75",
       "9fdda05e9"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-036",
@@ -336,7 +406,9 @@
       "1ce841e9e",
       "d80b5062f"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-037",
@@ -346,14 +418,18 @@
       "7a61713db",
       "9f7857b76"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-038",
     "family": "migration_order",
     "cause": "abstain",
     "evidence": [],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "v1_abstain"
   },
   {
     "id": "TF-039",
@@ -363,7 +439,9 @@
       "aa0b2897d",
       "7e95cc1a8"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-040",
@@ -373,7 +451,9 @@
       "60c55bb7f",
       "cf5ed2c46"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-041",
@@ -383,7 +463,9 @@
       "aae181bd5",
       "783d7f412"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-042",
@@ -393,14 +475,18 @@
       "480df0354",
       "415e4056f"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-043",
     "family": "inventory_math",
     "cause": "abstain",
     "evidence": [],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "v1_abstain"
   },
   {
     "id": "TF-044",
@@ -410,7 +496,9 @@
       "d974b21e9",
       "1c91d8af2"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-045",
@@ -420,7 +508,9 @@
       "b01d0c24f",
       "5cf000348"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-046",
@@ -430,7 +520,9 @@
       "6480e1420",
       "cc2a01e60"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-047",
@@ -440,14 +532,18 @@
       "3433d8e29",
       "3845119a4"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-048",
     "family": "partial_region",
     "cause": "abstain",
     "evidence": [],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "v1_abstain"
   },
   {
     "id": "TF-049",
@@ -457,7 +553,9 @@
       "dd8bcf883",
       "ae1f19a93"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-050",
@@ -467,7 +565,9 @@
       "33e651006",
       "70e08c302"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-051",
@@ -477,7 +577,9 @@
       "3ccfb5f5e",
       "796ad0a9f"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-052",
@@ -487,14 +589,18 @@
       "adf0fb593",
       "9d7c27dcf"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-053",
     "family": "payload_limit",
     "cause": "abstain",
     "evidence": [],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "v1_abstain"
   },
   {
     "id": "TF-054",
@@ -504,7 +610,9 @@
       "149efceb9",
       "602722105"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-055",
@@ -514,7 +622,9 @@
       "1bc0b21bd",
       "f5437a3ee"
     ],
-    "split": "test"
+    "split": "test",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-056",
@@ -524,7 +634,9 @@
       "73f1866c2",
       "43bc45e62"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-057",
@@ -534,14 +646,18 @@
       "d22195e1a",
       "22dc3b2c6"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-058",
     "family": "partition_skew",
     "cause": "abstain",
     "evidence": [],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "v1_abstain"
   },
   {
     "id": "TF-059",
@@ -551,7 +667,9 @@
       "2d990a02f",
       "0cfb4507d"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
   },
   {
     "id": "TF-060",
@@ -561,6 +679,545 @@
       "7aab6a5db",
       "f4370d2e1"
     ],
-    "split": "dev"
+    "split": "dev",
+    "tier": "v1",
+    "challenge_type": "baseline"
+  },
+  {
+    "id": "TF-061",
+    "family": "pool_capacity",
+    "cause": "pool_capacity",
+    "evidence": [
+      "6776eabc1",
+      "17a9e18b7"
+    ],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_irrelevant_deploy"
+  },
+  {
+    "id": "TF-062",
+    "family": "duplicate_booking",
+    "cause": "duplicate_booking",
+    "evidence": [
+      "388be6a37",
+      "a8da6e2c3"
+    ],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "similar_symptom_disambiguation"
+  },
+  {
+    "id": "TF-063",
+    "family": "partner_outage",
+    "cause": "partner_outage",
+    "evidence": [
+      "7cee77fa2",
+      "da497bf1c"
+    ],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "multi_service_cascade"
+  },
+  {
+    "id": "TF-064",
+    "family": "route_config",
+    "cause": "route_config",
+    "evidence": [
+      "785dd576c",
+      "4e0dd0964"
+    ],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_irrelevant_deploy"
+  },
+  {
+    "id": "TF-065",
+    "family": "response_schema",
+    "cause": "response_schema",
+    "evidence": [
+      "1b5354a77",
+      "2fbdfa0e4"
+    ],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-066",
+    "family": "retry_amplification",
+    "cause": "retry_amplification",
+    "evidence": [
+      "5d26a5cc5",
+      "d7cf98773"
+    ],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "similar_symptom_disambiguation"
+  },
+  {
+    "id": "TF-067",
+    "family": "missing_idempotency",
+    "cause": "missing_idempotency",
+    "evidence": [
+      "26e002d57",
+      "cc49ca996"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "similar_symptom_disambiguation"
+  },
+  {
+    "id": "TF-068",
+    "family": "partial_region",
+    "cause": "partial_region",
+    "evidence": [
+      "272d8a962",
+      "df14e86f9"
+    ],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-069",
+    "family": "cache_eviction",
+    "cause": "cache_eviction",
+    "evidence": [
+      "734544687",
+      "9da0bf31c"
+    ],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-070",
+    "family": "connection_leak",
+    "cause": "connection_leak",
+    "evidence": [
+      "89fce854c",
+      "cfdbaf3f6"
+    ],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "novel_unseen_cause"
+  },
+  {
+    "id": "TF-071",
+    "family": "connection_leak",
+    "cause": "connection_leak",
+    "evidence": [
+      "305d1f46f",
+      "9dd295e62"
+    ],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "novel_unseen_cause"
+  },
+  {
+    "id": "TF-072",
+    "family": "certificate_expiry",
+    "cause": "certificate_expiry",
+    "evidence": [
+      "b77dd3798",
+      "900818090"
+    ],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "novel_unseen_cause"
+  },
+  {
+    "id": "TF-073",
+    "family": "certificate_expiry",
+    "cause": "certificate_expiry",
+    "evidence": [
+      "258fb7ee9",
+      "b275e95f3"
+    ],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "novel_unseen_cause"
+  },
+  {
+    "id": "TF-074",
+    "family": "rate_limiter_misconfig",
+    "cause": "rate_limiter_misconfig",
+    "evidence": [
+      "7fccc1412",
+      "5253aca1a"
+    ],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "novel_unseen_cause"
+  },
+  {
+    "id": "TF-075",
+    "family": "rate_limiter_misconfig",
+    "cause": "rate_limiter_misconfig",
+    "evidence": [
+      "39f7489b8",
+      "ba7f5c59a"
+    ],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "novel_unseen_cause"
+  },
+  {
+    "id": "TF-076",
+    "family": "pool_capacity",
+    "cause": "abstain",
+    "evidence": [],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "semantic_contradiction"
+  },
+  {
+    "id": "TF-077",
+    "family": "partner_outage",
+    "cause": "abstain",
+    "evidence": [],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "false_alert"
+  },
+  {
+    "id": "TF-078",
+    "family": "route_config",
+    "cause": "abstain",
+    "evidence": [],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "incomplete_logs"
+  },
+  {
+    "id": "TF-079",
+    "family": "connection_leak",
+    "cause": "abstain",
+    "evidence": [],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "incomplete_logs"
+  },
+  {
+    "id": "TF-080",
+    "family": "cache_eviction",
+    "cause": "abstain",
+    "evidence": [],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "false_alert"
+  },
+  {
+    "id": "TF-081",
+    "family": "missing_idempotency",
+    "cause": "abstain",
+    "evidence": [],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "semantic_contradiction"
+  },
+  {
+    "id": "TF-082",
+    "family": "certificate_expiry",
+    "cause": "abstain",
+    "evidence": [],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "semantic_contradiction"
+  },
+  {
+    "id": "TF-083",
+    "family": "rate_limiter_misconfig",
+    "cause": "abstain",
+    "evidence": [],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "semantic_contradiction"
+  },
+  {
+    "id": "TF-084",
+    "family": "response_schema",
+    "cause": "abstain",
+    "evidence": [],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "incomplete_logs"
+  },
+  {
+    "id": "TF-085",
+    "family": "lock_contention",
+    "cause": "lock_contention",
+    "evidence": [
+      "d28eb3264",
+      "deb60329a"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_irrelevant_deploy"
+  },
+  {
+    "id": "TF-086",
+    "family": "stale_cache",
+    "cause": "stale_cache",
+    "evidence": [
+      "ba699fe1e",
+      "08554af2f"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-087",
+    "family": "duplicate_job",
+    "cause": "duplicate_job",
+    "evidence": [
+      "0b36af22d",
+      "699b66322"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-088",
+    "family": "timeout_budget",
+    "cause": "timeout_budget",
+    "evidence": [
+      "3d0aaf8f1",
+      "887db9841"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-089",
+    "family": "timezone_offset",
+    "cause": "timezone_offset",
+    "evidence": [
+      "25f520386",
+      "2d33032ed"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-090",
+    "family": "memory_limit",
+    "cause": "memory_limit",
+    "evidence": [
+      "d19576edf",
+      "4b38059cb"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-091",
+    "family": "missing_setting",
+    "cause": "missing_setting",
+    "evidence": [
+      "1143da9b1",
+      "e06475d25"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-092",
+    "family": "queue_capacity",
+    "cause": "queue_capacity",
+    "evidence": [
+      "32467363a",
+      "295743ee1"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-093",
+    "family": "dependency_version",
+    "cause": "dependency_version",
+    "evidence": [
+      "e4a5bf313",
+      "9f89645f2"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-094",
+    "family": "migration_order",
+    "cause": "migration_order",
+    "evidence": [
+      "27a1c910c",
+      "def445de9"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-095",
+    "family": "inventory_math",
+    "cause": "inventory_math",
+    "evidence": [
+      "d581d9b6f",
+      "8b70754d8"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-096",
+    "family": "clock_skew",
+    "cause": "clock_skew",
+    "evidence": [
+      "dc746badb",
+      "566ad34c8"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-097",
+    "family": "payload_limit",
+    "cause": "payload_limit",
+    "evidence": [
+      "569bbbc15",
+      "3175b1f2c"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-098",
+    "family": "partition_skew",
+    "cause": "partition_skew",
+    "evidence": [
+      "3b28db3d4",
+      "203aa558d"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-099",
+    "family": "currency_scale",
+    "cause": "currency_scale",
+    "evidence": [
+      "64941d6e4",
+      "2c07e7144"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "paraphrase_and_noise"
+  },
+  {
+    "id": "TF-100",
+    "family": "deadlock_cycle",
+    "cause": "deadlock_cycle",
+    "evidence": [
+      "905daaa6b",
+      "d0d54c3ec"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "novel_unseen_cause"
+  },
+  {
+    "id": "TF-101",
+    "family": "deadlock_cycle",
+    "cause": "deadlock_cycle",
+    "evidence": [
+      "202dea495",
+      "44e79971a"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "novel_unseen_cause"
+  },
+  {
+    "id": "TF-102",
+    "family": "dns_resolution_drift",
+    "cause": "dns_resolution_drift",
+    "evidence": [
+      "0438767e6",
+      "f538bdb58"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "novel_unseen_cause"
+  },
+  {
+    "id": "TF-103",
+    "family": "thread_pool_starvation",
+    "cause": "thread_pool_starvation",
+    "evidence": [
+      "2cdb5f748",
+      "4d6fcaa13"
+    ],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "novel_unseen_cause"
+  },
+  {
+    "id": "TF-104",
+    "family": "lock_contention",
+    "cause": "abstain",
+    "evidence": [],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "false_alert"
+  },
+  {
+    "id": "TF-105",
+    "family": "memory_limit",
+    "cause": "abstain",
+    "evidence": [],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "semantic_contradiction"
+  },
+  {
+    "id": "TF-106",
+    "family": "deadlock_cycle",
+    "cause": "abstain",
+    "evidence": [],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "incomplete_logs"
+  },
+  {
+    "id": "TF-107",
+    "family": "dns_resolution_drift",
+    "cause": "abstain",
+    "evidence": [],
+    "split": "dev",
+    "tier": "v2",
+    "challenge_type": "false_alert"
+  },
+  {
+    "id": "TF-108",
+    "family": "partial_region",
+    "cause": "partial_region",
+    "evidence": [
+      "e5aeff522",
+      "dd33b013f"
+    ],
+    "split": "test",
+    "tier": "v2",
+    "challenge_type": "multi_service_cascade"
   }
 ]

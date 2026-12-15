@@ -63,6 +63,8 @@ def metrics(records):
         "p95_ms": quantile(ms, 0.95),
         "mean_calls": tool_count / len(records),
         "tool_success": ratio(sum(r["successful_calls"] for r in records), tool_count),
+        "input_tokens": sum(r.get("input_tokens", 0) for r in records),
+        "output_tokens": sum(r.get("output_tokens", 0) for r in records),
         "tokens": sum(r["tokens"] for r in records),
         "retries": sum(r["retries"] for r in records),
         "estimated_cost": None,
@@ -104,6 +106,7 @@ async def evaluate(system, case, truth, live):
         state.update(provider="demo", model="ticketflow-rules-v1", mode="DEMO MODE")
     out = {"diagnosis": "error", "citations": [], "hypotheses": []}
     error = None
+    error_detail = None
     calls = 0
     successful_calls = 0
 
@@ -120,7 +123,6 @@ async def evaluate(system, case, truth, live):
                 for patch in update.values():
                     state.update(patch)
             out = state["report"]
-
         else:
             state["evidence"] = list(rows)
             if system == "RAG":
@@ -128,14 +130,21 @@ async def evaluate(system, case, truth, live):
                 state["evidence"] += retrieve(case["service"] + " " + case["title"], 3)
                 successful_calls = 1
             choice, usage = await decide(state, True)
-            state.update(hypotheses=[h.model_dump() for h in choice.hypotheses], usage=usage)
+            state.update(
+                hypotheses=[h.model_dump() for h in choice.hypotheses],
+                plan={"insufficient_evidence": choice.insufficient_evidence},
+                usage=usage,
+            )
             out = report(state)
     except Exception as exc:  # noqa: BLE001 - retain failed benchmark trials
         error = type(exc).__name__
+        error_detail = str(exc)
     check = out.get("check")
     result = verify(check)["passed"] if check in CHECKS else None
     return {
         "id": case["id"],
+        "tier": truth.get("tier", "v1"),
+        "challenge_type": truth.get("challenge_type", "baseline"),
         "system": system,
         "truth": truth["cause"],
         "expected": truth["evidence"],
@@ -146,23 +155,40 @@ async def evaluate(system, case, truth, live):
         "citations": out["citations"],
         "calls": calls,
         "successful_calls": successful_calls,
+        "input_tokens": state["usage"].get("input_tokens", 0),
+        "output_tokens": state["usage"].get("output_tokens", 0),
         "tokens": state["usage"]["tokens"],
         "retries": state["usage"]["retries"],
         "elapsed_ms": (perf_counter() - start) * 1000,
         "verification": result,
         "error": error,
+        "error_detail": error_detail,
         "model": state["model"],
         "provider": state["provider"],
     }
 
 
-async def run(split="test", smoke=False, live=False):
+def _select_smoke_labels(labels):
+    selected = []
+    for tier in ("v1", "v2"):
+        tier_rows = [r for r in labels if r.get("tier", "v1") == tier]
+        pos = next((r for r in tier_rows if r["cause"] != "abstain"), None)
+        abst = next((r for r in tier_rows if r["cause"] == "abstain"), None)
+        for item in (pos, abst):
+            if item and item not in selected:
+                selected.append(item)
+    return selected[:4] or labels[:3]
+
+
+async def run(split="test", smoke=False, live=False, suite="all"):
     cases = {c["id"]: c for c in scenarios()}
     labels = [
-        r for r in json.loads((ROOT / "benchmarks/labels.json").read_text()) if r["split"] == split
+        r
+        for r in json.loads((ROOT / "benchmarks/labels.json").read_text(encoding="utf-8"))
+        if r["split"] == split and (suite == "all" or r.get("tier", "v1") == suite)
     ]
     if smoke:
-        labels = labels[:3]
+        labels = _select_smoke_labels(labels)
     records = [
         await evaluate(system, cases[label["id"]], label, live)
         for label in labels
@@ -172,18 +198,42 @@ async def run(split="test", smoke=False, live=False):
     return {
         "timestamp": datetime.now(UTC).isoformat(),
         "split": split,
+        "suite": suite,
         "cases": len(labels),
         "seed": 31,
-        "version": "ticketflow-v1",
+        "version": f"ticketflow-{suite}",
         "dataset_sha256": hashlib.sha256(
-            (ROOT / "data/incidents.json").read_text().encode()
+            (ROOT / "data/incidents.json").read_text(encoding="utf-8").encode()
         ).hexdigest(),
         "mode": "LIVE MODEL" if live else "DETERMINISTIC TEST DOUBLE",
         "model": records[0]["model"],
+        "provider": records[0]["provider"],
         "budget": 6,
         "systems": systems,
         "retrieval": retrieval_eval(),
     }, records
+
+
+def _svg_bar_chart(title, items, value_fn, unit, color="#248a81"):
+    highest = max((value_fn(item) for item in items), default=1) or 1
+    height = 54 + len(items) * 42
+    elements = [
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="{height}" role="img" aria-label="{title}">'
+            f'<rect width="640" height="{height}" fill="white"/><g font-family="sans-serif">'
+            f'<text x="12" y="24" font-weight="bold">{title}</text>'
+        ),
+    ]
+    for i, item in enumerate(items):
+        y = 45 + i * 42
+        val = value_fn(item)
+        width = max(2.0, val / highest * 360) if val > 0 else 0.0
+        elements.append(
+            f'<text x="12" y="{y + 15}">{item["system"]}</text>'
+            f'<rect x="122" y="{y}" width="{width:.1f}" height="18" fill="{color}"/>'
+            f'<text x="{130 + width:.1f}" y="{y + 15}">{val:.2f}{unit}</text>'
+        )
+    return "".join(elements) + "</g></svg>\n"
 
 
 def save(out, summary, records):
@@ -196,13 +246,16 @@ def save(out, summary, records):
         writer.writerows(summary["systems"])
     lines = [
         "# Investigation benchmark",
-        f"{summary['mode']} · {summary['model']} · {summary['cases']} {summary['split']} cases",
-        "| System | Top-1 | Citation recall | P95 ms |",
-        "|---|---:|---:|---:|",
+        f"{summary['mode']} · {summary['model']} · {summary['cases']} {summary['split']} cases ({summary.get('suite', 'all')})",
+        "| System | Top-1 | Macro F1 | Citation precision | Citation recall | Abstention | False diag | P95 ms | Tokens |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for r in summary["systems"]:
+        cp = f"{r['citation_precision']:.2f}" if r["citation_precision"] is not None else "n/a"
+        cr = f"{r['citation_recall']:.2f}" if r["citation_recall"] is not None else "n/a"
+        ca = f"{r['correct_abstention']:.2f}" if r["correct_abstention"] is not None else "n/a"
         lines.append(
-            f"| {r['system']} | {r['top1']:.3f} | {r['citation_recall']} | {r['p95_ms']:.2f} |"
+            f"| {r['system']} | {r['top1']:.3f} | {r['macro_f1']:.3f} | {cp} | {cr} | {ca} | {r['false_diagnosis']:.3f} | {r['p95_ms']:.2f} | {r['tokens']} |"
         )
     failures = [r for r in records if r["truth"] != r["diagnosis"]]
     lines.extend(
@@ -210,26 +263,84 @@ def save(out, summary, records):
             "",
             "## Failure analysis",
             f"{len(failures)} wrong or failed trials out of {len(records)}. See trials.json for predictions and expected citations.",
-            "A rule-based provider shares the synthetic vocabulary. These results establish harness behavior only. Compare latency alongside the unequal call budgets.",
         ]
     )
+    if failures:
+        by_type: dict[str, int] = {}
+        for f in failures:
+            key = f"{f['system']} / {f.get('challenge_type', 'unknown')}"
+            by_type[key] = by_type.get(key, 0) + 1
+        for key, count in sorted(by_type.items()):
+            lines.append(f"- {key}: {count}")
     (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    highest = max(r["p95_ms"] for r in summary["systems"]) or 1
-    elements = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="180" role="img" aria-label="P95 latency by system"><rect width="640" height="180" fill="white"/><g font-family="sans-serif"><text x="12" y="24">P95 investigation latency (ms)</text>'
+    (out / "latency.svg").write_text(
+        _svg_bar_chart("P95 investigation latency (ms)", summary["systems"], lambda r: r["p95_ms"], " ms"),
+        encoding="utf-8",
+    )
+    (out / "accuracy.svg").write_text(
+        _svg_bar_chart("Top-1 diagnosis accuracy (%)", summary["systems"], lambda r: r["top1"] * 100, "%", "#255fb1"),
+        encoding="utf-8",
+    )
+
+
+def refresh_comparison_index():
+    results_root = ROOT / "benchmarks/results"
+    candidates = [
+        ("deterministic_v1", results_root / "deterministic/v1/summary.json"),
+        ("deterministic_v2", results_root / "deterministic/v2/summary.json"),
+        ("deterministic_all", results_root / "deterministic/summary.json"),
+        ("live_model", results_root / "live/summary.json"),
     ]
-    for i, r in enumerate(summary["systems"]):
-        y = 45 + i * 42
-        width = r["p95_ms"] / highest * 360
-        elements.append(
-            f'<text x="12" y="{y + 15}">{r["system"]}</text><rect x="122" y="{y}" width="{width}" height="18" fill="#248a81"/><text x="{130 + width}" y="{y + 15}">{r["p95_ms"]:.2f}</text>'
+    rows = []
+    report_lines = [
+        "# TracePilot AI Evaluation Report",
+        "",
+        "Deterministic test-double baselines are separated strictly from live LLM evaluations.",
+        "",
+    ]
+    for label, path in candidates:
+        if not path.exists():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        report_lines.extend(
+            [
+                f"## {label} ({data['mode']} · {data['model']} · {data['cases']} {data['split']} cases)",
+                "",
+                "| System | Top-1 | Macro F1 | Citation precision | Citation recall | Abstention | False diag | Mean calls | P95 ms | Tokens |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            ]
         )
-    (out / "latency.svg").write_text("".join(elements) + "</g></svg>\n", encoding="utf-8")
+        for s in data["systems"]:
+            rows.append({"run": label, "mode": data["mode"], "model": data["model"], "cases": data["cases"], **s})
+            cp = f"{s['citation_precision']:.2f}" if s["citation_precision"] is not None else "n/a"
+            cr = f"{s['citation_recall']:.2f}" if s["citation_recall"] is not None else "n/a"
+            ca = f"{s['correct_abstention']:.2f}" if s["correct_abstention"] is not None else "n/a"
+            report_lines.append(
+                f"| {s['system']} | {s['top1']:.3f} | {s['macro_f1']:.3f} | {cp} | {cr} | {ca} | {s['false_diagnosis']:.3f} | {s['mean_calls']:.1f} | {s['p95_ms']:.2f} | {s['tokens']} |"
+            )
+        report_lines.append("")
+    if not (results_root / "live/summary.json").exists():
+        report_lines.extend(
+            [
+                "## Live model status",
+                "",
+                "Live model evaluation is pending an authorized API credential (`GEMINI_API_KEY` or `OPENAI_API_KEY`) or local Ollama model.",
+                "Run `python -m benchmarks.evaluate --live --suite all` after configuring a live provider to populate `benchmarks/results/live/`.",
+                "",
+            ]
+        )
+    if rows:
+        with (results_root / "comparison.csv").open("w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+    (results_root / "evaluation-report.md").write_text("\n".join(report_lines), encoding="utf-8")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev", "test"], default="test")
+    parser.add_argument("--suite", choices=["v1", "v2", "all"], default="all")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--output", type=Path)
@@ -239,14 +350,29 @@ if __name__ == "__main__":
 
         if settings()["provider"] == "demo":
             parser.error("Select a live provider before using --live")
-    summary, records = asyncio.run(run(args.split, args.smoke, args.live))
-    out = args.output or ROOT / (
-        "benchmarks/results"
-        if not (args.smoke or args.live or args.split == "dev")
-        else ".runtime/benchmark-"
-        + args.split
-        + ("-smoke" if args.smoke else "")
-        + ("-live" if args.live else "")
-    )
+    summary, records = asyncio.run(run(args.split, args.smoke, args.live, args.suite))
+    if args.output:
+        out = args.output
+    elif args.smoke or args.split == "dev":
+        out = ROOT / (
+            ".runtime/benchmark-"
+            + args.split
+            + "-"
+            + args.suite
+            + ("-smoke" if args.smoke else "")
+            + ("-live" if args.live else "")
+        )
+    elif args.live:
+        out = ROOT / ("benchmarks/results/live" if args.suite == "all" else f"benchmarks/results/live/{args.suite}")
+    else:
+        out = ROOT / (
+            "benchmarks/results/deterministic"
+            if args.suite == "all"
+            else f"benchmarks/results/deterministic/{args.suite}"
+        )
     save(out, summary, records)
+    if not args.smoke and args.split == "test" and not args.output:
+        if not args.live and args.suite == "all":
+            save(ROOT / "benchmarks/results", summary, records)
+        refresh_comparison_index()
     print(json.dumps(summary, indent=2))

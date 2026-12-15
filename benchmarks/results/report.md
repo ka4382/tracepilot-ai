@@ -1,11 +1,25 @@
 # Investigation benchmark
-DETERMINISTIC TEST DOUBLE · ticketflow-rules-v1 · 20 test cases
-| System | Top-1 | Citation recall | P95 ms |
-|---|---:|---:|---:|
-| Single pass | 1.000 | 1.0 | 0.17 |
-| RAG | 1.000 | 1.0 | 0.41 |
-| Agent | 1.000 | 1.0 | 15.72 |
+DETERMINISTIC TEST DOUBLE · ticketflow-rules-v1 · 43 test cases (all)
+| System | Top-1 | Macro F1 | Citation precision | Citation recall | Abstention | False diag | P95 ms | Tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Single pass | 0.651 | 0.574 | 1.00 | 0.52 | 1.00 | 0.000 | 0.16 | 0 |
+| RAG | 0.651 | 0.574 | 1.00 | 0.52 | 1.00 | 0.000 | 0.42 | 0 |
+| Agent | 0.651 | 0.574 | 1.00 | 0.52 | 1.00 | 0.000 | 13.44 | 0 |
 
 ## Failure analysis
-0 wrong or failed trials out of 60. See trials.json for predictions and expected citations.
-A rule-based provider shares the synthetic vocabulary. These results establish harness behavior only. Compare latency alongside the unequal call budgets.
+45 wrong or failed trials out of 129. See trials.json for predictions and expected citations.
+- Agent / multi_service_cascade: 2
+- Agent / novel_unseen_cause: 6
+- Agent / paraphrase_and_irrelevant_deploy: 2
+- Agent / paraphrase_and_noise: 3
+- Agent / similar_symptom_disambiguation: 2
+- RAG / multi_service_cascade: 2
+- RAG / novel_unseen_cause: 6
+- RAG / paraphrase_and_irrelevant_deploy: 2
+- RAG / paraphrase_and_noise: 3
+- RAG / similar_symptom_disambiguation: 2
+- Single pass / multi_service_cascade: 2
+- Single pass / novel_unseen_cause: 6
+- Single pass / paraphrase_and_irrelevant_deploy: 2
+- Single pass / paraphrase_and_noise: 3
+- Single pass / similar_symptom_disambiguation: 2

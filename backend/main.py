@@ -272,8 +272,16 @@ def make_app(url=None):
 
     @app.get("/api/benchmarks")
     def benchmarks():
-        path = ROOT / "benchmarks/results/summary.json"
-        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"systems": []}
+        results = ROOT / "benchmarks/results"
+        live_path = results / "live/summary.json"
+        det_path = results / "deterministic/summary.json"
+        legacy_path = results / "summary.json"
+        live = json.loads(live_path.read_text(encoding="utf-8")) if live_path.exists() else None
+        det = json.loads(det_path.read_text(encoding="utf-8")) if det_path.exists() else None
+        primary = live or det or (
+            json.loads(legacy_path.read_text(encoding="utf-8")) if legacy_path.exists() else {"systems": []}
+        )
+        return {**primary, "live": live, "deterministic": det}
 
     @app.get("/api/overview")
     def overview():

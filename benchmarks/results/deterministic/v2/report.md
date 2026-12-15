@@ -1,0 +1,25 @@
+# Investigation benchmark
+DETERMINISTIC TEST DOUBLE · ticketflow-rules-v1 · 23 test cases (v2)
+| System | Top-1 | Macro F1 | Citation precision | Citation recall | Abstention | False diag | P95 ms | Tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Single pass | 0.348 | 0.043 | n/a | 0.00 | 1.00 | 0.000 | 0.16 | 0 |
+| RAG | 0.348 | 0.043 | n/a | 0.00 | 1.00 | 0.000 | 0.43 | 0 |
+| Agent | 0.348 | 0.043 | n/a | 0.00 | 1.00 | 0.000 | 16.09 | 0 |
+
+## Failure analysis
+45 wrong or failed trials out of 69. See trials.json for predictions and expected citations.
+- Agent / multi_service_cascade: 2
+- Agent / novel_unseen_cause: 6
+- Agent / paraphrase_and_irrelevant_deploy: 2
+- Agent / paraphrase_and_noise: 3
+- Agent / similar_symptom_disambiguation: 2
+- RAG / multi_service_cascade: 2
+- RAG / novel_unseen_cause: 6
+- RAG / paraphrase_and_irrelevant_deploy: 2
+- RAG / paraphrase_and_noise: 3
+- RAG / similar_symptom_disambiguation: 2
+- Single pass / multi_service_cascade: 2
+- Single pass / novel_unseen_cause: 6
+- Single pass / paraphrase_and_irrelevant_deploy: 2
+- Single pass / paraphrase_and_noise: 3
+- Single pass / similar_symptom_disambiguation: 2

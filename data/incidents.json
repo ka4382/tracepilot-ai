@@ -2658,5 +2658,2341 @@
         "at": "2026-05-06T11:00:09+00:00"
       }
     ]
+  },
+  {
+    "id": "TF-061",
+    "title": "Evening checkout throughput collapsed with healthy SQL timings",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "6776eabc1",
+        "kind": "log",
+        "text": "Threads stalled 3100 ms waiting for a free DB handle while query execution took 3 ms.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-05-12T18:00:04+00:00"
+      },
+      {
+        "id": "17a9e18b7",
+        "kind": "change",
+        "text": "Helm override lowered max_connections_per_pod from 20 to 2 during evening deploy.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-05-12T17:57:00+00:00"
+      },
+      {
+        "id": "c58e5a85c",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-05-12T17:58:00+00:00"
+      },
+      {
+        "id": "d5549acfc",
+        "kind": "log",
+        "text": "Downstream payment authorization probe returned 200 in 41 ms.",
+        "service": "booking",
+        "source": "payment client",
+        "at": "2026-05-12T17:59:50+00:00"
+      },
+      {
+        "id": "302208d3c",
+        "kind": "log",
+        "text": "Redis seat lookup hit rate measured 98.4 percent.",
+        "service": "booking",
+        "source": "cache sampler",
+        "at": "2026-05-12T17:59:55+00:00"
+      },
+      {
+        "id": "d00b17c35",
+        "kind": "metric",
+        "text": "PostgreSQL CPU stayed at 14 percent and disk IOPS remained flat; request p95 jumped from 95 to 3180 ms.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-05-12T18:00:09+00:00"
+      },
+      {
+        "id": "2299e7981",
+        "kind": "log",
+        "text": "Liveness probe succeeded on pod booking-7f9b.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-05-12T17:59:15+00:00"
+      },
+      {
+        "id": "23803ecc5",
+        "kind": "log",
+        "text": "Minor GC pause completed in 11 ms.",
+        "service": "booking",
+        "source": "gc sampler",
+        "at": "2026-05-12T17:59:40+00:00"
+      },
+      {
+        "id": "a7c015f97",
+        "kind": "change",
+        "text": "Updated static asset Cache-Control max-age from 300 to 600.",
+        "service": "booking",
+        "source": "infra changelog",
+        "at": "2026-05-12T17:58:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-062",
+    "title": "Single user tap produced two confirmed seat holds",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "a8da6e2c3",
+        "kind": "change",
+        "text": "Migration 048 replaced UNIQUE constraint on reservations(cart_id) with a non-unique btree.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-06-06T23:56:00+00:00"
+      },
+      {
+        "id": "63c83dc7a",
+        "kind": "metric",
+        "text": "Duplicate row count climbed from 0 to 19 per minute; gateway retry count stayed 0.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-06-07T00:00:09+00:00"
+      },
+      {
+        "id": "4b63bf27a",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-06-06T23:58:00+00:00"
+      },
+      {
+        "id": "388be6a37",
+        "kind": "log",
+        "text": "POST /reserve executed twice within 18 ms for cart_id=c991 and persisted two separate rows.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-06-07T00:00:04+00:00"
+      },
+      {
+        "id": "2aad7c402",
+        "kind": "change",
+        "text": "Adjusted access log sampling rate from 0.5 to 1.0.",
+        "service": "booking",
+        "source": "gateway config",
+        "at": "2026-06-06T23:58:00+00:00"
+      },
+      {
+        "id": "818fdbb87",
+        "kind": "log",
+        "text": "Worker heartbeat acknowledged.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-06-06T23:59:20+00:00"
+      },
+      {
+        "id": "5165474ea",
+        "kind": "log",
+        "text": "Payment settlement received two distinct reservation IDs from booking.",
+        "service": "booking",
+        "source": "payment client",
+        "at": "2026-06-07T00:00:12+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-063",
+    "title": "Gateway checkout endpoint returned 502 errors during peak traffic",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "7cee77fa2",
+        "kind": "log",
+        "text": "Acquirer upstream returned HTTP 503 Service Unavailable across all merchant keys.",
+        "service": "gateway",
+        "source": "payment trace",
+        "at": "2026-05-07T20:00:04+00:00"
+      },
+      {
+        "id": "38fb48e08",
+        "kind": "log",
+        "text": "POST /checkout returned 502 Bad Gateway after upstream payment failure.",
+        "service": "gateway",
+        "source": "gateway trace",
+        "at": "2026-05-07T20:00:06+00:00"
+      },
+      {
+        "id": "67d93081f",
+        "kind": "dependency",
+        "text": "gateway routes /checkout to booking and payment services.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-07T19:57:30+00:00"
+      },
+      {
+        "id": "4d845d62a",
+        "kind": "log",
+        "text": "Gateway ingress TLS cert valid for 190 days.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-05-07T19:59:00+00:00"
+      },
+      {
+        "id": "445c8ef57",
+        "kind": "change",
+        "text": "Updated footer copyright year on checkout confirmation page.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-05-07T19:55:00+00:00"
+      },
+      {
+        "id": "da497bf1c",
+        "kind": "metric",
+        "text": "External acquirer synthetic probe error rate jumped to 99 percent; booking DB p95 remained 6 ms.",
+        "service": "gateway",
+        "source": "partner monitor",
+        "at": "2026-05-07T20:00:08+00:00"
+      },
+      {
+        "id": "e606eb4e2",
+        "kind": "log",
+        "text": "Seat hold acquired in 5 ms and released cleanly after payment abort.",
+        "service": "gateway",
+        "source": "booking trace",
+        "at": "2026-05-07T20:00:07+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-064",
+    "title": "Mobile app bookings failed immediately with 404 after edge deploy",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "785dd576c",
+        "kind": "log",
+        "text": "Upstream booking responded 404 Not Found for rewritten URI /legacy/v1/holds.",
+        "service": "gateway",
+        "source": "gateway trace",
+        "at": "2026-05-09T04:00:03+00:00"
+      },
+      {
+        "id": "2058f32da",
+        "kind": "log",
+        "text": "Metrics scraper heartbeat succeeded.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-05-09T03:59:25+00:00"
+      },
+      {
+        "id": "f21c48497",
+        "kind": "change",
+        "text": "Bumped worker Python minor image patch tag.",
+        "service": "gateway",
+        "source": "worker deploy",
+        "at": "2026-05-09T03:56:40+00:00"
+      },
+      {
+        "id": "cabddbbdb",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-09T03:58:00+00:00"
+      },
+      {
+        "id": "3e90eb34d",
+        "kind": "log",
+        "text": "Booking /api/v2/holds health probe succeeded from internal cluster.",
+        "service": "gateway",
+        "source": "booking trace",
+        "at": "2026-05-09T03:59:50+00:00"
+      },
+      {
+        "id": "f5ddd0fe2",
+        "kind": "metric",
+        "text": "Gateway 4xx ratio spiked from 0.2 percent to 44 percent while booking error log count stayed zero.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-05-09T04:00:08+00:00"
+      },
+      {
+        "id": "4e0dd0964",
+        "kind": "change",
+        "text": "Ingress rewrite rule changed target prefix from /api/v2/holds to /legacy/v1/holds.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-05-09T03:57:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-065",
+    "title": "Valid card authorizations rejected during settlement parsing",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "49f63dfaf",
+        "kind": "change",
+        "text": "Enabled structured JSON access logs on booking pods.",
+        "service": "payment",
+        "source": "booking deploy",
+        "at": "2026-06-04T15:58:30+00:00"
+      },
+      {
+        "id": "1b5354a77",
+        "kind": "log",
+        "text": "JSON unmarshal aborted: expected integer minor_units for authorized_cents, got \"12500\".",
+        "service": "payment",
+        "source": "payment trace",
+        "at": "2026-06-04T16:00:05+00:00"
+      },
+      {
+        "id": "c801d92f2",
+        "kind": "log",
+        "text": "Checkout request body 1.4 KiB within 256 KiB limit.",
+        "service": "payment",
+        "source": "gateway trace",
+        "at": "2026-06-04T15:59:45+00:00"
+      },
+      {
+        "id": "53343bb5d",
+        "kind": "log",
+        "text": "Readiness probe passed.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-06-04T15:59:20+00:00"
+      },
+      {
+        "id": "2fbdfa0e4",
+        "kind": "change",
+        "text": "Partner adapter v3.4 switched authorized_cents serialization to quoted string format.",
+        "service": "payment",
+        "source": "release manifest",
+        "at": "2026-06-04T15:56:30+00:00"
+      },
+      {
+        "id": "c311a713b",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-06-04T15:58:00+00:00"
+      },
+      {
+        "id": "fac9134db",
+        "kind": "metric",
+        "text": "Payment decode exception rate reached 100 percent while acquirer HTTP status stayed 200.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-06-04T16:00:09+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-066",
+    "title": "Downstream CPU saturated with flat unique customer checkouts",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "5d26a5cc5",
+        "kind": "log",
+        "text": "Single client trace_id=tr-881 spawned 16 downstream attempts in 400 ms with 0 ms delay.",
+        "service": "gateway",
+        "source": "gateway trace",
+        "at": "2026-05-22T19:00:04+00:00"
+      },
+      {
+        "id": "37ae863af",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-22T18:58:00+00:00"
+      },
+      {
+        "id": "72f4bb35f",
+        "kind": "change",
+        "text": "Increased Redis read timeout from 50 ms to 80 ms.",
+        "service": "gateway",
+        "source": "inventory config",
+        "at": "2026-05-22T18:58:10+00:00"
+      },
+      {
+        "id": "a5bd05c58",
+        "kind": "log",
+        "text": "SQL statement p95 rose from 4 ms to 290 ms under 9x request amplification.",
+        "service": "gateway",
+        "source": "booking trace",
+        "at": "2026-05-22T19:00:07+00:00"
+      },
+      {
+        "id": "d7cf98773",
+        "kind": "change",
+        "text": "Envoy retry_on=5xx enabled with per_try_timeout=50ms and zero backoff on top of SDK retries.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-05-22T18:57:20+00:00"
+      },
+      {
+        "id": "84c83ff94",
+        "kind": "log",
+        "text": "NTP clock offset 0.4 ms.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-05-22T18:59:10+00:00"
+      },
+      {
+        "id": "96218279f",
+        "kind": "metric",
+        "text": "Internal RPS jumped 9x while unique user checkout starts stayed flat.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-05-22T19:00:08+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-067",
+    "title": "Customers billed twice when mobile clients retried slow checkouts",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "be219a143",
+        "kind": "log",
+        "text": "Only one seat reservation row created for cart_id=c404.",
+        "service": "payment",
+        "source": "booking trace",
+        "at": "2026-05-08T09:00:05+00:00"
+      },
+      {
+        "id": "fa9193ba2",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-05-08T08:58:00+00:00"
+      },
+      {
+        "id": "9ef881bc2",
+        "kind": "change",
+        "text": "Adjusted TLS keepalive idle timeout from 60 s to 75 s.",
+        "service": "payment",
+        "source": "gateway config",
+        "at": "2026-05-08T08:58:20+00:00"
+      },
+      {
+        "id": "5c30741e1",
+        "kind": "metric",
+        "text": "Duplicate settlement ledger rows matched mobile network retry timestamps.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-05-08T09:00:09+00:00"
+      },
+      {
+        "id": "26e002d57",
+        "kind": "log",
+        "text": "Replayed idempotency_key=pay-404 wrote a second ledger debit instead of returning cached receipt.",
+        "service": "payment",
+        "source": "payment trace",
+        "at": "2026-05-08T09:00:04+00:00"
+      },
+      {
+        "id": "6736f08d8",
+        "kind": "log",
+        "text": "Disk usage 41 percent.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-05-08T08:59:30+00:00"
+      },
+      {
+        "id": "cc49ca996",
+        "kind": "change",
+        "text": "Refactor moved idempotency_cache.get() into async post-commit hook after charge_card().",
+        "service": "payment",
+        "source": "release manifest",
+        "at": "2026-05-08T08:56:50+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-068",
+    "title": "Half of EU-West traffic timed out while US-East stayed healthy",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "ab37b6eff",
+        "kind": "log",
+        "text": "Memory utilization 54 percent.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-05-16T05:59:30+00:00"
+      },
+      {
+        "id": "4d2d89d86",
+        "kind": "change",
+        "text": "Updated log rotation retention from 7 to 14 days.",
+        "service": "gateway",
+        "source": "worker config",
+        "at": "2026-05-16T05:58:00+00:00"
+      },
+      {
+        "id": "85bf0ab5a",
+        "kind": "log",
+        "text": "Active booking pods in eu-west-1a served 100 percent of routed probes in 8 ms.",
+        "service": "gateway",
+        "source": "booking trace",
+        "at": "2026-05-16T06:00:05+00:00"
+      },
+      {
+        "id": "0d69d3b3c",
+        "kind": "metric",
+        "text": "eu-west error rate 49 percent; us-east error rate 0.05 percent.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-05-16T06:00:08+00:00"
+      },
+      {
+        "id": "272d8a962",
+        "kind": "log",
+        "text": "eu-west-1b upstream pool attempted TCP connect to terminated IP 10.42.9.18:8080.",
+        "service": "gateway",
+        "source": "gateway trace",
+        "at": "2026-05-16T06:00:04+00:00"
+      },
+      {
+        "id": "df14e86f9",
+        "kind": "change",
+        "text": "Target group tg-west-b remained pinned to decommissioned instance set.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-05-16T05:56:00+00:00"
+      },
+      {
+        "id": "b6b392a53",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-16T05:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-069",
+    "title": "PostgreSQL read load tripled during catalog browsing",
+    "service": "inventory",
+    "evidence": [
+      {
+        "id": "82905094e",
+        "kind": "change",
+        "text": "Updated email template footer link.",
+        "service": "inventory",
+        "source": "notifications deploy",
+        "at": "2026-05-05T15:57:50+00:00"
+      },
+      {
+        "id": "1ddb1f0c8",
+        "kind": "log",
+        "text": "Connection pool wait steady at 2 ms.",
+        "service": "inventory",
+        "source": "booking trace",
+        "at": "2026-05-05T15:59:50+00:00"
+      },
+      {
+        "id": "d2eb4e8a3",
+        "kind": "log",
+        "text": "Heartbeat accepted.",
+        "service": "inventory",
+        "source": "health sampler",
+        "at": "2026-05-05T15:59:20+00:00"
+      },
+      {
+        "id": "9da0bf31c",
+        "kind": "change",
+        "text": "Terraform resize shrank Redis shard memory cap from 1024 MiB to 128 MiB.",
+        "service": "inventory",
+        "source": "release manifest",
+        "at": "2026-05-05T15:56:20+00:00"
+      },
+      {
+        "id": "1492cb3c1",
+        "kind": "log",
+        "text": "Seat availability query fell back to primary DB after cache miss.",
+        "service": "inventory",
+        "source": "inventory trace",
+        "at": "2026-05-05T16:00:05+00:00"
+      },
+      {
+        "id": "1a00ad92b",
+        "kind": "dependency",
+        "text": "inventory participates in the TicketFlow checkout path.",
+        "service": "inventory",
+        "source": "topology",
+        "at": "2026-05-05T15:58:00+00:00"
+      },
+      {
+        "id": "734544687",
+        "kind": "metric",
+        "text": "Redis evicted_keys/sec hit 4200 at 100 percent used_memory while hit ratio plunged from 97 to 38 percent.",
+        "service": "inventory",
+        "source": "cache monitor",
+        "at": "2026-05-05T16:00:06+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-070",
+    "title": "Booking DB connections exhausted slowly despite unchanged pool size",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "10be79767",
+        "kind": "log",
+        "text": "SQL statement execution p95 remained 3 ms.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-05-17T06:59:40+00:00"
+      },
+      {
+        "id": "acd84ead8",
+        "kind": "change",
+        "text": "Enabled HTTP/2 upstream pooling.",
+        "service": "booking",
+        "source": "gateway config",
+        "at": "2026-05-17T06:58:20+00:00"
+      },
+      {
+        "id": "cfdbaf3f6",
+        "kind": "metric",
+        "text": "In-use DB connections climbed linearly from 4 to 24 over 18 minutes with zero pool_max changes.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-05-17T07:00:08+00:00"
+      },
+      {
+        "id": "89fce854c",
+        "kind": "log",
+        "text": "Checked out connection in hold_seat() was never returned when ValidationError raised before finally.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-05-17T07:00:04+00:00"
+      },
+      {
+        "id": "c847fcf07",
+        "kind": "change",
+        "text": "Added early return on promotional coupon validation inside hold_seat() without closing session.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-05-17T06:56:40+00:00"
+      },
+      {
+        "id": "e2f08c58d",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-05-17T06:58:00+00:00"
+      },
+      {
+        "id": "c97d67dd7",
+        "kind": "log",
+        "text": "Pool acquire timed out after 3000 ms; pool_max remains 24 as documented.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-05-17T07:00:09+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-071",
+    "title": "Reservation workers hung one by one until pod restart cleared sockets",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "ca3d61730",
+        "kind": "metric",
+        "text": "Open PostgreSQL idle-in-transaction backends climbed steadily over 25 minutes.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-06-05T12:00:08+00:00"
+      },
+      {
+        "id": "f336fb9a9",
+        "kind": "change",
+        "text": "Adjusted Celery prefetch from 1 to 1 (no-op).",
+        "service": "booking",
+        "source": "worker deploy",
+        "at": "2026-06-05T11:58:30+00:00"
+      },
+      {
+        "id": "9dd295e62",
+        "kind": "change",
+        "text": "Replaced `with engine.begin()` context manager with manual `conn = engine.connect()` in reserve_handler.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-06-05T11:55:40+00:00"
+      },
+      {
+        "id": "fc15ec148",
+        "kind": "log",
+        "text": "Replica lag 12 ms.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-06-05T11:59:30+00:00"
+      },
+      {
+        "id": "394bbc57e",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-06-05T11:58:00+00:00"
+      },
+      {
+        "id": "305d1f46f",
+        "kind": "log",
+        "text": "Unclosed SQLAlchemy session warning emitted on aborted checkout path; active_checked_out reached 24/24.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-06-05T12:00:05+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-072",
+    "title": "Internal gateway-to-booking TLS handshakes suddenly failed at midnight UTC",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "4903af08f",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-23T09:58:00+00:00"
+      },
+      {
+        "id": "f932a0b3a",
+        "kind": "log",
+        "text": "Booking app listening and healthy on internal port 8443; zero application exceptions.",
+        "service": "gateway",
+        "source": "booking trace",
+        "at": "2026-05-23T10:00:04+00:00"
+      },
+      {
+        "id": "747bb3042",
+        "kind": "log",
+        "text": "Memory 42 percent.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-05-23T09:59:30+00:00"
+      },
+      {
+        "id": "b77dd3798",
+        "kind": "log",
+        "text": "TLS verify failed for internal.booking.svc: x509 certificate expired at 2026-04-12T00:00:00Z.",
+        "service": "gateway",
+        "source": "gateway trace",
+        "at": "2026-05-23T10:00:02+00:00"
+      },
+      {
+        "id": "900818090",
+        "kind": "metric",
+        "text": "TLS handshake error counter jumped from 0 to 100 percent at 00:00:01Z with zero deploys in prior 4 hours.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-05-23T10:00:05+00:00"
+      },
+      {
+        "id": "8dcae7015",
+        "kind": "change",
+        "text": "No code release occurred; cert-manager renewal job failed 7 days ago on DNS-01 webhook.",
+        "service": "gateway",
+        "source": "infra changelog",
+        "at": "2026-05-23T09:50:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-073",
+    "title": "Payment webhook callbacks rejected with SSL verification error",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "539d1a452",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-24T14:58:00+00:00"
+      },
+      {
+        "id": "258fb7ee9",
+        "kind": "log",
+        "text": "SSL: CERTIFICATE_VERIFY_FAILED certificate has expired when calling hooks.payment.local.",
+        "service": "gateway",
+        "source": "gateway trace",
+        "at": "2026-05-24T15:00:03+00:00"
+      },
+      {
+        "id": "59f6e2127",
+        "kind": "log",
+        "text": "CPU 19 percent.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-05-24T14:59:15+00:00"
+      },
+      {
+        "id": "b1295c2ca",
+        "kind": "metric",
+        "text": "Webhook delivery success fell from 99.9 to 0 percent immediately after UTC midnight.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-05-24T15:00:07+00:00"
+      },
+      {
+        "id": "3eac7ebe8",
+        "kind": "log",
+        "text": "Payment worker running cleanly on local queue.",
+        "service": "gateway",
+        "source": "payment trace",
+        "at": "2026-05-24T14:59:45+00:00"
+      },
+      {
+        "id": "b275e95f3",
+        "kind": "change",
+        "text": "Leaf cert serial 9a:41 validity ended today; auto-rotator paused during namespace freeze.",
+        "service": "gateway",
+        "source": "infra changelog",
+        "at": "2026-05-24T14:55:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-074",
+    "title": "Normal checkout traffic throttled with HTTP 429 after scaling out",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "7fccc1412",
+        "kind": "log",
+        "text": "Limiter rejected request from shared NAT egress with X-RateLimit-Remaining: 0 at 12 req/s.",
+        "service": "gateway",
+        "source": "gateway trace",
+        "at": "2026-05-15T09:00:03+00:00"
+      },
+      {
+        "id": "afc638f87",
+        "kind": "metric",
+        "text": "HTTP 429 responses reached 63 percent while backend CPU remained 11 percent.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-05-15T09:00:08+00:00"
+      },
+      {
+        "id": "310c85001",
+        "kind": "log",
+        "text": "Database queries executing in 4 ms.",
+        "service": "gateway",
+        "source": "booking trace",
+        "at": "2026-05-15T08:59:50+00:00"
+      },
+      {
+        "id": "496e41af3",
+        "kind": "change",
+        "text": "Updated Prometheus label name on booking counter.",
+        "service": "gateway",
+        "source": "booking deploy",
+        "at": "2026-05-15T08:58:40+00:00"
+      },
+      {
+        "id": "fd255621f",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-15T08:58:00+00:00"
+      },
+      {
+        "id": "5253aca1a",
+        "kind": "change",
+        "text": "Rate limit key changed from user_id to client_ip while global burst reduced to 10/min.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-05-15T08:57:10+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-075",
+    "title": "API gateway dropped legitimate venue partners after config sync",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "7bdf5b589",
+        "kind": "log",
+        "text": "Heartbeat accepted.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-05-19T16:59:25+00:00"
+      },
+      {
+        "id": "39f7489b8",
+        "kind": "log",
+        "text": "Token bucket exhausted for partner_tier=enterprise using default 5 req/min fallback quota.",
+        "service": "gateway",
+        "source": "gateway trace",
+        "at": "2026-05-19T17:00:04+00:00"
+      },
+      {
+        "id": "0a91014da",
+        "kind": "log",
+        "text": "Acquirer healthy.",
+        "service": "gateway",
+        "source": "payment trace",
+        "at": "2026-05-19T16:59:40+00:00"
+      },
+      {
+        "id": "851e6b25a",
+        "kind": "metric",
+        "text": "429 quota rejections spiked immediately following ingress config reload.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-05-19T17:00:07+00:00"
+      },
+      {
+        "id": "ba7f5c59a",
+        "kind": "change",
+        "text": "Rate limiter YAML renamed tier_quotas key to partner_limits without updating parser.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-05-19T16:56:40+00:00"
+      },
+      {
+        "id": "08fb85cd5",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-19T16:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-076",
+    "title": "False alert: booking latency spike reported during scheduled canary drill",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "6f803fbf1",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-05-28T09:58:00+00:00"
+      },
+      {
+        "id": "368bc9fa3",
+        "kind": "log",
+        "text": "Trace request carried header x-loadtest-chaos=true from staging fault injector.",
+        "service": "booking",
+        "source": "ops audit",
+        "at": "2026-05-28T10:00:07+00:00"
+      },
+      {
+        "id": "9e1feb2de",
+        "kind": "log",
+        "text": "Connection checkout waited 3000 ms while SQL execution remained 4 ms on synthetic chaos-test tag.",
+        "service": "booking",
+        "source": "sampled trace",
+        "at": "2026-05-28T10:00:04+00:00"
+      },
+      {
+        "id": "44c2d82ae",
+        "kind": "metric",
+        "text": "Production checkout canary in same cluster recorded 18 ms p95 and 0.0 percent errors across 500 live probes during identical window.",
+        "service": "booking",
+        "source": "cross-check",
+        "at": "2026-05-28T10:00:06+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-077",
+    "title": "Stale dashboard triggered payment outage page with healthy live traffic",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "352a30a1b",
+        "kind": "log",
+        "text": "Pager rule evaluated cached time-series bucket from 6 hours ago after metrics agent reconnect.",
+        "service": "payment",
+        "source": "alerting audit",
+        "at": "2026-05-07T20:00:08+00:00"
+      },
+      {
+        "id": "87250ce0a",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-05-07T19:58:00+00:00"
+      },
+      {
+        "id": "a63c4a078",
+        "kind": "log",
+        "text": "All 400 sampled payment authorizations in the last 10 minutes returned HTTP 200.",
+        "service": "payment",
+        "source": "payment trace",
+        "at": "2026-05-07T20:00:06+00:00"
+      },
+      {
+        "id": "55a9d91c6",
+        "kind": "metric",
+        "text": "Live authorization success rate is 99.94 percent with 62 ms p95 across both merchant routes.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-05-07T20:00:05+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-078",
+    "title": "Sporadic 404 alert with truncated logs and no deployment history",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "1a6c55c2d",
+        "kind": "log",
+        "text": "Log forwarder dropped 98 percent of edge access records; only 1 unmatched scanner probe /wp-login.php observed.",
+        "service": "gateway",
+        "source": "gateway trace",
+        "at": "2026-05-22T10:00:03+00:00"
+      },
+      {
+        "id": "e15d3d03c",
+        "kind": "log",
+        "text": "Heartbeat accepted.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-05-22T09:59:35+00:00"
+      },
+      {
+        "id": "24ecae2a4",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-22T09:58:00+00:00"
+      },
+      {
+        "id": "384e088f3",
+        "kind": "metric",
+        "text": "Total /checkout traffic and 200 OK volume remained normal.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-05-22T10:00:08+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-079",
+    "title": "Booking alert fired without trace correlation or pool telemetry",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "643922ea4",
+        "kind": "log",
+        "text": "Trace collector buffer overflowed; request span payload unavailable.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-05-08T08:00:04+00:00"
+      },
+      {
+        "id": "15432cf6e",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-05-08T07:58:00+00:00"
+      },
+      {
+        "id": "546043ed8",
+        "kind": "log",
+        "text": "Pod liveness probe succeeded.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-05-08T07:59:40+00:00"
+      },
+      {
+        "id": "6202fefe9",
+        "kind": "metric",
+        "text": "Aggregate traffic volume normal; no connection pool metrics exported.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-05-08T08:00:07+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-080",
+    "title": "Cache miss alert on unused staging shard",
+    "service": "inventory",
+    "evidence": [
+      {
+        "id": "54321340c",
+        "kind": "log",
+        "text": "Evictions incremented on ephemeral preview-pr-412 Redis instance; production Redis hit rate 98.7 percent.",
+        "service": "inventory",
+        "source": "inventory trace",
+        "at": "2026-05-11T10:00:04+00:00"
+      },
+      {
+        "id": "4fa8342bd",
+        "kind": "dependency",
+        "text": "inventory participates in the TicketFlow checkout path.",
+        "service": "inventory",
+        "source": "topology",
+        "at": "2026-05-11T09:58:00+00:00"
+      },
+      {
+        "id": "6456e010d",
+        "kind": "metric",
+        "text": "Production PostgreSQL read IOPS and inventory p95 stayed within baseline bounds.",
+        "service": "inventory",
+        "source": "service monitor",
+        "at": "2026-05-11T10:00:08+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-081",
+    "title": "Suspected double charge report refuted by single settlement entry",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "bb6a6240a",
+        "kind": "log",
+        "text": "Client retried POST /pay once with idempotency_key=k812.",
+        "service": "payment",
+        "source": "payment trace",
+        "at": "2026-05-29T17:00:04+00:00"
+      },
+      {
+        "id": "31d6f9338",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-05-29T16:58:00+00:00"
+      },
+      {
+        "id": "40a985250",
+        "kind": "metric",
+        "text": "Settlement ledger audit confirmed exactly 1 debit entry for k812; second UI spinner was a client display bug.",
+        "service": "payment",
+        "source": "cross-check",
+        "at": "2026-05-29T17:00:06+00:00"
+      },
+      {
+        "id": "5300599a6",
+        "kind": "log",
+        "text": "Idempotency store latency 1.2 ms.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-05-29T16:59:45+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-082",
+    "title": "Unverified TLS warning from deprecated test client",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "1a7184837",
+        "kind": "log",
+        "text": "Single external scanner logged unknown CA error against self-signed sandbox port.",
+        "service": "gateway",
+        "source": "gateway trace",
+        "at": "2026-06-01T01:00:04+00:00"
+      },
+      {
+        "id": "b5efa3cf7",
+        "kind": "metric",
+        "text": "Production TLS endpoint handshake success rate 100.0 percent; leaf cert expires in 240 days.",
+        "service": "gateway",
+        "source": "cross-check",
+        "at": "2026-06-01T01:00:07+00:00"
+      },
+      {
+        "id": "2064b7f06",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-06-01T00:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-083",
+    "title": "High 429 count came from blocked credential-stuffing botnet",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "0a165fc41",
+        "kind": "log",
+        "text": "WAF blocked 14,000 requests/min from single ASN targeting /auth/token with invalid passwords.",
+        "service": "gateway",
+        "source": "gateway trace",
+        "at": "2026-05-10T01:00:03+00:00"
+      },
+      {
+        "id": "407cfd62b",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-10T00:58:00+00:00"
+      },
+      {
+        "id": "6efd74bc6",
+        "kind": "metric",
+        "text": "Authenticated customer /checkout 429 rate remained 0.0 percent.",
+        "service": "gateway",
+        "source": "cross-check",
+        "at": "2026-05-10T01:00:06+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-084",
+    "title": "Single malformed webhook from unknown external IP",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "171294a6d",
+        "kind": "metric",
+        "text": "Verified partner settlement webhook success rate 99.98 percent.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-05-25T16:00:08+00:00"
+      },
+      {
+        "id": "2b2dfe139",
+        "kind": "log",
+        "text": "One unauthenticated POST to /webhooks/partner failed HMAC signature check before JSON parsing.",
+        "service": "payment",
+        "source": "payment trace",
+        "at": "2026-05-25T16:00:04+00:00"
+      },
+      {
+        "id": "7907d2a69",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-05-25T15:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-085",
+    "title": "Concurrent seat buyers blocked on reservation row locks",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "d28eb3264",
+        "kind": "log",
+        "text": "pg_stat_activity showed 19 sessions waiting 9.4 s on ShareLock for venue_seat_42.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-05-02T04:00:04+00:00"
+      },
+      {
+        "id": "deb60329a",
+        "kind": "change",
+        "text": "Moved slow PDF ticket generation inside the SELECT FOR UPDATE database transaction.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-05-02T03:57:00+00:00"
+      },
+      {
+        "id": "46b159dc8",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-05-02T03:58:00+00:00"
+      },
+      {
+        "id": "0c434f26b",
+        "kind": "change",
+        "text": "Bumped access log buffer size.",
+        "service": "booking",
+        "source": "gateway config",
+        "at": "2026-05-02T03:58:30+00:00"
+      },
+      {
+        "id": "3947c8614",
+        "kind": "log",
+        "text": "Heartbeat accepted.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-05-02T03:59:30+00:00"
+      },
+      {
+        "id": "146c91287",
+        "kind": "metric",
+        "text": "Connection borrow wait 1 ms while transaction duration climbed from 12 ms to 9400 ms.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-05-02T04:00:09+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-086",
+    "title": "Front-end continued showing sold-out seats as purchasable",
+    "service": "inventory",
+    "evidence": [
+      {
+        "id": "15dc50721",
+        "kind": "metric",
+        "text": "Redis memory usage 34 percent, zero evictions.",
+        "service": "inventory",
+        "source": "service monitor",
+        "at": "2026-05-19T11:00:08+00:00"
+      },
+      {
+        "id": "8dccf13fd",
+        "kind": "dependency",
+        "text": "inventory participates in the TicketFlow checkout path.",
+        "service": "inventory",
+        "source": "topology",
+        "at": "2026-05-19T10:58:00+00:00"
+      },
+      {
+        "id": "08554af2f",
+        "kind": "change",
+        "text": "Publisher switched event bus topic to seat.events.v4 while inventory consumer still reads seat.events.v3.",
+        "service": "inventory",
+        "source": "release manifest",
+        "at": "2026-05-19T10:56:30+00:00"
+      },
+      {
+        "id": "a82b3407f",
+        "kind": "change",
+        "text": "Updated Prometheus scrape interval.",
+        "service": "inventory",
+        "source": "worker config",
+        "at": "2026-05-19T10:58:20+00:00"
+      },
+      {
+        "id": "4ab695ae7",
+        "kind": "log",
+        "text": "Redis ping 0.3 ms.",
+        "service": "inventory",
+        "source": "health sampler",
+        "at": "2026-05-19T10:59:40+00:00"
+      },
+      {
+        "id": "ba699fe1e",
+        "kind": "log",
+        "text": "Served cached seat map version 104 while PostgreSQL ledger committed version 119 twelve minutes ago.",
+        "service": "inventory",
+        "source": "inventory trace",
+        "at": "2026-05-19T11:00:05+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-087",
+    "title": "Customers received duplicate email confirmations for one booking",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "d5b7c9cb5",
+        "kind": "log",
+        "text": "Only one reservation row committed.",
+        "service": "worker",
+        "source": "booking trace",
+        "at": "2026-05-01T12:00:02+00:00"
+      },
+      {
+        "id": "de0549c75",
+        "kind": "metric",
+        "text": "Booking reservation count stayed 1 per cart while worker ack timeout redeliveries jumped.",
+        "service": "worker",
+        "source": "service monitor",
+        "at": "2026-05-01T12:00:08+00:00"
+      },
+      {
+        "id": "997c7a312",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-05-01T11:58:00+00:00"
+      },
+      {
+        "id": "0b36af22d",
+        "kind": "log",
+        "text": "Task msg_id=8812 exceeded 3 s broker visibility timeout during 7 s PDF render and was redelivered.",
+        "service": "worker",
+        "source": "worker trace",
+        "at": "2026-05-01T12:00:04+00:00"
+      },
+      {
+        "id": "d6808da4f",
+        "kind": "log",
+        "text": "Heartbeat OK.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-05-01T11:59:25+00:00"
+      },
+      {
+        "id": "699b66322",
+        "kind": "change",
+        "text": "Redis broker visibility_timeout reduced from 60 s to 3 s in worker config.",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-05-01T11:57:20+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-088",
+    "title": "Gateway severed healthy slow checkouts before booking finished",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "435f85aa9",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-06-02T14:58:00+00:00"
+      },
+      {
+        "id": "887db9841",
+        "kind": "change",
+        "text": "Global proxy read_timeout lowered from 2000 ms to 120 ms.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-06-02T14:57:40+00:00"
+      },
+      {
+        "id": "3d0aaf8f1",
+        "kind": "log",
+        "text": "Ingress aborted upstream connection at 120 ms; booking completed the commit cleanly at 165 ms.",
+        "service": "gateway",
+        "source": "gateway trace",
+        "at": "2026-06-02T15:00:04+00:00"
+      },
+      {
+        "id": "a6b17a22c",
+        "kind": "metric",
+        "text": "Booking p95 remained steady at 170 ms with 0 DB errors.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-06-02T15:00:08+00:00"
+      },
+      {
+        "id": "49d38fc61",
+        "kind": "log",
+        "text": "TLS handshake healthy.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-06-02T14:59:35+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-089",
+    "title": "Concert reminders dispatched 5.5 hours early for IST venues",
+    "service": "notifications",
+    "evidence": [
+      {
+        "id": "1974a5348",
+        "kind": "dependency",
+        "text": "notifications participates in the TicketFlow checkout path.",
+        "service": "notifications",
+        "source": "topology",
+        "at": "2026-05-11T22:58:00+00:00"
+      },
+      {
+        "id": "25f520386",
+        "kind": "log",
+        "text": "Event at 18:00+05:30 stored as 18:00Z, firing reminder 19800 seconds early.",
+        "service": "notifications",
+        "source": "notifications trace",
+        "at": "2026-05-11T23:00:04+00:00"
+      },
+      {
+        "id": "f3a3177a8",
+        "kind": "metric",
+        "text": "Queue lag 0 s; SMTP delivery 100 percent.",
+        "service": "notifications",
+        "source": "service monitor",
+        "at": "2026-05-11T23:00:08+00:00"
+      },
+      {
+        "id": "76d93b151",
+        "kind": "log",
+        "text": "NTP synced.",
+        "service": "notifications",
+        "source": "health sampler",
+        "at": "2026-05-11T22:59:30+00:00"
+      },
+      {
+        "id": "2d33032ed",
+        "kind": "change",
+        "text": "Serializer changed datetime.fromisoformat(s).astimezone(UTC) to datetime.strptime(s[:19], ...).",
+        "service": "notifications",
+        "source": "release manifest",
+        "at": "2026-05-11T22:56:40+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-090",
+    "title": "Receipt generator pods killed with exit code 137 during peak batches",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "ae45115df",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-05-18T04:58:00+00:00"
+      },
+      {
+        "id": "cf629cdd4",
+        "kind": "metric",
+        "text": "Pod restart count jumped to 14 in 10 minutes with RSS hitting 512 MiB ceiling.",
+        "service": "worker",
+        "source": "service monitor",
+        "at": "2026-05-18T05:00:08+00:00"
+      },
+      {
+        "id": "d19576edf",
+        "kind": "log",
+        "text": "Kernel OOM killer terminated pid 41 at 512 MiB cgroup limit while buffering 1000 PDFs in RAM.",
+        "service": "worker",
+        "source": "worker trace",
+        "at": "2026-05-18T05:00:04+00:00"
+      },
+      {
+        "id": "8d729447a",
+        "kind": "log",
+        "text": "Queue broker reachable.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-05-18T04:59:20+00:00"
+      },
+      {
+        "id": "4b38059cb",
+        "kind": "change",
+        "text": "Batch size flag changed from 25 to 1000 receipts per task.",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-05-18T04:56:50+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-091",
+    "title": "Payment deployment failed readiness probe on boot",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "fdbb487d5",
+        "kind": "log",
+        "text": "Old replica pods still draining.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-05-26T23:59:40+00:00"
+      },
+      {
+        "id": "1143da9b1",
+        "kind": "log",
+        "text": "KeyError: 'SETTLEMENT_REGION' during app startup config validation.",
+        "service": "payment",
+        "source": "payment trace",
+        "at": "2026-05-27T00:00:02+00:00"
+      },
+      {
+        "id": "e06475d25",
+        "kind": "change",
+        "text": "Helm values template deleted SETTLEMENT_REGION env mapping in prod overlay.",
+        "service": "payment",
+        "source": "release manifest",
+        "at": "2026-05-26T23:58:00+00:00"
+      },
+      {
+        "id": "e1b4ff48f",
+        "kind": "metric",
+        "text": "New payment replicas 0/3 ready.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-05-27T00:00:06+00:00"
+      },
+      {
+        "id": "835f306da",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-05-26T23:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-092",
+    "title": "Email receipt backlog grew continuously after sale opened",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "bb1b0fd33",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-05-12T13:58:00+00:00"
+      },
+      {
+        "id": "295743ee1",
+        "kind": "change",
+        "text": "Deployment replica override pinned worker replicas to 1 instead of HPA min 6.",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-05-12T13:56:40+00:00"
+      },
+      {
+        "id": "187e22db3",
+        "kind": "log",
+        "text": "Redis memory 22 percent.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-05-12T13:59:30+00:00"
+      },
+      {
+        "id": "32467363a",
+        "kind": "metric",
+        "text": "Enqueue rate 85 jobs/s vs drain rate 14 jobs/s; oldest queued message age reached 142 s.",
+        "service": "worker",
+        "source": "queue monitor",
+        "at": "2026-05-12T14:00:06+00:00"
+      },
+      {
+        "id": "36cbbd1b5",
+        "kind": "log",
+        "text": "Individual receipt tasks succeeded in 70 ms with zero errors.",
+        "service": "worker",
+        "source": "worker trace",
+        "at": "2026-05-12T14:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-093",
+    "title": "Worker container crashed on import after library lock refresh",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "9f89645f2",
+        "kind": "change",
+        "text": "requirements.lock bumped ticket-templates from 1.9.4 to 2.0.0 which removed render_receipt_v2.",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-05-18T11:57:40+00:00"
+      },
+      {
+        "id": "9df679187",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-05-18T11:58:00+00:00"
+      },
+      {
+        "id": "72e934c95",
+        "kind": "metric",
+        "text": "CrashLoopBackOff count 6 on new worker pods.",
+        "service": "worker",
+        "source": "service monitor",
+        "at": "2026-05-18T12:00:07+00:00"
+      },
+      {
+        "id": "1fde1fe9d",
+        "kind": "log",
+        "text": "Redis healthy.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-05-18T11:59:40+00:00"
+      },
+      {
+        "id": "e4a5bf313",
+        "kind": "log",
+        "text": "ImportError: cannot import name 'render_receipt_v2' from 'ticket_templates'.",
+        "service": "worker",
+        "source": "worker trace",
+        "at": "2026-05-18T12:00:02+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-094",
+    "title": "Booking writes failed immediately with UndefinedColumn after rollout",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "f79daee58",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-05-20T11:58:00+00:00"
+      },
+      {
+        "id": "def445de9",
+        "kind": "change",
+        "text": "App pods deployed image v2.14 while Alembic migration v014 has not been applied.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-05-20T11:57:30+00:00"
+      },
+      {
+        "id": "1dc2d7ab2",
+        "kind": "metric",
+        "text": "POST /reserve 500 rate jumped to 100 percent right after pod rollout.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-05-20T12:00:08+00:00"
+      },
+      {
+        "id": "ede35ab15",
+        "kind": "log",
+        "text": "DB connection checkout 1 ms.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-05-20T11:59:45+00:00"
+      },
+      {
+        "id": "27a1c910c",
+        "kind": "log",
+        "text": "psycopg.errors.UndefinedColumn: column reservations.hold_epoch does not exist.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-05-20T12:00:03+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-095",
+    "title": "Seat counts drifted negative after order cancellations",
+    "service": "inventory",
+    "evidence": [
+      {
+        "id": "4002a1a48",
+        "kind": "dependency",
+        "text": "inventory participates in the TicketFlow checkout path.",
+        "service": "inventory",
+        "source": "topology",
+        "at": "2026-06-03T10:58:00+00:00"
+      },
+      {
+        "id": "106a2194b",
+        "kind": "log",
+        "text": "Cache hit ratio 96 percent.",
+        "service": "inventory",
+        "source": "health sampler",
+        "at": "2026-06-03T10:59:35+00:00"
+      },
+      {
+        "id": "d581d9b6f",
+        "kind": "log",
+        "text": "Cancelling 1-seat hold incremented available_seats from 10 to 12 in ledger audit.",
+        "service": "inventory",
+        "source": "inventory trace",
+        "at": "2026-06-03T11:00:04+00:00"
+      },
+      {
+        "id": "8b70754d8",
+        "kind": "change",
+        "text": "Release handler added +held_qty twice when releasing expired reservations.",
+        "service": "inventory",
+        "source": "release manifest",
+        "at": "2026-06-03T10:57:00+00:00"
+      },
+      {
+        "id": "662f96f9a",
+        "kind": "metric",
+        "text": "Negative inventory invariant check failed 14 times.",
+        "service": "inventory",
+        "source": "service monitor",
+        "at": "2026-06-03T11:00:08+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-096",
+    "title": "Fresh seat holds expired instantaneously on worker-03",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "dc746badb",
+        "kind": "log",
+        "text": "Created hold expires_at=19:02:00Z immediately swept as expired because local wall clock reads 19:05:10Z.",
+        "service": "booking",
+        "source": "worker trace",
+        "at": "2026-05-17T07:00:04+00:00"
+      },
+      {
+        "id": "d3a91e9f4",
+        "kind": "log",
+        "text": "DB clock normal.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-05-17T06:59:40+00:00"
+      },
+      {
+        "id": "18452dd56",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-05-17T06:58:00+00:00"
+      },
+      {
+        "id": "6bf30cc43",
+        "kind": "metric",
+        "text": "Immediate hold expirations occurred exclusively on worker-03.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-05-17T07:00:08+00:00"
+      },
+      {
+        "id": "566ad34c8",
+        "kind": "change",
+        "text": "chronyd disabled in worker-03 base VM image, drifting +190 seconds ahead of DB clock.",
+        "service": "booking",
+        "source": "infra changelog",
+        "at": "2026-05-17T06:55:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-097",
+    "title": "Corporate group bookings of 80+ seats rejected with 413",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "35347fe94",
+        "kind": "metric",
+        "text": "Single-seat checkouts succeeded 100 percent; HTTP 413 limited to payloads > 32 KiB.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-05-06T21:00:07+00:00"
+      },
+      {
+        "id": "333b4e18a",
+        "kind": "dependency",
+        "text": "gateway participates in the TicketFlow checkout path.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-06T20:58:00+00:00"
+      },
+      {
+        "id": "8ecbf52e7",
+        "kind": "log",
+        "text": "Upstream booking healthy.",
+        "service": "gateway",
+        "source": "health sampler",
+        "at": "2026-05-06T20:59:30+00:00"
+      },
+      {
+        "id": "3175b1f2c",
+        "kind": "change",
+        "text": "Hardened ingress template lowered client_max_body_size from 256k to 32k.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-05-06T20:57:00+00:00"
+      },
+      {
+        "id": "569bbbc15",
+        "kind": "log",
+        "text": "Request body 48200 bytes exceeded nginx client_max_body_size 32k.",
+        "service": "gateway",
+        "source": "gateway trace",
+        "at": "2026-05-06T21:00:03+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-098",
+    "title": "Single queue shard saturated while seven consumer partitions sat idle",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "88270e614",
+        "kind": "log",
+        "text": "Consumer-2 running at 100 percent CPU; consumers 0,1,3..7 idle.",
+        "service": "worker",
+        "source": "worker trace",
+        "at": "2026-05-04T09:00:05+00:00"
+      },
+      {
+        "id": "f1a7bf545",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-05-04T08:58:00+00:00"
+      },
+      {
+        "id": "3b28db3d4",
+        "kind": "metric",
+        "text": "Partition 2 received 96 percent of events (lag 14,200) while partitions 0,1,3..7 had lag 0.",
+        "service": "worker",
+        "source": "queue monitor",
+        "at": "2026-05-04T09:00:06+00:00"
+      },
+      {
+        "id": "a3cdee138",
+        "kind": "log",
+        "text": "Broker cluster healthy.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-05-04T08:59:30+00:00"
+      },
+      {
+        "id": "203aa558d",
+        "kind": "change",
+        "text": "Producer partition key switched from booking_uuid to static country_code='IN'.",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-05-04T08:56:30+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-099",
+    "title": "Payment gateway charged 100x invoice total on INR orders",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "17908db39",
+        "kind": "metric",
+        "text": "Settlement mismatch alerts triggered 100x ratio on all INR orders.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-05-24T20:00:08+00:00"
+      },
+      {
+        "id": "64941d6e4",
+        "kind": "log",
+        "text": "Invoice 45000 paise sent to acquirer as amount=4500000 after redundant * 100 conversion.",
+        "service": "payment",
+        "source": "payment trace",
+        "at": "2026-05-24T20:00:04+00:00"
+      },
+      {
+        "id": "65ac43ee6",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-05-24T19:58:00+00:00"
+      },
+      {
+        "id": "2c07e7144",
+        "kind": "change",
+        "text": "Billing adapter applied to_paise() to booking.total_minor_units which was already in paise.",
+        "service": "payment",
+        "source": "release manifest",
+        "at": "2026-05-24T19:57:00+00:00"
+      },
+      {
+        "id": "ddb253505",
+        "kind": "log",
+        "text": "Acquirer status 200.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-05-24T19:59:35+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-100",
+    "title": "PostgreSQL aborted concurrent multi-seat checkouts with deadlock detected",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "d0d54c3ec",
+        "kind": "change",
+        "text": "Removed ORDER BY seat_id before SELECT FOR UPDATE on bulk seat locks.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-05-31T17:56:40+00:00"
+      },
+      {
+        "id": "7a2c5a54f",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-05-31T17:58:00+00:00"
+      },
+      {
+        "id": "fc39bdd5e",
+        "kind": "metric",
+        "text": "Deadlock counter rose from 0 to 18/min during overlapping group carts.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-05-31T18:00:08+00:00"
+      },
+      {
+        "id": "4aca93745",
+        "kind": "log",
+        "text": "Pool connections 6/24 used.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-05-31T17:59:40+00:00"
+      },
+      {
+        "id": "905daaa6b",
+        "kind": "log",
+        "text": "psycopg.errors.DeadlockDetected: Process 91 waits for ShareLock on seat 14; Process 92 waits for seat 12.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-05-31T18:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-101",
+    "title": "Swap-seat endpoint triggered circular lock aborts under load",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "65c906725",
+        "kind": "metric",
+        "text": "Transaction abort rate 12 percent only on /swap-seats.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-05-03T09:00:07+00:00"
+      },
+      {
+        "id": "f5eca4aad",
+        "kind": "log",
+        "text": "CPU 24 percent.",
+        "service": "booking",
+        "source": "health sampler",
+        "at": "2026-05-03T08:59:30+00:00"
+      },
+      {
+        "id": "056775a60",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-05-03T08:58:00+00:00"
+      },
+      {
+        "id": "44e79971a",
+        "kind": "change",
+        "text": "New swap handler locks requested seats in user input order instead of canonical sorted ID.",
+        "service": "booking",
+        "source": "release manifest",
+        "at": "2026-05-03T08:57:00+00:00"
+      },
+      {
+        "id": "202dea495",
+        "kind": "log",
+        "text": "SQLSTATE 40P01 deadlock detected between hold_seat(A->B) and release_seat(B->A).",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-05-03T09:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-102",
+    "title": "Payment pods kept hitting retired processor IP after DNS failover",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "f538bdb58",
+        "kind": "change",
+        "text": "Long-lived httpx.AsyncClient pool pinned resolved socket address across partner DNS cutover.",
+        "service": "payment",
+        "source": "release manifest",
+        "at": "2026-05-06T11:55:50+00:00"
+      },
+      {
+        "id": "f7e833e8c",
+        "kind": "metric",
+        "text": "Freshly restarted payment pod succeeded 100 percent while older pods failed 100 percent.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-05-06T12:00:08+00:00"
+      },
+      {
+        "id": "9b6074f07",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-05-06T11:58:00+00:00"
+      },
+      {
+        "id": "0438767e6",
+        "kind": "log",
+        "text": "ConnectTimeout connecting to 203.0.113.10:443 while dig api.acquirer.test resolves to 203.0.113.88.",
+        "service": "payment",
+        "source": "payment trace",
+        "at": "2026-05-06T12:00:04+00:00"
+      },
+      {
+        "id": "1b0e4cd1b",
+        "kind": "log",
+        "text": "Local cluster DNS healthy.",
+        "service": "payment",
+        "source": "health sampler",
+        "at": "2026-05-06T11:59:40+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-103",
+    "title": "Async notification dispatcher froze completely under moderate concurrency",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "2cdb5f748",
+        "kind": "log",
+        "text": "Event loop blocked for 4200 ms inside render_pdf() calling synchronous requests.post().",
+        "service": "worker",
+        "source": "worker trace",
+        "at": "2026-05-04T16:00:04+00:00"
+      },
+      {
+        "id": "abd3d0714",
+        "kind": "log",
+        "text": "Liveness probe timed out due to frozen event loop.",
+        "service": "worker",
+        "source": "health sampler",
+        "at": "2026-05-04T16:00:09+00:00"
+      },
+      {
+        "id": "58003abb6",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-05-04T15:58:00+00:00"
+      },
+      {
+        "id": "f2094853b",
+        "kind": "metric",
+        "text": "Event loop lag spiked to 4.5 s while CPU remained 8 percent and memory 28 percent.",
+        "service": "worker",
+        "source": "service monitor",
+        "at": "2026-05-04T16:00:08+00:00"
+      },
+      {
+        "id": "4d6fcaa13",
+        "kind": "change",
+        "text": "Replaced await httpx.AsyncClient().post() with blocking requests.post() inside async def dispatch().",
+        "service": "worker",
+        "source": "release manifest",
+        "at": "2026-05-04T15:56:50+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-104",
+    "title": "Lock warning from read-only analytics replica without production impact",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "3376343bb",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-05-15T08:58:00+00:00"
+      },
+      {
+        "id": "5825c2499",
+        "kind": "metric",
+        "text": "Primary booking checkout latency 14 ms p95 and 0 errors.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-05-15T09:00:08+00:00"
+      },
+      {
+        "id": "d7bc35bdc",
+        "kind": "log",
+        "text": "Nightly BI export query cancelled on read-replica due to max_standby_streaming_delay.",
+        "service": "booking",
+        "source": "analytics trace",
+        "at": "2026-05-15T09:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-105",
+    "title": "Elevated worker RSS alert contradicted by healthy GC headroom",
+    "service": "worker",
+    "evidence": [
+      {
+        "id": "f34d4a990",
+        "kind": "metric",
+        "text": "Zero OOM kills, zero restarts, and steady RSS plateau for 3 hours.",
+        "service": "worker",
+        "source": "cross-check",
+        "at": "2026-06-05T08:00:07+00:00"
+      },
+      {
+        "id": "1290778a0",
+        "kind": "log",
+        "text": "Container memory working_set at 68 percent of 1 GiB limit after normal batch warm-up.",
+        "service": "worker",
+        "source": "worker trace",
+        "at": "2026-06-05T08:00:04+00:00"
+      },
+      {
+        "id": "b6e38ce38",
+        "kind": "dependency",
+        "text": "worker participates in the TicketFlow checkout path.",
+        "service": "worker",
+        "source": "topology",
+        "at": "2026-06-05T07:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-106",
+    "title": "Transient alert with missing SQL statement and missing deployment context",
+    "service": "booking",
+    "evidence": [
+      {
+        "id": "1271bc53e",
+        "kind": "dependency",
+        "text": "booking participates in the TicketFlow checkout path.",
+        "service": "booking",
+        "source": "topology",
+        "at": "2026-06-07T12:58:00+00:00"
+      },
+      {
+        "id": "69a6c7b50",
+        "kind": "metric",
+        "text": "Checkout success rate 99.97 percent.",
+        "service": "booking",
+        "source": "service monitor",
+        "at": "2026-06-07T13:00:08+00:00"
+      },
+      {
+        "id": "b6e67d88e",
+        "kind": "log",
+        "text": "One transaction retried after transient serialization conflict; no lock graph captured.",
+        "service": "booking",
+        "source": "request trace",
+        "at": "2026-06-07T13:00:04+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-107",
+    "title": "Single DNS timeout during node drain with immediate retry recovery",
+    "service": "payment",
+    "evidence": [
+      {
+        "id": "d689d3916",
+        "kind": "log",
+        "text": "One DNS lookup fell back to secondary nameserver during kube-dns pod rotation (12 ms extra).",
+        "service": "payment",
+        "source": "payment trace",
+        "at": "2026-06-06T11:00:04+00:00"
+      },
+      {
+        "id": "dc2aa4750",
+        "kind": "metric",
+        "text": "Payment authorization success rate 100.0 percent.",
+        "service": "payment",
+        "source": "service monitor",
+        "at": "2026-06-06T11:00:08+00:00"
+      },
+      {
+        "id": "a7b234f1f",
+        "kind": "dependency",
+        "text": "payment participates in the TicketFlow checkout path.",
+        "service": "payment",
+        "source": "topology",
+        "at": "2026-06-06T10:58:00+00:00"
+      }
+    ]
+  },
+  {
+    "id": "TF-108",
+    "title": "Regional checkout failures traced to stale drained target behind booking",
+    "service": "gateway",
+    "evidence": [
+      {
+        "id": "a09682454",
+        "kind": "dependency",
+        "text": "gateway forwards regional checkout calls to booking target groups.",
+        "service": "gateway",
+        "source": "topology",
+        "at": "2026-05-11T00:58:00+00:00"
+      },
+      {
+        "id": "e5aeff522",
+        "kind": "log",
+        "text": "us-west-2 edge proxy received connection refused from drained backend 10.18.4.22:8000.",
+        "service": "gateway",
+        "source": "gateway trace",
+        "at": "2026-05-11T01:00:04+00:00"
+      },
+      {
+        "id": "d004c6ea0",
+        "kind": "metric",
+        "text": "us-west-2 502 rate 38 percent while us-east-1 remained at 0.0 percent.",
+        "service": "gateway",
+        "source": "service monitor",
+        "at": "2026-05-11T01:00:08+00:00"
+      },
+      {
+        "id": "dd33b013f",
+        "kind": "change",
+        "text": "Load balancer weight update left drained node 10.18.4.22 active in tg-us-west.",
+        "service": "gateway",
+        "source": "release manifest",
+        "at": "2026-05-11T00:57:00+00:00"
+      },
+      {
+        "id": "02946594a",
+        "kind": "change",
+        "text": "Updated merchant webhook timeout comment.",
+        "service": "gateway",
+        "source": "payment deploy",
+        "at": "2026-05-11T00:58:30+00:00"
+      },
+      {
+        "id": "f7c366a9a",
+        "kind": "log",
+        "text": "Healthy booking pods in us-west-2 reported 0 errors.",
+        "service": "gateway",
+        "source": "booking trace",
+        "at": "2026-05-11T01:00:05+00:00"
+      }
+    ]
   }
 ]
