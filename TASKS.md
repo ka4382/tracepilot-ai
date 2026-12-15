@@ -23,7 +23,7 @@
 ## Orchestration (12%)
 
 - [x] Implement bounded conditional graph
-- [x] Validate citations, abstention and live adapters
+- [ ] Validate citations, abstention and live adapters (citation, abstention and HTTP contract tests passed; external model execution unverified)
 
 ## Retrieval (10%)
 
@@ -73,7 +73,7 @@
 ## Documentation (3%)
 
 - [ ] Write operating and architecture guides
-- [ ] Write learning and interview package
+- [x] Write learning and interview package
 
 ## Audit (2%)
 
