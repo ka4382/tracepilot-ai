@@ -1,7 +1,7 @@
 """A closed registry of read-only operations on a supplied incident snapshot."""
 
 from backend.domain import Evidence
-from backend.retrieval import retrieve
+from backend.retrieval import retrieve, words
 
 SOURCES = {
     "search_logs": "log",
@@ -22,6 +22,17 @@ def execute(name, rows, query):
         raise ValueError("Unrecognised tool")
     if name in SOURCES:
         result = [row for row in rows if row["kind"] == SOURCES[name]]
+        if name == "search_logs":
+            terms = set(words(query))
+
+            def overlap(row):
+                return len(
+                    terms.intersection(
+                        words(row["text"] + " " + row["source"] + " " + row["service"])
+                    )
+                )
+
+            result = sorted(result, key=overlap, reverse=True)[:30]
     elif name == "get_incident_timeline":
         result = sorted(rows, key=lambda row: row["at"])
     elif name == "retrieve_evidence":

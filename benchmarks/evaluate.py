@@ -15,6 +15,7 @@ from backend.catalog import ROOT, scenarios
 from backend.graph import build, initial, report
 from backend.providers import decide
 from backend.retrieval import retrieve
+from backend.tools import execute
 from simulator.checks import CHECKS, verify
 
 NAMES = ["Single pass", "RAG", "Agent"]
@@ -104,16 +105,28 @@ async def evaluate(system, case, truth, live):
     out = {"diagnosis": "error", "citations": [], "hypotheses": []}
     error = None
     calls = 0
+    successful_calls = 0
+
+    async def read(tool, query):
+        nonlocal calls, successful_calls
+        calls += 1
+        records = execute(tool, rows, query)
+        successful_calls += 1
+        return records
+
     try:
         if system == "Agent":
-            state = await build(rows).ainvoke(state)
+            async for update in build(rows, read).astream(state, stream_mode="updates"):
+                for patch in update.values():
+                    state.update(patch)
             out = state["report"]
-            calls = len(state["history"])
+
         else:
             state["evidence"] = list(rows)
             if system == "RAG":
-                state["evidence"] += retrieve(case["service"] + " " + case["title"], 3)
                 calls = 1
+                state["evidence"] += retrieve(case["service"] + " " + case["title"], 3)
+                successful_calls = 1
             choice, usage = await decide(state, True)
             state.update(hypotheses=[h.model_dump() for h in choice.hypotheses], usage=usage)
             out = report(state)
@@ -132,7 +145,7 @@ async def evaluate(system, case, truth, live):
         ],
         "citations": out["citations"],
         "calls": calls,
-        "successful_calls": calls,
+        "successful_calls": successful_calls,
         "tokens": state["usage"]["tokens"],
         "retries": state["usage"]["retries"],
         "elapsed_ms": (perf_counter() - start) * 1000,
