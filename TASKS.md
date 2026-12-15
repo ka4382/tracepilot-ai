@@ -57,8 +57,8 @@
 
 ## Observability (3%)
 
-- [ ] Expose traces, usage and metrics
-- [ ] Verify telemetry and optional integration
+- [x] Expose traces, usage and metrics
+- [x] Verify telemetry and optional integration
 
 ## Testing (6%)
 

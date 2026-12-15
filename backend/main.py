@@ -87,7 +87,14 @@ def make_app(url=None):
 
             if origin and urlsplit(origin).netloc != request.headers.get("host"):
                 return JSONResponse({"detail": "Cross-origin write denied"}, status_code=403)
-            if int(request.headers.get("content-length") or 0) > 100000:
+            size = request.headers.get("content-length")
+            if size is None:
+                return JSONResponse(
+                    {"detail": "Provide Content-Length for bounded uploads"}, status_code=411
+                )
+            if not size.isdecimal():
+                return JSONResponse({"detail": "Invalid Content-Length"}, status_code=400)
+            if int(size) > 100000:
                 return JSONResponse({"detail": "Request exceeds 100 KB"}, status_code=413)
         start = time.perf_counter()
         response = await call_next(request)
@@ -282,8 +289,20 @@ def make_app(url=None):
     @app.get("/metrics", response_class=PlainTextResponse)
     def metrics():
         data = overview()
-        return f"tracepilot_incidents {data['incidents']}\n" + "".join(
-            f'tracepilot_investigations{{status="{k}"}} {v}\n' for k, v in data["statuses"].items()
+        with engine.connect() as conn:
+            totals = {"tokens": 0, "retries": 0, "tool_calls": 0, "tool_milliseconds": 0.0}
+            for state in conn.execute(select(db.runs.c.state)).scalars():
+                totals["tokens"] += state["usage"]["tokens"]
+                totals["retries"] += state["usage"]["retries"]
+                totals["tool_calls"] += len(state["history"])
+                totals["tool_milliseconds"] += sum(h["duration_ms"] for h in state["history"])
+        return (
+            f"tracepilot_incidents {data['incidents']}\n"
+            + "".join(f"tracepilot_{k} {v}\n" for k, v in totals.items())
+            + "".join(
+                f'tracepilot_investigations{{status="{k}"}} {v}\n'
+                for k, v in data["statuses"].items()
+            )
         )
 
     site = ROOT / "frontend/out"

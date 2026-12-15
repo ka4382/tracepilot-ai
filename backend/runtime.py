@@ -12,6 +12,7 @@ from backend import db
 from backend.graph import build, initial
 from backend.mcp_client import call, session
 from backend.providers import ProviderError
+from backend.telemetry import export_trace
 from simulator.checks import verify
 
 
@@ -129,6 +130,8 @@ async def run(engine, key):
                             state["report"]["human_review"] = "unnecessary"
                         detail = state["report"]["executive_summary"]
                     row = change(engine, row, status, state, step, detail)
+                    if step == "report":
+                        await asyncio.to_thread(export_trace, row)
     except Conflict:
         return
     except Exception as exc:  # noqa: BLE001 - persist failures at the worker boundary
